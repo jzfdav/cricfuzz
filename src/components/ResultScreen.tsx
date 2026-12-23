@@ -1,8 +1,8 @@
-import { useState } from "preact/hooks";
+import { useMemo, useState } from "preact/hooks";
 import type { GameEngine } from "../engine/GameEngine";
 import { GameState } from "../engine/GameState";
 import type { MatchHistoryEntry, Player } from "../types";
-import { getTeamFlag } from "../utils";
+import { formatOvers, getTeamFlag } from "../utils";
 import { WormGraph } from "./WormGraph";
 
 interface ResultScreenProps {
@@ -13,6 +13,12 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 	const result = GameState.matchResult.value || "Match Ended";
 	const history = GameState.history.value;
 	const [expanded, setExpanded] = useState<number | null>(null); // Index of expanded card
+	const [graphPair, setGraphPair] = useState<0 | 2>(0);
+	const performers = useMemo(() => aggregatePerformers(history), [history]);
+	const topPerformers = useMemo(
+		() => getTopPerformers(performers),
+		[performers],
+	);
 
 	// Helper safely access team data even if history is partial
 	const t1Name = GameState.teams.team1Name.value;
@@ -34,7 +40,7 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 				<div className="max-w-xl mx-auto p-4 bg-gray-800/30 rounded-xl border border-gray-800">
 					<p className="text-sm text-gray-300 font-medium italic leading-relaxed">
 						{getMatchDescription(
-							history,
+							performers,
 							t1Name,
 							t2Name,
 							GameState.format.value,
@@ -44,32 +50,30 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 			</div>
 
 			{/* Top Performers Summary */}
-			<div className="w-full max-w-2xl grid grid-cols-2 gap-4 mb-6">
+			<div className="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
 				<div className="bg-[#161B22] p-4 rounded-xl border border-gray-800">
 					<h3 className="text-[10px] font-black uppercase tracking-widest text-amber-500 mb-3 border-b border-gray-700 pb-2">
 						Best Batters
 					</h3>
 					<div className="space-y-2">
-						{getTopPerformers(history)
-							.batters.slice(0, 3)
-							.map((p, i) => (
-								<div
-									key={i}
-									className="flex justify-between items-center text-xs"
+						{topPerformers.batters.slice(0, 3).map((p, i) => (
+							<div
+								key={i}
+								className="flex justify-between items-center gap-3 text-xs"
+							>
+								<span
+									className={`min-w-0 break-words ${i === 0 ? "text-white font-bold" : "text-gray-400"}`}
 								>
-									<span
-										className={`${i === 0 ? "text-white font-bold" : "text-gray-400"}`}
-									>
-										{p.name}
+									{p.name}
+								</span>
+								<span className="shrink-0 whitespace-nowrap font-mono text-gray-300">
+									{p.batStats.runs}{" "}
+									<span className="text-[9px] text-gray-600">
+										({p.batStats.balls})
 									</span>
-									<span className="font-mono text-gray-300">
-										{p.batStats.runs}{" "}
-										<span className="text-[9px] text-gray-600">
-											({p.batStats.balls})
-										</span>
-									</span>
-								</div>
-							))}
+								</span>
+							</div>
+						))}
 					</div>
 				</div>
 				<div className="bg-[#161B22] p-4 rounded-xl border border-gray-800">
@@ -77,27 +81,24 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 						Best Bowlers
 					</h3>
 					<div className="space-y-2">
-						{getTopPerformers(history)
-							.bowlers.slice(0, 3)
-							.map((p, i) => (
-								<div
-									key={i}
-									className="flex justify-between items-center text-xs"
+						{topPerformers.bowlers.slice(0, 3).map((p, i) => (
+							<div
+								key={i}
+								className="flex justify-between items-center gap-3 text-xs"
+							>
+								<span
+									className={`min-w-0 break-words ${i === 0 ? "text-white font-bold" : "text-gray-400"}`}
 								>
-									<span
-										className={`${i === 0 ? "text-white font-bold" : "text-gray-400"}`}
-									>
-										{p.name}
+									{p.name}
+								</span>
+								<span className="shrink-0 whitespace-nowrap font-mono text-gray-300">
+									{p.bowlStats.wicketsTaken}/{p.bowlStats.runsConceded}{" "}
+									<span className="text-[9px] text-gray-600">
+										({formatOvers(p.bowlStats.balls)})
 									</span>
-									<span className="font-mono text-gray-300">
-										{p.bowlStats.wicketsTaken}/{p.bowlStats.runsConceded}{" "}
-										<span className="text-[9px] text-gray-600">
-											({Math.floor(p.bowlStats.balls / 6)}.
-											{p.bowlStats.balls % 6})
-										</span>
-									</span>
-								</div>
-							))}
+								</span>
+							</div>
+						))}
 					</div>
 				</div>
 			</div>
@@ -105,8 +106,11 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 			{/* Match Analysis Graph */}
 			{history.length >= 1 &&
 				(() => {
-					const inn1 = history[0];
-					const inn2 = history[1]; // might be undefined
+					const hasSecondPair = history.length > 2;
+					const pairStart = hasSecondPair ? graphPair : 0;
+					const inn1 = history[pairStart];
+					const inn2 = history[pairStart + 1]; // might be undefined
+					if (!inn1) return null;
 
 					// Determine colors based on which team played which innings
 					const isT1Inn1 = inn1.team === t1Name;
@@ -123,6 +127,32 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 
 					return (
 						<div className="w-full max-w-2xl mb-6">
+							{hasSecondPair && (
+								<div className="flex justify-center gap-2 mb-2">
+									<button
+										type="button"
+										onClick={() => setGraphPair(0)}
+										className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border transition-colors ${
+											graphPair === 0
+												? "bg-amber-500/20 text-amber-400 border-amber-500/40"
+												: "bg-gray-800/50 text-gray-400 border-gray-700 hover:text-white"
+										}`}
+									>
+										1st vs 2nd Innings
+									</button>
+									<button
+										type="button"
+										onClick={() => setGraphPair(2)}
+										className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border transition-colors ${
+											graphPair === 2
+												? "bg-amber-500/20 text-amber-400 border-amber-500/40"
+												: "bg-gray-800/50 text-gray-400 border-gray-700 hover:text-white"
+										}`}
+									>
+										3rd vs 4th Innings
+									</button>
+								</div>
+							)}
 							<WormGraph
 								data={[
 									{ over: 0, score: 0, wickets: 0 },
@@ -192,7 +222,12 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 										{inn.score}/{inn.wickets}
 									</span>
 									<p className="text-[10px] text-gray-500 mono">
-										{Math.floor(inn.overs / 6)}.{inn.overs % 6} OVS
+										{formatOvers(inn.overs)} OVS · Extras{" "}
+										{Object.values(inn.extras).reduce((sum, n) => sum + n, 0)} (
+										{Object.entries(inn.extras)
+											.map(([key, n]) => `${key} ${n}`)
+											.join(", ")}
+										)
 									</p>
 								</div>
 							</div>
@@ -210,10 +245,13 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 												className={`flex justify-between border-b border-gray-800 py-1 ${p.batStats.out ? "text-gray-500" : "text-white"}`}
 											>
 												<span>
-													{p.name} {p.batStats.out ? "" : "*"}
+													{p.name}{" "}
+													{p.batStats.entered && !p.batStats.out ? "*" : ""}
 												</span>
 												<span className="font-mono">
-													{p.batStats.runs} ({p.batStats.balls})
+													{p.batStats.entered
+														? `${p.batStats.runs} (${p.batStats.balls})`
+														: "DNB"}
 												</span>
 											</div>
 										))}
@@ -223,7 +261,10 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 											Bowling
 										</p>
 										{inn.bowling
-											.filter((p) => p.bowlStats.balls > 0)
+											.filter(
+												(p) =>
+													p.bowlStats.balls > 0 || p.bowlStats.runsConceded > 0,
+											)
 											.sort(
 												(a, b) =>
 													b.bowlStats.wicketsTaken - a.bowlStats.wicketsTaken ||
@@ -239,8 +280,7 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 														{p.bowlStats.wicketsTaken}-
 														{p.bowlStats.runsConceded}{" "}
 														<span className="text-gray-600 text-[9px]">
-															({Math.floor(p.bowlStats.balls / 6)}.
-															{p.bowlStats.balls % 6})
+															({formatOvers(p.bowlStats.balls)})
 														</span>
 													</span>
 												</div>
@@ -281,21 +321,63 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 	);
 }
 
+function aggregatePerformers(history: MatchHistoryEntry[]) {
+	const batterMap = new Map<string, Player>();
+	const bowlerMap = new Map<string, Player>();
+
+	history.forEach((inn) => {
+		inn.batting.forEach((p) => {
+			if (p.batStats.balls === 0 && !p.batStats.out) return;
+			const existing = batterMap.get(p.name);
+			if (existing) {
+				existing.batStats.runs += p.batStats.runs;
+				existing.batStats.balls += p.batStats.balls;
+				existing.batStats.fours += p.batStats.fours;
+				existing.batStats.sixes += p.batStats.sixes;
+				existing.batStats.out = existing.batStats.out || p.batStats.out;
+			} else {
+				batterMap.set(p.name, {
+					...p,
+					batStats: { ...p.batStats },
+					bowlStats: { ...p.bowlStats },
+				});
+			}
+		});
+		inn.bowling.forEach((p) => {
+			if (p.bowlStats.balls === 0 && p.bowlStats.runsConceded === 0) return;
+			const existing = bowlerMap.get(p.name);
+			if (existing) {
+				existing.bowlStats.runsConceded += p.bowlStats.runsConceded;
+				existing.bowlStats.wicketsTaken += p.bowlStats.wicketsTaken;
+				existing.bowlStats.maidens += p.bowlStats.maidens;
+				existing.bowlStats.balls += p.bowlStats.balls;
+			} else {
+				bowlerMap.set(p.name, {
+					...p,
+					batStats: { ...p.batStats },
+					bowlStats: { ...p.bowlStats },
+				});
+			}
+		});
+	});
+
+	return {
+		batters: [...batterMap.values()],
+		bowlers: [...bowlerMap.values()],
+	};
+}
+
 function getMatchDescription(
-	history: MatchHistoryEntry[],
+	{ batters, bowlers }: ReturnType<typeof aggregatePerformers>,
 	t1: string,
 	t2: string,
 	format: string,
 ) {
-	// Calculate total maidens for description
-	let totalMaidens = 0;
-	history.forEach((inn) => {
-		inn.bowling.forEach((p) => {
-			totalMaidens += p.bowlStats.maidens || 0;
-		});
-	});
+	const totalMaidens = bowlers.reduce(
+		(sum, p) => sum + (p.bowlStats.maidens || 0),
+		0,
+	);
 
-	// Dynamic summary
 	interface Performer {
 		name: string;
 		stat: string;
@@ -304,29 +386,29 @@ function getMatchDescription(
 	let topPerformer: Performer | null = null;
 	let maxImpact = -1;
 
-	history.forEach((inn) => {
-		inn.batting.forEach((p: Player) => {
-			if (p.batStats.runs > maxImpact) {
-				maxImpact = p.batStats.runs;
-				topPerformer = {
-					name: p.name,
-					stat: `${p.batStats.runs}(${p.batStats.balls})`,
-					type: "bat",
-				};
-			}
-		});
-		inn.bowling.forEach((p: Player) => {
-			const bowlImpact =
-				p.bowlStats.wicketsTaken * 25 +
-				p.bowlStats.maidens * 15 -
-				p.bowlStats.runsConceded;
-			if (bowlImpact > maxImpact) {
-				maxImpact = bowlImpact;
-				let statStr = `${p.bowlStats.wicketsTaken}/${p.bowlStats.runsConceded}`;
-				if (p.bowlStats.maidens > 0) statStr += ` (${p.bowlStats.maidens}m)`;
-				topPerformer = { name: p.name, stat: statStr, type: "bowl" };
-			}
-		});
+	batters.forEach((p) => {
+		const batImpact = p.batStats.runs + p.batStats.fours + p.batStats.sixes * 2;
+		if (batImpact > maxImpact) {
+			maxImpact = batImpact;
+			topPerformer = {
+				name: p.name,
+				stat: `${p.batStats.runs}(${p.batStats.balls})`,
+				type: "bat",
+			};
+		}
+	});
+
+	bowlers.forEach((p) => {
+		const bowlImpact =
+			p.bowlStats.wicketsTaken * 25 +
+			p.bowlStats.maidens * 6 -
+			p.bowlStats.runsConceded * 0.4;
+		if (bowlImpact > maxImpact) {
+			maxImpact = bowlImpact;
+			let statStr = `${p.bowlStats.wicketsTaken}/${p.bowlStats.runsConceded}`;
+			if (p.bowlStats.maidens > 0) statStr += ` (${p.bowlStats.maidens}m)`;
+			topPerformer = { name: p.name, stat: statStr, type: "bowl" };
+		}
 	});
 
 	let description = `A thrilling ${format} encounter between ${t1} and ${t2}. `;
@@ -339,16 +421,9 @@ function getMatchDescription(
 	return description;
 }
 
-function getTopPerformers(history: MatchHistoryEntry[]) {
-	const allBatters: Player[] = [];
-	const allBowlers: Player[] = [];
-
-	history.forEach((inn) => {
-		allBatters.push(
-			...inn.batting.filter((p) => p.batStats.balls > 0 || p.batStats.out),
-		);
-		allBowlers.push(...inn.bowling.filter((p) => p.bowlStats.balls > 0));
-	});
+function getTopPerformers(performers: ReturnType<typeof aggregatePerformers>) {
+	const allBatters = [...performers.batters];
+	const allBowlers = [...performers.bowlers];
 
 	// Sort Batters: Most Runs, then Fewest Balls
 	allBatters.sort(

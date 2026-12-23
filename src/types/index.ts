@@ -1,4 +1,5 @@
 export interface BatStats {
+	entered: boolean;
 	runs: number;
 	balls: number;
 	fours: number;
@@ -41,7 +42,10 @@ export interface TeamData {
 	rosters?: Rosters; // New structure
 }
 
+export const emptyExtras = () => ({ Wd: 0, Nb: 0, B: 0, Lb: 0 });
+export type Extras = ReturnType<typeof emptyExtras>;
 export interface MatchHistoryEntry {
+	extras: Extras;
 	team: string;
 	score: number;
 	wickets: number;

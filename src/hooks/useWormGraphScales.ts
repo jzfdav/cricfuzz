@@ -15,6 +15,27 @@ interface ScaleOptions {
 	padding: number;
 }
 
+export function overAxis(
+	totalOvers: number,
+	current: number,
+	comparison: number | undefined,
+	width: number,
+) {
+	// Tests share a match budget. Only limited-overs comparisons have a fixed innings length.
+	const fixed = comparison !== undefined && totalOvers <= 50;
+	const extent = Math.max(current, comparison ?? 0);
+	const maxOvers = fixed
+		? totalOvers
+		: Math.min(totalOvers, Math.max(10, Math.ceil(extent / 10) * 10));
+	const intervals = Math.max(1, Math.floor(width / 28));
+	const step = Math.max(5, Math.ceil(maxOvers / intervals / 5) * 5);
+	const ticks = Array.from(
+		{ length: Math.floor(maxOvers / step) + 1 },
+		(_, i) => i * step,
+	);
+	return { maxOvers, ticks };
+}
+
 export function useWormGraphScales({
 	data,
 	targetData,
@@ -26,24 +47,21 @@ export function useWormGraphScales({
 	const graphWidth = width - padding * 2;
 	const graphHeight = height - padding * 2;
 
-	const { maxOvers, maxScore } = useMemo(() => {
-		const currentDataOver = data[data.length - 1]?.over || 0;
-		let mOvers = totalOvers || 20;
-
-		if (!targetData) {
-			const dynamicCeiling = Math.ceil((currentDataOver + 0.1) / 10) * 10;
-			mOvers = Math.min(dynamicCeiling, totalOvers);
-		}
-		mOvers = Math.max(10, mOvers);
-
+	const { maxOvers, ticks, maxScore } = useMemo(() => {
+		const axis = overAxis(
+			totalOvers,
+			data.at(-1)?.over ?? 0,
+			targetData?.at(-1)?.over,
+			graphWidth,
+		);
 		const mScore = Math.max(
 			data[data.length - 1]?.score || 0,
 			targetData ? targetData[targetData.length - 1]?.score || 0 : 0,
 			100,
 		);
 
-		return { maxOvers: mOvers, maxScore: mScore };
-	}, [data, targetData, totalOvers]);
+		return { ...axis, maxScore: mScore };
+	}, [data, targetData, totalOvers, graphWidth]);
 
 	const getX = (over: number) => padding + (over / maxOvers) * graphWidth;
 	const getY = (score: number) =>
@@ -73,7 +91,7 @@ export function useWormGraphScales({
 	return {
 		getX,
 		getY,
-		maxOvers,
+		ticks,
 		maxScore,
 		mainLine: buildPath(data),
 		targetLine: targetData ? buildPath(targetData) : "",

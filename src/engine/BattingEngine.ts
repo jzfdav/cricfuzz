@@ -1,21 +1,32 @@
 import type { Player } from "../types";
 import { clamp } from "../utils";
-import { GameState } from "./GameState";
+import { type FormatType, GameState } from "./GameState";
+
+export interface BattingContext {
+	format: FormatType;
+	innings: number;
+	target: number | null;
+	score: number;
+}
 
 export class BattingEngine {
 	getAggressionFactor(
 		striker: Player,
 		wicketsDown: number,
 		oversLeft: number,
+		ctx?: BattingContext,
 	): number {
-		const format = GameState.format.value;
+		const format = ctx?.format ?? GameState.format.value;
+		const innings = ctx?.innings ?? GameState.innings.value;
+		const target = ctx !== undefined ? ctx.target : GameState.target.value;
+		const score = ctx?.score ?? GameState.score.value;
 		const config = GameState.formatConfigs[format];
 
 		// Base Aggression from Player Stats
 		let baseAgg = (striker.aggression || 70) / 90; // 0.77 for 70 agg
 
 		// 1. Settling In Logic
-		// Reduce aggression for the first 10 balls a batter faces
+		// Reduce aggression for the first 12 balls a batter faces
 		const ballsFaced = striker.batStats.balls;
 		if (ballsFaced < 6) baseAgg *= 0.6;
 		else if (ballsFaced < 12) baseAgg *= 0.8;
@@ -32,7 +43,7 @@ export class BattingEngine {
 		const totalOvers = config.balls / 6;
 		const deathPhaseStart = totalOvers * 0.8; // Last 20% of innings
 
-		if (oversLeft <= totalOvers - deathPhaseStart) {
+		if (format !== "TEST" && oversLeft <= totalOvers - deathPhaseStart) {
 			// Death Overs
 			if (wicketsDown < 6)
 				baseAgg *= 1.5; // Good position, smash
@@ -40,17 +51,17 @@ export class BattingEngine {
 		}
 
 		// Target Pressure (Chasing)
-		if (
-			(GameState.innings.value === 2 ||
-				(GameState.format.value === "TEST" && GameState.innings.value === 4)) &&
-			GameState.target.value
-		) {
-			const rrr =
-				(GameState.target.value - GameState.score.value) / (oversLeft || 1);
-			if (rrr > 10)
-				baseAgg *= 1.4; // Desperate
-			else if (rrr > 8) baseAgg *= 1.2;
-			else if (rrr < 4) baseAgg *= 0.8; // Cruising
+		if ((innings === 2 || (format === "TEST" && innings === 4)) && target) {
+			const rrr = (target - score) / (oversLeft || 1);
+			if (format === "TEST") {
+				if (rrr > 5) baseAgg *= 1.2;
+				else if (rrr < 2.5) baseAgg *= 0.85;
+			} else {
+				if (rrr > 10)
+					baseAgg *= 1.4; // Desperate
+				else if (rrr > 8) baseAgg *= 1.2;
+				else if (rrr < 4) baseAgg *= 0.8; // Cruising
+			}
 		}
 
 		return clamp(baseAgg * config.aggMod, 0.2, 2.5);

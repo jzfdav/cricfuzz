@@ -2,11 +2,13 @@ import {
 	type CommentaryTemplates,
 	commentaryTemplates,
 } from "../data/commentaryTemplates";
+import type { Player } from "../types";
 import { GameState } from "./GameState";
 import type { BallOutcome } from "./SimulationEngine";
 
 export class CommentaryEngine {
 	templates: CommentaryTemplates;
+	private previousDelivery = "";
 
 	constructor() {
 		this.templates = commentaryTemplates;
@@ -28,16 +30,7 @@ export class CommentaryEngine {
 		const balls = state.balls.value;
 		const target = state.target.value;
 		const format = state.format.value;
-		const config =
-			format === "T20"
-				? { balls: 120 }
-				: format === "ODI"
-					? { balls: 300 }
-					: { balls: 2400 };
-
-		if (target && target - score < 20 && config.balls - balls < 18) {
-			if (Math.random() > 0.6) return this.getRandom(this.templates.closeGame);
-		}
+		const totalBalls = state.formatConfigs[format].balls;
 
 		let templatePool: string[] = [];
 		const bowlerObj = GameState.bowlingSquad.value.find(
@@ -45,17 +38,28 @@ export class CommentaryEngine {
 		);
 		const style = bowlerObj?.bowlingStyle || "Pace";
 
-		if (result.isWicket) {
-			if (style === "Spin" && Math.random() > 0.5)
-				templatePool = this.templates.wicket.spin;
-			else if (result.wicketType === "bowled")
-				templatePool = this.templates.wicket.bowled;
-			else if (result.wicketType === "lbw")
-				templatePool = this.templates.wicket.lbw;
-			else if (result.wicketType === "runout")
-				templatePool = this.templates.wicket.runout;
-			else templatePool = this.templates.wicket.caught;
-
+		if (result.extra) {
+			if (target !== null && score >= target) {
+				if (result.extra === "Wd") return "Wide! The extra wins the match.";
+				if (result.extra === "Nb") return "No-ball! The extra wins the match.";
+			}
+			templatePool = [
+				{
+					Wd: "Wide. One extra and another delivery.",
+					Nb:
+						format === "TEST"
+							? "No-ball. One extra and another delivery."
+							: "No-ball! One extra and a free hit to come.",
+					B: "Past the keeper for a bye.",
+					Lb: "Off the pads for a leg bye.",
+				}[result.extra],
+			];
+		} else if (result.isWicket) {
+			templatePool = result.wicketType
+				? this.templates.wicket[result.wicketType]
+				: style === "Spin"
+					? this.templates.wicket.spin
+					: this.templates.wicket.default;
 			if (!templatePool || templatePool.length === 0)
 				templatePool = this.templates.wicket.default;
 		} else if (result.runs === 6) {
@@ -90,16 +94,46 @@ export class CommentaryEngine {
 				templatePool = this.templates.dot.beaten;
 			else templatePool = this.templates.dot.default;
 		} else {
-			templatePool = this.templates.single;
+			templatePool =
+				result.runs === 3
+					? ["Into the gap! They come back for three."]
+					: result.runs === 2
+						? ["{batter} finds space and takes two."]
+						: this.templates.single;
 		}
 
-		const rawLine = this.getRandom(templatePool);
+		const alternatives = templatePool.filter(
+			(line) => line !== this.previousDelivery,
+		);
+		const rawLine = this.getRandom(
+			alternatives.length ? alternatives : templatePool,
+		);
+		this.previousDelivery = rawLine;
 		const bName = this.getSurname(batterName);
 		const boName = this.getSurname(bowlerName);
 
 		if (!rawLine) return undefined;
 
-		return rawLine.replace(/{batter}/g, bName).replace(/{bowler}/g, boName);
+		let text = rawLine.replace(/{batter}/g, bName).replace(/{bowler}/g, boName);
+
+		const isCloseFinish =
+			format !== "TEST" &&
+			target !== null &&
+			target - score > 0 &&
+			target - score < 20 &&
+			totalBalls - balls < 18;
+		const currentOver = Math.floor(balls / 6);
+		const isDeathStart =
+			(format === "T20" && currentOver === 16 && balls % 6 === 1) ||
+			(format === "ODI" && currentOver === 40 && balls % 6 === 1);
+
+		if (isCloseFinish && Math.random() > 0.6) {
+			text = `${text} ${this.getRandom(this.templates.closeGame)}`;
+		} else if (isDeathStart && result.extra !== "Wd" && result.extra !== "Nb") {
+			text = `${text} ${this.getRandom(this.templates.deathOvers)}`;
+		}
+
+		return text;
 	}
 
 	getRandom(arr: string[]): string {
@@ -108,13 +142,12 @@ export class CommentaryEngine {
 
 	getMaidenCommentary(bowlerName?: string): string {
 		const line = this.getRandom(this.templates.maiden);
-		return line.replace(
-			/{bowler}/g,
-			this.getSurname(bowlerName) || "the bowler",
-		);
+		const name = bowlerName ? this.getSurname(bowlerName) : "the bowler";
+		return line.replace(/{bowler}/g, name);
 	}
 
 	getIntroCommentary(winner: string, decision: string, pitch: string): string {
+		this.previousDelivery = "";
 		const templates = [
 			`Welcome everyone! ${winner} has won the toss and decided to ${decision} first. The pitch looks ${pitch}.`,
 			`We are live! ${winner} wins the coin flip. They will ${decision} on this ${pitch} surface.`,
@@ -136,10 +169,16 @@ export class CommentaryEngine {
 		return this.getRandom(lines).replace(/{batter}/g, bName);
 	}
 
-	getNewBatterCommentary(batterName: string): string {
+	getNewBatterCommentary(batterName: string, player?: Player): string {
 		const bName = this.getSurname(batterName);
+		let style = "composed";
+		if (player) {
+			if (player.role === "Bowler") style = "stubborn lower-order";
+			else if ((player.aggression ?? 0) >= 92) style = "explosive";
+			else if ((player.aggression ?? 0) >= 82) style = "aggressive";
+		}
 		const line = this.getRandom(this.templates.newBatter);
-		return line.replace(/{batter}/g, bName).replace(/{style}/g, "aggressive");
+		return line.replace(/{batter}/g, bName).replace(/{style}/g, style);
 	}
 
 	getSituationCommentary(): string {

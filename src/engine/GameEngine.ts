@@ -25,6 +25,13 @@ export class GameEngine {
 		this.pauseMultiplier = 1;
 	}
 
+	private clearTimer() {
+		if (this.timer !== null) {
+			clearTimeout(this.timer);
+			this.timer = null;
+		}
+	}
+
 	// Facade Methods (UI calls these)
 	loadTeams(t1Id: string, t2Id: string) {
 		return this.match.loadTeams(t1Id, t2Id);
@@ -35,22 +42,27 @@ export class GameEngine {
 	}
 
 	startMatch(t1: string | null, t2: string | null) {
+		this.clearTimer();
 		this.match.startMatch(t1, t2, () => this.loop());
 	}
 
 	rematch() {
+		this.clearTimer();
 		this.match.rematch(() => this.loop());
 	}
 
 	resetToConfig() {
+		this.clearTimer();
 		this.match.resetToConfig();
 	}
 
 	stopMatch() {
+		this.clearTimer();
 		this.match.stopMatch();
 	}
 
 	resumeMatch() {
+		this.clearTimer();
 		this.match.resumeMatch(() => this.loop());
 	}
 
@@ -65,12 +77,13 @@ export class GameEngine {
 	}
 
 	loop() {
+		this.clearTimer();
 		if (!GameState.isRunning.value) return;
 
 		// Core Tick
 		this.playBall();
 
-		if (GameState.matchResult.value) return;
+		if (!GameState.isRunning.value || GameState.matchResult.value) return;
 
 		const delay = this.getDelay() * (this.pauseMultiplier || 1);
 		this.pauseMultiplier = 1; // Reset for next ball

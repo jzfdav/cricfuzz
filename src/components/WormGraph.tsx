@@ -1,5 +1,6 @@
-import { useState } from "preact/hooks";
+import { useId, useState } from "preact/hooks";
 import { useWormGraphScales } from "../hooks/useWormGraphScales";
+import { formatOvers } from "../utils";
 import { getColorDistance, getLuminance, isDark } from "../utils/colorUtils";
 
 interface DataPoint {
@@ -28,8 +29,7 @@ export function WormGraph({
 	color = "#fbbf24",
 	legend,
 }: WormGraphProps) {
-	if (!data || data.length === 0) return null;
-
+	const shadowFilterId = `worm-shadow-${useId()}`;
 	const [expanded, setExpanded] = useState(false);
 	const [collapsed, setCollapsed] = useState(false);
 	const [selectedLegend, setSelectedLegend] = useState<
@@ -45,20 +45,22 @@ export function WormGraph({
 	const {
 		getX,
 		getY,
-		maxOvers,
+		ticks,
 		maxScore,
 		mainLine,
 		targetLine,
 		mainWickets,
 		targetWickets,
 	} = useWormGraphScales({
-		data,
+		data: data || [],
 		targetData,
 		totalOvers,
 		width,
 		height,
 		padding,
 	});
+
+	if (!data || data.length === 0) return null;
 
 	// Color Logic (Optimized with Utils)
 	let effectiveTargetColor = legend?.targetColor || "#555";
@@ -86,294 +88,259 @@ export function WormGraph({
 			? legend.target
 			: legend?.main;
 
-	return (
-		// biome-ignore lint/a11y/useSemanticElements: Interactive container
-		<div
-			className={`transition-all duration-300 ${expanded ? "fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm" : "relative mt-2"}`}
-			onClick={() => !expanded && setExpanded(!expanded)}
-			onKeyDown={(e) =>
-				(e.key === "Enter" || e.key === " ") && setExpanded(!expanded)
-			}
-			role="button"
-			tabIndex={0}
-		>
-			{/* biome-ignore lint/a11y/useSemanticElements: Interactive container cannot be a button due to nested buttons */}
+	const closeExpanded = () => {
+		setExpanded(false);
+		setSelectedLegend(null);
+	};
+
+	const cardContent = (
+		<>
+			{/* Header Controls */}
 			<div
-				className={`bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative ${expanded ? "w-[750px] p-6 shadow-2xl flex flex-col gap-4" : "w-full hover:border-amber-500/50 cursor-pointer shadow-sm"}`}
-				onClick={(e) => {
-					if (expanded) e.stopPropagation();
-				}}
-				onKeyDown={(e) => {
-					if (expanded) e.stopPropagation();
-				}}
-				role="button"
-				tabIndex={0}
+				className={`flex justify-between items-center px-4 ${expanded ? "absolute w-full top-0 left-0 pt-0 h-10 z-10" : "relative h-10 border-b border-gray-800/50"}`}
 			>
-				{/* Header Controls */}
-				{/* biome-ignore lint/a11y/useSemanticElements: Header contains nested buttons */}
-				<div
-					className={`flex justify-between items-center px-4 ${expanded ? "absolute w-full top-0 left-0 pt-0 h-10 z-10" : "relative h-10 border-b border-gray-800/50"}`}
-					onClick={(e) => {
-						if (!expanded) {
-							// expansion is handled by parent
-						}
-					}}
-					onKeyDown={() => {}}
-					role="button"
-					tabIndex={-1} // Not reachable via keyboard since parent handles it? Or should it be? Parent handles verify.
-				>
-					{!expanded && (
-						<div className="flex justify-between w-full items-center">
-							<h3 className="font-bold uppercase tracking-widest text-gray-500 text-[9px]">
-								Worm Graph
-							</h3>
+				{!expanded && (
+					<div className="flex justify-between w-full items-center">
+						<h3 className="font-bold uppercase tracking-widest text-gray-500 text-[9px]">
+							Worm Graph
+						</h3>
+						<div className="flex items-center gap-1.5">
 							<button
 								type="button"
-								onClick={(e) => {
-									e.stopPropagation();
-									setCollapsed(!collapsed);
-								}}
+								onClick={() => setExpanded(true)}
+								className="text-[9px] text-gray-300 hover:text-white uppercase font-black px-2 py-1 rounded bg-gray-800 hover:bg-gray-700 transition-colors border border-gray-700"
+							>
+								Expand
+							</button>
+							<button
+								type="button"
+								onClick={() => setCollapsed(!collapsed)}
 								className="text-[9px] text-amber-500 hover:text-white uppercase font-black px-2 py-1 rounded bg-gray-800 hover:bg-gray-700 transition-colors border border-amber-500/20"
 							>
 								{collapsed ? "Show Graph" : "Hide Graph"}
 							</button>
 						</div>
-					)}
+					</div>
+				)}
 
-					{expanded && (
+				{expanded && (
+					<button
+						type="button"
+						aria-label="Close match analysis"
+						onClick={closeExpanded}
+						className="absolute top-4 right-4 text-gray-400 hover:text-white p-2 z-10"
+					>
+						✕
+					</button>
+				)}
+			</div>
+
+			{expanded && (
+				<h3 className="font-black uppercase tracking-[0.2em] text-amber-500 text-sm text-center mt-2">
+					Match Analysis
+				</h3>
+			)}
+
+			{/* Main Graph Content */}
+			{(!collapsed || expanded) && (
+				<div
+					className={`relative ${expanded ? "mt-8" : "mt-2"} ${graphClass}`}
+					style={{ backgroundColor: graphBg }}
+				>
+					<svg
+						role="img"
+						aria-label="Worm Graph"
+						width="100%"
+						height={height}
+						viewBox={`0 0 ${width} ${height}`}
+						className="overflow-visible"
+					>
+						{/* Grid (Modularly rendered) */}
+						{ticks.map((tick) => {
+							const x = getX(tick);
+							return (
+								<g key={`x-${tick}`}>
+									<line
+										x1={x}
+										y1={padding}
+										x2={x}
+										y2={height - padding}
+										stroke="#333"
+										strokeWidth="0.5"
+										strokeDasharray="2"
+									/>
+									<text
+										x={x}
+										y={height - padding + (expanded ? 20 : 12)}
+										fill={hasDarkTeam ? "#f1f5f9" : "#666"}
+										style={{ fontSize: expanded ? "12px" : "8px" }}
+										textAnchor="middle"
+										fontWeight="bold"
+									>
+										{tick}
+									</text>
+								</g>
+							);
+						})}
+						{Array.from({ length: Math.ceil(maxScore / 50) + 1 }).map(
+							(_, i) => {
+								const tick = i * 50;
+								if (tick > maxScore) return null;
+								const y = getY(tick);
+								if (tick === 0) return null;
+								return (
+									<g key={`y-${tick}`}>
+										<line
+											x1={padding}
+											y1={y}
+											x2={width - padding}
+											y2={y}
+											stroke="#333"
+											strokeWidth="0.5"
+											strokeDasharray="2"
+										/>
+										<text
+											x={padding - (expanded ? 10 : 6)}
+											y={y + (expanded ? 4 : 3)}
+											fill={hasDarkTeam ? "#f1f5f9" : "#666"}
+											style={{
+												textAnchor: "end",
+												fontSize: expanded ? "12px" : "8px",
+											}}
+											fontWeight="bold"
+										>
+											{tick}
+										</text>
+									</g>
+								);
+							},
+						)}
+						<line
+							x1={padding}
+							y1={height - padding}
+							x2={width - padding}
+							y2={height - padding}
+							stroke={hasDarkTeam ? "#cbd5e1" : "#555"}
+							strokeWidth="1"
+						/>
+						<line
+							x1={padding}
+							y1={padding}
+							x2={padding}
+							y2={height - padding}
+							stroke={hasDarkTeam ? "#cbd5e1" : "#555"}
+							strokeWidth="1"
+						/>
+
+						<defs>
+							<filter id={shadowFilterId}>
+								<feDropShadow
+									dx="0"
+									dy="1"
+									stdDeviation="1"
+									floodOpacity="0.5"
+								/>
+							</filter>
+						</defs>
+
+						{targetLine && (
+							<path
+								d={targetLine}
+								fill="none"
+								stroke={effectiveTargetColor}
+								strokeWidth="1.5"
+								strokeDasharray="3"
+								filter={`url(#${shadowFilterId})`}
+							/>
+						)}
+						<path
+							d={mainLine}
+							fill="none"
+							stroke={color}
+							strokeWidth={expanded ? 2.5 : 1.5}
+							filter={`url(#${shadowFilterId})`}
+						/>
+
+						{/* Target Wickets */}
+						{targetWickets.map((p, i) => (
+							<g key={`t-${i}`}>
+								<circle
+									cx={p.cx}
+									cy={p.cy}
+									r={expanded ? 4 : 2}
+									fill="#ef4444"
+									stroke={effectiveTargetColor}
+									strokeWidth={expanded ? 2 : 1}
+								/>
+							</g>
+						))}
+
+						{/* Main Wickets */}
+						{mainWickets.map((p, i) => (
+							<g key={`m-${i}`}>
+								<circle
+									cx={p.cx}
+									cy={p.cy}
+									r={expanded ? 4 : 2}
+									fill="#ef4444"
+									stroke={legend?.mainColor || color}
+									strokeWidth={expanded ? 2 : 1}
+								/>
+							</g>
+						))}
+					</svg>
+				</div>
+			)}
+
+			{/* Expanded FOW Section */}
+			{expanded && (
+				<div className="border-t border-gray-700 pt-4 px-4">
+					<h4 className="text-xs font-bold uppercase text-gray-400 mb-2">
+						Fall of Wickets -{" "}
+						<span
+							style={{
+								color:
+									selectedLegend === "target"
+										? effectiveTargetColor
+										: legend?.mainColor,
+							}}
+						>
+							{activeTeamName}
+						</span>
+					</h4>
+					<div className="flex flex-wrap gap-2">
+						{activeFOW.length === 0 ? (
+							<span className="text-xs text-gray-600 italic">No Wickets</span>
+						) : (
+							activeFOW.map((p, i) => (
+								<div
+									key={i}
+									className="bg-gray-800 px-2 py-1 rounded border border-gray-700 text-xs"
+								>
+									<span className="text-white font-bold">
+										{p.score}-{p.wickets}
+									</span>
+									<span className="text-gray-500 ml-1 text-[10px]">
+										({formatOvers(Math.round(p.over * 6))} ov)
+									</span>
+								</div>
+							))
+						)}
+					</div>
+				</div>
+			)}
+
+			{/* Legend Footer */}
+			{legend && (!collapsed || expanded) && (
+				<div className="flex justify-between items-center px-4 mt-1 pb-2">
+					{expanded ? (
 						<button
 							type="button"
+							className={`flex items-center gap-2 cursor-pointer hover:bg-gray-800 p-2 rounded ${selectedLegend === "main" || !selectedLegend ? "ring-1 ring-gray-600" : ""}`}
 							onClick={(e) => {
 								e.stopPropagation();
-								setExpanded(false);
-								setSelectedLegend(null);
+								setSelectedLegend("main");
 							}}
-							className="absolute top-4 right-4 text-gray-400 hover:text-white p-2 z-10"
-						>
-							✕
-						</button>
-					)}
-				</div>
-
-				{expanded && (
-					<h3 className="font-black uppercase tracking-[0.2em] text-amber-500 text-sm text-center mt-2">
-						Match Analysis
-					</h3>
-				)}
-
-				{/* Main Graph Content */}
-				{(!collapsed || expanded) && (
-					<div
-						className={`relative ${expanded ? "mt-8" : "mt-2"} ${graphClass}`}
-						style={{ backgroundColor: graphBg }}
-					>
-						<svg
-							role="img"
-							aria-label="Worm Graph"
-							width="100%"
-							height={height}
-							viewBox={`0 0 ${width} ${height}`}
-							className="overflow-visible"
-						>
-							{/* Grid (Modularly rendered) */}
-							{Array.from({ length: Math.ceil(maxOvers / 5) + 1 }).map(
-								(_, i) => {
-									const tick = i * 5;
-									if (tick > maxOvers) return null;
-									const x = getX(tick);
-									return (
-										<g key={`x-${tick}`}>
-											<line
-												x1={x}
-												y1={padding}
-												x2={x}
-												y2={height - padding}
-												stroke="#333"
-												strokeWidth="0.5"
-												strokeDasharray="2"
-											/>
-											<text
-												x={x}
-												y={height - padding + (expanded ? 20 : 12)}
-												fill={hasDarkTeam ? "#f1f5f9" : "#666"}
-												style={{ fontSize: expanded ? "12px" : "8px" }}
-												textAnchor="middle"
-												fontWeight="bold"
-											>
-												{tick}
-											</text>
-										</g>
-									);
-								},
-							)}
-							{Array.from({ length: Math.ceil(maxScore / 50) + 1 }).map(
-								(_, i) => {
-									const tick = i * 50;
-									if (tick > maxScore) return null;
-									const y = getY(tick);
-									if (tick === 0) return null;
-									return (
-										<g key={`y-${tick}`}>
-											<line
-												x1={padding}
-												y1={y}
-												x2={width - padding}
-												y2={y}
-												stroke="#333"
-												strokeWidth="0.5"
-												strokeDasharray="2"
-											/>
-											<text
-												x={padding - (expanded ? 10 : 6)}
-												y={y + (expanded ? 4 : 3)}
-												fill={hasDarkTeam ? "#f1f5f9" : "#666"}
-												style={{
-													textAnchor: "end",
-													fontSize: expanded ? "12px" : "8px",
-												}}
-												fontWeight="bold"
-											>
-												{tick}
-											</text>
-										</g>
-									);
-								},
-							)}
-							<line
-								x1={padding}
-								y1={height - padding}
-								x2={width - padding}
-								y2={height - padding}
-								stroke={hasDarkTeam ? "#cbd5e1" : "#555"}
-								strokeWidth="1"
-							/>
-							<line
-								x1={padding}
-								y1={padding}
-								x2={padding}
-								y2={height - padding}
-								stroke={hasDarkTeam ? "#cbd5e1" : "#555"}
-								strokeWidth="1"
-							/>
-
-							<defs>
-								<filter id="shadow">
-									<feDropShadow
-										dx="0"
-										dy="1"
-										stdDeviation="1"
-										floodOpacity="0.5"
-									/>
-								</filter>
-							</defs>
-
-							{targetLine && (
-								<path
-									d={targetLine}
-									fill="none"
-									stroke={effectiveTargetColor}
-									strokeWidth="1.5"
-									strokeDasharray="3"
-									filter="url(#shadow)"
-								/>
-							)}
-							<path
-								d={mainLine}
-								fill="none"
-								stroke={color}
-								strokeWidth={expanded ? 2.5 : 1.5}
-								filter="url(#shadow)"
-							/>
-
-							{/* Target Wickets */}
-							{targetWickets.map((p, i) => (
-								<g key={`t-${i}`}>
-									<circle
-										cx={p.cx}
-										cy={p.cy}
-										r={expanded ? 4 : 2}
-										fill="#ef4444"
-										stroke={effectiveTargetColor}
-										strokeWidth={expanded ? 2 : 1}
-									/>
-								</g>
-							))}
-
-							{/* Main Wickets */}
-							{mainWickets.map((p, i) => (
-								<g key={`m-${i}`}>
-									<circle
-										cx={p.cx}
-										cy={p.cy}
-										r={expanded ? 4 : 2}
-										fill="#ef4444"
-										stroke={legend?.mainColor || color}
-										strokeWidth={expanded ? 2 : 1}
-									/>
-								</g>
-							))}
-						</svg>
-					</div>
-				)}
-
-				{/* Expanded FOW Section */}
-				{expanded && (
-					<div className="border-t border-gray-700 pt-4 px-4">
-						<h4 className="text-xs font-bold uppercase text-gray-400 mb-2">
-							Fall of Wickets -{" "}
-							<span
-								style={{
-									color:
-										selectedLegend === "target"
-											? effectiveTargetColor
-											: legend?.mainColor,
-								}}
-							>
-								{activeTeamName}
-							</span>
-						</h4>
-						<div className="flex flex-wrap gap-2">
-							{activeFOW.length === 0 ? (
-								<span className="text-xs text-gray-600 italic">No Wickets</span>
-							) : (
-								activeFOW.map((p, i) => (
-									<div
-										key={i}
-										className="bg-gray-800 px-2 py-1 rounded border border-gray-700 text-xs"
-									>
-										<span className="text-white font-bold">
-											{p.score}-{p.wickets}
-										</span>
-										<span className="text-gray-500 ml-1 text-[10px]">
-											({p.over} ov)
-										</span>
-									</div>
-								))
-							)}
-						</div>
-					</div>
-				)}
-
-				{/* Legend Footer */}
-				{legend && (!collapsed || expanded) && (
-					<div className="flex justify-between items-center px-4 mt-1 pb-2">
-						{/* biome-ignore lint/a11y/useSemanticElements: Legend item */}
-						<div
-							className={`flex items-center gap-2 cursor-pointer ${expanded ? "hover:bg-gray-800 p-2 rounded" : ""} ${selectedLegend === "main" || (!selectedLegend && expanded) ? "ring-1 ring-gray-600" : ""}`}
-							onClick={(e) => {
-								if (expanded) {
-									e.stopPropagation();
-									setSelectedLegend("main");
-								}
-							}}
-							onKeyDown={(e) => {
-								if (expanded && (e.key === "Enter" || e.key === " ")) {
-									e.stopPropagation();
-									setSelectedLegend("main");
-								}
-							}}
-							role="button"
-							tabIndex={0}
 						>
 							<svg
 								role="img"
@@ -388,7 +355,30 @@ export function WormGraph({
 									x2="25"
 									y2="3"
 									stroke={legend.mainColor || color}
-									strokeWidth={expanded ? 2.5 : 1.5}
+									strokeWidth={2.5}
+									strokeLinecap="round"
+								/>
+							</svg>
+							<span className="text-[10px] font-bold text-gray-300 uppercase tracking-wider">
+								{legend.main}
+							</span>
+						</button>
+					) : (
+						<div className="flex items-center gap-2">
+							<svg
+								role="img"
+								aria-label="Main Team Legend"
+								width="25"
+								height="6"
+								className="overflow-visible"
+							>
+								<line
+									x1="0"
+									y1="3"
+									x2="25"
+									y2="3"
+									stroke={legend.mainColor || color}
+									strokeWidth={1.5}
 									strokeLinecap="round"
 								/>
 							</svg>
@@ -396,25 +386,18 @@ export function WormGraph({
 								{legend.main}
 							</span>
 						</div>
+					)}
 
-						{legend.target && targetData && (
-							// biome-ignore lint/a11y/useSemanticElements: Legend item
-							<div
-								className={`flex items-center gap-2 cursor-pointer ${expanded ? "hover:bg-gray-800 p-2 rounded" : ""} ${selectedLegend === "target" ? "ring-1 ring-gray-600" : ""}`}
+					{legend.target &&
+						targetData &&
+						(expanded ? (
+							<button
+								type="button"
+								className={`flex items-center gap-2 cursor-pointer hover:bg-gray-800 p-2 rounded ${selectedLegend === "target" ? "ring-1 ring-gray-600" : ""}`}
 								onClick={(e) => {
-									if (expanded) {
-										e.stopPropagation();
-										setSelectedLegend("target");
-									}
+									e.stopPropagation();
+									setSelectedLegend("target");
 								}}
-								onKeyDown={(e) => {
-									if (expanded && (e.key === "Enter" || e.key === " ")) {
-										e.stopPropagation();
-										setSelectedLegend("target");
-									}
-								}}
-								role="button"
-								tabIndex={0}
 							>
 								<span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
 									{legend.target}
@@ -435,10 +418,60 @@ export function WormGraph({
 										strokeLinecap="round"
 									/>
 								</svg>
+							</button>
+						) : (
+							<div className="flex items-center gap-2">
+								<span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+									{legend.target}
+								</span>
+								<svg
+									role="img"
+									aria-label="Target Team Legend"
+									width="25"
+									height="6"
+									className="overflow-visible"
+								>
+									<path
+										d="M 0 3 L 25 3"
+										fill="none"
+										stroke={effectiveTargetColor}
+										strokeWidth="1.5"
+										strokeDasharray="3"
+										strokeLinecap="round"
+									/>
+								</svg>
 							</div>
-						)}
-					</div>
-				)}
+						))}
+				</div>
+			)}
+		</>
+	);
+
+	if (expanded) {
+		return (
+			<div
+				className="fixed inset-0 z-50 flex items-center justify-center p-2"
+				role="dialog"
+				aria-modal="true"
+				aria-label="Match Analysis"
+			>
+				<button
+					type="button"
+					aria-label="Close match analysis"
+					onClick={closeExpanded}
+					className="fixed inset-0 bg-black/90 backdrop-blur-sm cursor-default"
+				/>
+				<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative z-10 w-[95vw] max-w-[750px] p-4 sm:p-6 shadow-2xl flex flex-col gap-4">
+					{cardContent}
+				</div>
+			</div>
+		);
+	}
+
+	return (
+		<div className="relative mt-2">
+			<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative w-full hover:border-amber-500/50 shadow-sm">
+				{cardContent}
 			</div>
 		</div>
 	);

@@ -106,13 +106,13 @@ export class BowlingEngine {
 
 		// --- Role & Phase Logic ---
 		const b = GameState.balls.value;
-		const currentOver = b / 6;
+		const currentOver = Math.floor(b / 6);
 		const style = p.bowlingStyle || "Pace";
 
-		// Define Middle Overs
+		// Define Middle Overs (aligned with GameState.formatConfigs.phases)
 		const isMiddle =
-			(format === "T20" && currentOver >= 6 && currentOver < 15) ||
-			(format === "ODI" && currentOver >= 10 && currentOver < 40);
+			(format === "T20" && currentOver >= 6 && currentOver <= 15) ||
+			(format === "ODI" && currentOver >= 10 && currentOver <= 39);
 
 		// Define Death Overs
 		const isDeath =

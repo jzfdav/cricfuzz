@@ -1,9 +1,30 @@
-import type { Player } from "../types";
+import type { Extras, Player } from "../types";
 import { clamp } from "../utils";
 import { BattingEngine } from "./BattingEngine";
-import { GameState } from "./GameState";
+import {
+	ballsRemaining,
+	type FormatType,
+	GameState,
+	type PitchType,
+} from "./GameState";
 
+export interface SimulationContext {
+	format: FormatType;
+	pitch: PitchType;
+	wickets: number;
+	balls: number;
+	priorBalls?: number;
+	freeHit?: boolean;
+	innings: number;
+	target: number | null;
+	score: number;
+}
+
+export function isLegal(result: BallOutcome) {
+	return result.extra !== "Wd" && result.extra !== "Nb";
+}
 export interface BallOutcome {
+	extra?: keyof Extras;
 	runs: number;
 	isWicket: boolean;
 	wicketType?: "bowled" | "caught" | "lbw" | "runout";
@@ -23,9 +44,10 @@ export interface BallOutcome {
 export class SimulationEngine {
 	private battingEngine: BattingEngine;
 	private baseWeights = {
-		dot: 35,
+		dot: 34,
 		single: 30,
-		double: 10,
+		double: 9,
+		triple: 1,
 		four: 15,
 		six: 5,
 		wicket: 5,
@@ -35,22 +57,46 @@ export class SimulationEngine {
 		this.battingEngine = new BattingEngine();
 	}
 
-	// Helper to get random item
-	private pick<T>(arr: T[]): T {
-		return arr[Math.floor(Math.random() * arr.length)];
+	// Helper to get random item using provided RNG
+	private pick<T>(arr: T[], rng: () => number): T {
+		return arr[Math.floor(rng() * arr.length)];
 	}
 
-	// Simulate a single ball
-	simulateBall(striker: Player, bowler: Player): BallOutcome {
-		const format = GameState.format.value;
+	// Simulate a single ball (accepts optional context and RNG for deterministic testing)
+	simulateBall(
+		striker: Player,
+		bowler: Player,
+		ctx?: Readonly<Partial<SimulationContext>>,
+		rng: () => number = Math.random,
+	): BallOutcome {
+		// Only an omitted context opts into live signals. Partial contexts start a fresh innings.
+		const {
+			format = "T20",
+			pitch = "Balanced",
+			wickets: wicketsDown = 0,
+			balls: ballsThrown = 0,
+			innings = 1,
+			target = null,
+			score = 0,
+			freeHit = false,
+		} = ctx ?? {
+			format: GameState.format.value,
+			pitch: GameState.pitch.value,
+			wickets: GameState.wickets.value,
+			balls: GameState.balls.value,
+			innings: GameState.innings.value,
+			target: GameState.target.value,
+			score: GameState.score.value,
+			freeHit: GameState.freeHit.value,
+		};
 		const config = GameState.formatConfigs[format];
-		const pitch = GameState.pitch.value;
 
-		// Weights: [0, 1, 2, 4, 6, W]
+		// Weights: [0, 1, 2, 3, 4, 6, W]
 		const weights = [
 			this.baseWeights.dot,
 			this.baseWeights.single,
 			this.baseWeights.double,
+			this.baseWeights.triple,
 			this.baseWeights.four,
 			this.baseWeights.six,
 			this.baseWeights.wicket,
@@ -60,18 +106,17 @@ export class SimulationEngine {
 		let bowlerSkill = bowler.bowlingSkill || 75;
 		const bowlerEconomy = bowler.economy || 8.0;
 
-		// New: Get Dynamic Aggression from BattingEngine
-		const wicketsDown = GameState.wickets.value;
-		const ballsThrown = GameState.balls.value;
-		const totalBalls = config.balls;
-		const oversLeft = (totalBalls - ballsThrown) / 6;
+		const totalBalls = ctx
+			? config.balls - (format === "TEST" ? (ctx.priorBalls ?? 0) : 0)
+			: ballsRemaining.value + ballsThrown;
+		const oversLeft = Math.max(0, (totalBalls - ballsThrown) / 6);
 
 		let aggFactor = this.battingEngine.getAggressionFactor(
 			striker,
 			wicketsDown,
 			oversLeft,
+			{ format, innings, target, score },
 		);
-		GameState.currentMindset.value = this.battingEngine.getMindset(aggFactor);
 
 		// Pitch Modifiers
 		if (pitch === "Flat") {
@@ -90,8 +135,7 @@ export class SimulationEngine {
 		const ecoFactor = clamp((10 - bowlerEconomy) / 3, 0.4, 1.8);
 
 		// --- Phase Logic ---
-		const b = GameState.balls.value;
-		const currentOver = Math.floor(b / 6);
+		const currentOver = Math.floor(ballsThrown / 6);
 		const phases = GameState.formatConfigs.phases[format];
 		const activePhase = phases
 			? phases.find((p) => currentOver >= p.start && currentOver <= p.end)
@@ -100,23 +144,28 @@ export class SimulationEngine {
 		if (activePhase) {
 			aggFactor *= activePhase.agg;
 			weights[0] *= activePhase.dot; // Dot Ball
-			weights[3] *= activePhase.bound; // Fours
-			weights[4] *= activePhase.bound; // Sixes
-			weights[5] *= activePhase.wick; // Wickets
+			weights[4] *= activePhase.bound; // Fours
+			weights[5] *= activePhase.bound; // Sixes
+			weights[6] *= activePhase.wick; // Wickets
+		}
+		if (!ctx) {
+			GameState.currentMindset.value = this.battingEngine.getMindset(aggFactor);
 		}
 		// -------------------
 
 		weights[0] *= (config.dotMod * ecoFactor) / skillFactor;
 		weights[1] *= skillFactor;
-		weights[3] *= (config.boundaryMod * aggFactor) / ecoFactor;
-		weights[4] *= (config.boundaryMod * aggFactor * 1.1) / ecoFactor;
-		weights[5] *=
+		weights[2] *= skillFactor;
+		weights[3] *= format === "T20" ? 0.5 : 1.0;
+		weights[4] *= (config.boundaryMod * aggFactor) / ecoFactor;
+		weights[5] *= (config.boundaryMod * aggFactor * 1.1) / ecoFactor;
+		weights[6] *=
 			(config.wicketMod * bowlSkillFactor * aggFactor) / skillFactor;
 
 		// Weighted Random
-		const outcomes = [0, 1, 2, 4, 6, "W"] as const;
+		const outcomes = [0, 1, 2, 3, 4, 6, "W"] as const;
 		const total = weights.reduce((a, b) => a + b, 0);
-		let r = Math.random() * total;
+		let r = rng() * total;
 		let resultRaw: number | "W" = outcomes[0];
 
 		for (let i = 0; i < weights.length; i++) {
@@ -126,8 +175,6 @@ export class SimulationEngine {
 				break;
 			}
 		}
-		// Fallback for floating point errors (though should be rare with <= 0 check)
-		if (resultRaw === undefined) resultRaw = outcomes[0];
 
 		// --- Metadata Generation ---
 		const outcome: BallOutcome = {
@@ -139,12 +186,28 @@ export class SimulationEngine {
 			wicketType: undefined,
 		};
 
+		// A standalone extra adds one run. No bat runs or dismissal on this delivery.
+		const chance = rng();
+		if (chance < 0.04) {
+			return {
+				...outcome,
+				runs: 1,
+				isWicket: false,
+				extra:
+					chance < 0.02
+						? "Wd"
+						: chance < 0.025
+							? "Nb"
+							: chance < 0.032
+								? "B"
+								: "Lb",
+			};
+		}
 		// Determine Delivery Type
-		const randD = Math.random();
+		const randD = rng();
 		const style = bowler.bowlingStyle || "Pace";
 
 		if (style === "Spin") {
-			// Spin Distribution
 			if (randD > 0.95)
 				outcome.deliveryType = "yorker"; // Faster/Arm ball
 			else if (randD > 0.9)
@@ -155,51 +218,73 @@ export class SimulationEngine {
 				outcome.deliveryType = "slow"; // Slower through air
 			else outcome.deliveryType = "length"; // Stock ball
 		} else {
-			// Pace Distribution
 			if (randD > 0.85) outcome.deliveryType = "yorker";
 			else if (randD > 0.7) outcome.deliveryType = "bouncer";
 			else if (randD > 0.5) outcome.deliveryType = "full";
 			else outcome.deliveryType = "length";
 		}
 
-		// Determine Shot & Timing
+		// Determine Shot, Timing & Dismissal Type
 		if (outcome.isWicket) {
-			outcome.timing = this.pick(["edge", "poor", "missed"]) as
-				| "edge"
-				| "poor"
-				| "missed";
-			outcome.shotType = this.pick(["slog", "defense", "drive", "pull"]);
+			outcome.timing = this.pick(["edge", "poor", "missed"], rng);
+			outcome.shotType = this.pick(
+				style === "Spin"
+					? ["slog", "defense", "drive", "flick"]
+					: ["slog", "defense", "drive", "pull"],
+				rng,
+			);
 
-			// Adjust Shot for Spin
-			if (style === "Spin" && outcome.shotType === "pull") {
-				// Pulling spin is rarer, maybe swap to Sweep/Slog sweep context (mapped to Slog/Pull)
-				// Let's keep it but reduce probability of 'edge' on pull, maybe 'missed' (bowled) or 'poor' (caught deep)
-			}
-
-			// Wicket Type Logic
-			if (outcome.deliveryType === "yorker" || outcome.timing === "missed")
+			const wRand = rng();
+			if (wRand < 0.06) {
+				outcome.wicketType = "runout";
+			} else if (
+				outcome.timing === "missed" &&
+				(outcome.deliveryType === "full" ||
+					outcome.deliveryType === "length") &&
+				rng() < 0.45
+			) {
+				outcome.wicketType = "lbw";
+			} else if (
+				outcome.deliveryType === "yorker" ||
+				outcome.timing === "missed"
+			) {
 				outcome.wicketType = "bowled";
-			else if (outcome.timing === "edge") outcome.wicketType = "caught";
-			else outcome.wicketType = "caught";
+			} else {
+				outcome.wicketType = "caught";
+			}
 		} else {
 			if (outcome.runs === 6) {
 				outcome.timing = "perfect";
 				outcome.shotType = outcome.deliveryType === "bouncer" ? "pull" : "slog";
 			} else if (outcome.runs === 4) {
-				outcome.timing = this.pick(["perfect", "good"]);
-				if (outcome.deliveryType === "full") outcome.shotType = "drive";
-				else if (outcome.deliveryType === "bouncer")
-					outcome.shotType = Math.random() > 0.5 ? "pull" : "cut";
-				else outcome.shotType = this.pick(["drive", "cut", "flick"]);
+				if (rng() < 0.12) {
+					outcome.timing = "edge";
+					outcome.shotType = "edge";
+				} else {
+					outcome.timing = this.pick(["perfect", "good"], rng);
+					if (outcome.deliveryType === "full") outcome.shotType = "drive";
+					else if (outcome.deliveryType === "bouncer")
+						outcome.shotType = rng() > 0.5 ? "pull" : "cut";
+					else outcome.shotType = this.pick(["drive", "cut", "flick"], rng);
+				}
 			} else if (outcome.runs > 0) {
 				outcome.timing = "good";
-				outcome.shotType = this.pick(["flick", "drive", "defense"]);
+				outcome.shotType = this.pick(["flick", "drive", "defense"], rng);
 			} else {
-				outcome.timing = this.pick(["average", "good"]);
+				outcome.timing = this.pick(["average", "good"], rng);
 				outcome.shotType = "defense";
 			}
 		}
 
+		if (
+			format !== "TEST" &&
+			freeHit &&
+			outcome.isWicket &&
+			outcome.wicketType !== "runout"
+		) {
+			outcome.isWicket = false;
+			outcome.wicketType = undefined;
+		}
 		return outcome;
 	}
 }

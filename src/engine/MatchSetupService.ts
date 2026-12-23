@@ -31,9 +31,7 @@ export class MatchSetupService {
 			this.selectRoster(GameState.format.value);
 		} catch (error) {
 			console.error("Error loading teams:", error);
-			// Fallback or alert could go here, but logging is a good first step
-			// Potentially set a state to show an error UI
-			GameState.matchResult.value = "Error loading teams. Please refresh.";
+			throw error;
 		}
 	}
 
@@ -55,22 +53,21 @@ export class MatchSetupService {
 			return {
 				...(p as Player),
 				bowlingStyle: p.bowlingStyle || "Pace",
-				batStats: { runs: 0, balls: 0, fours: 0, sixes: 0, out: false },
+				batStats: {
+					runs: 0,
+					balls: 0,
+					fours: 0,
+					sixes: 0,
+					entered: false,
+					out: false,
+				},
 				bowlStats: { runsConceded: 0, wicketsTaken: 0, maidens: 0, balls: 0 },
 			};
 		};
 
-		const p1: Squad = getSquad(d1)
-			.map(initStats)
-			.sort(
-				(a: Player, b: Player) => (b.battingSkill || 0) - (a.battingSkill || 0),
-			);
-		const p2: Squad = getSquad(d2)
-			.map(initStats)
-			.sort(
-				(a: Player, b: Player) => (b.battingSkill || 0) - (a.battingSkill || 0),
-			);
-
+		// Format rosters are ordered from openers to tailenders.
+		const p1 = getSquad(d1).map(initStats);
+		const p2 = getSquad(d2).map(initStats);
 		GameState.teams.team1.value = {
 			id: d1.id,
 			name: d1.name,
@@ -140,6 +137,8 @@ export class MatchSetupService {
 		GameState.nonStriker.value = batSquad[1];
 		GameState.nextBatterIndex.value = 2;
 
+		this.stats.bowlingEngine.reset();
+		GameState.bowler.value = "";
 		this.stats.selectBestBowler();
 		addCommentary(
 			this.commentary.getIntroCommentary(winnerName, decision, p),

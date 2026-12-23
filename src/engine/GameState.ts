@@ -6,6 +6,8 @@ import type {
 	Squad,
 	TeamData,
 } from "../types";
+import { emptyExtras } from "../types";
+import { formatOvers } from "../utils";
 
 export type FormatType = "T20" | "ODI" | "TEST";
 export type PitchType = "Green" | "Dry" | "Balanced" | "Flat" | "Dusty";
@@ -29,6 +31,24 @@ interface FormatConfig {
 	dotMod: number;
 	phases?: {
 		[key in FormatType]?: PhaseConfig[];
+	};
+}
+
+export function createEmptyPlayer(name: string): Player {
+	return {
+		name,
+		role: "Batter",
+		battingSkill: 0,
+		bowlingSkill: 0,
+		batStats: {
+			runs: 0,
+			balls: 0,
+			fours: 0,
+			sixes: 0,
+			entered: false,
+			out: false,
+		},
+		bowlStats: { runsConceded: 0, wicketsTaken: 0, maidens: 0, balls: 0 },
 	};
 }
 
@@ -58,18 +78,18 @@ export const GameState = {
 		ODI: {
 			balls: 300,
 			innings: 2,
-			aggMod: 0.8,
-			boundaryMod: 0.75,
-			wicketMod: 0.9,
-			dotMod: 1.5,
+			aggMod: 1.0,
+			boundaryMod: 1.05,
+			wicketMod: 0.65,
+			dotMod: 0.9,
 		},
 		TEST: {
-			balls: 2400,
+			balls: 450 * 6,
 			innings: 4,
-			aggMod: 0.6,
-			boundaryMod: 0.7,
-			wicketMod: 0.7,
-			dotMod: 1.5,
+			aggMod: 0.75,
+			boundaryMod: 0.85,
+			wicketMod: 0.78,
+			dotMod: 1.15,
 		},
 		phases: {
 			T20: [
@@ -146,29 +166,17 @@ export const GameState = {
 
 	innings: signal<number>(1),
 	score: signal<number>(0),
+	extras: signal(emptyExtras()),
+	freeHit: signal(false),
 	wickets: signal<number>(0),
 	balls: signal<number>(0),
 	target: signal<number | null>(null),
 
 	// Current Players
 	// Using explicit defined objects to avoid empty init issues
-	striker: signal<Player>({
-		name: "Striker",
-		role: "Batter",
-		battingSkill: 0,
-		bowlingSkill: 0,
-		batStats: { runs: 0, balls: 0, fours: 0, sixes: 0, out: false },
-		bowlStats: { runsConceded: 0, wicketsTaken: 0, maidens: 0, balls: 0 },
-	}),
-	nonStriker: signal<Player>({
-		name: "Non-Striker",
-		role: "Batter",
-		battingSkill: 0,
-		bowlingSkill: 0,
-		batStats: { runs: 0, balls: 0, fours: 0, sixes: 0, out: false },
-		bowlStats: { runsConceded: 0, wicketsTaken: 0, maidens: 0, balls: 0 },
-	}),
-	bowler: signal<string>("Bowler"),
+	striker: signal<Player>(createEmptyPlayer("Striker")),
+	nonStriker: signal<Player>(createEmptyPlayer("Non-Striker")),
+	bowler: signal<string>(""),
 
 	// Active Teams
 	battingTeamName: signal<string>(""),
@@ -177,7 +185,7 @@ export const GameState = {
 	bowlingSquad: signal<Squad>([]),
 
 	// Events & History
-	timeline: signal<(string | number)[]>([]),
+	timeline: signal<TimelineEntry[]>([]),
 	commentary: signal<CommentaryEntry[]>([]),
 	history: signal<MatchHistoryEntry[]>([]),
 	inningsTimeline: signal<{ over: number; score: number; wickets: number }[]>(
@@ -192,6 +200,7 @@ export const GameState = {
 	tossResult: signal<string>(""),
 	allOut: signal<boolean>(false),
 	overRuns: signal<number>(0),
+	overConceded: signal(0),
 	nextBatterIndex: signal<number>(2),
 
 	// Real-time Visualization
@@ -203,6 +212,11 @@ export const GameState = {
 	immersiveEffects: signal<boolean>(true),
 };
 
+export interface TimelineEntry {
+	id: number;
+	value: string | number;
+}
+
 export interface TeamStructure {
 	id: string; // Added id
 	name: string;
@@ -211,14 +225,7 @@ export interface TeamStructure {
 }
 
 // Computed Helpers
-export const currentOver = computed(() => {
-	const b = GameState.balls.value;
-	if (b === 0) return "0.0";
-	const over = Math.floor(b / 6);
-	const ball = b % 6;
-	if (ball === 0) return `${over - 1}.6`;
-	return `${over}.${ball}`;
-});
+export const currentOver = computed(() => formatOvers(GameState.balls.value));
 
 export const runRate = computed(() => {
 	const b = GameState.balls.value;
@@ -229,13 +236,19 @@ export const runRate = computed(() => {
 export const ballsRemaining = computed(() => {
 	const format = GameState.format.value;
 	const totalBalls = GameState.formatConfigs[format].balls;
-	return Math.max(0, totalBalls - GameState.balls.value);
+	const prior =
+		format === "TEST"
+			? GameState.history.value
+					.slice(0, GameState.innings.value - 1)
+					.reduce((sum, inn) => sum + inn.overs, 0)
+			: 0;
+	return Math.max(0, totalBalls - prior - GameState.balls.value);
 });
 
 export const requiredRunRate = computed(() => {
 	const target = GameState.target.value;
 	if (target === null) return null;
-	const runsNeeded = target - GameState.score.value;
+	const runsNeeded = Math.max(0, target - GameState.score.value);
 	const b = ballsRemaining.value;
 	if (b === 0) return runsNeeded > 0 ? "∞" : "0.00";
 	return ((runsNeeded / b) * 6).toFixed(2);
@@ -254,6 +267,8 @@ export const currentPhase = computed(() => {
 
 export function resetMatchState() {
 	GameState.score.value = 0;
+	GameState.extras.value = emptyExtras();
+	GameState.freeHit.value = false;
 	GameState.wickets.value = 0;
 	GameState.balls.value = 0;
 	GameState.innings.value = 1;
@@ -274,11 +289,24 @@ export function resetMatchState() {
 	GameState.lastMilestone.value = null;
 	GameState.allOut.value = false;
 	GameState.overRuns.value = 0;
+	GameState.overConceded.value = 0;
 	GameState.lastOverWasMaiden.value = false;
 	GameState.nextBatterIndex.value = 2;
+	GameState.striker.value = createEmptyPlayer("Striker");
+	GameState.nonStriker.value = createEmptyPlayer("Non-Striker");
+	GameState.bowler.value = "";
+	GameState.currentMindset.value = "Balanced";
+	GameState.lastEvent.value = null;
 }
 
 export function resetPlayerStats(p: Player) {
-	p.batStats = { runs: 0, balls: 0, fours: 0, sixes: 0, out: false };
+	p.batStats = {
+		runs: 0,
+		balls: 0,
+		fours: 0,
+		sixes: 0,
+		entered: false,
+		out: false,
+	};
 	p.bowlStats = { runsConceded: 0, wicketsTaken: 0, maidens: 0, balls: 0 };
 }

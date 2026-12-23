@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Pause, Play, Zap } from "lucide-preact";
 import type { GameEngine } from "../engine/GameEngine";
 import { GameState } from "../engine/GameState";
+import { VoiceCommentary } from "./VoiceCommentary";
 
 interface ControlsProps {
 	engine: GameEngine;
@@ -23,10 +24,10 @@ export function Controls({ engine }: ControlsProps) {
 				className="flex items-center gap-4 bg-[#161B22]/90 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-2xl"
 			>
 				{/* Speed Control Section - Redesigned */}
-				<div className="flex-grow flex flex-col gap-1 px-2">
+				<div className="min-w-0 flex-grow flex flex-col gap-1 px-2">
 					<div className="flex justify-between items-center">
 						<span className="text-[9px] uppercase text-gray-400 font-black tracking-widest">
-							Simulation Speed
+							<span className="hidden sm:inline">Simulation </span>Speed
 						</span>
 						<motion.span
 							key={speedLabel}
@@ -53,6 +54,7 @@ export function Controls({ engine }: ControlsProps) {
 
 				{/* Actions Section */}
 				<div className="flex items-center gap-2">
+					<VoiceCommentary />
 					{/* Effects Toggle - Icon based */}
 					<motion.button
 						type="button"
@@ -61,6 +63,7 @@ export function Controls({ engine }: ControlsProps) {
 						onClick={() => {
 							GameState.immersiveEffects.value =
 								!GameState.immersiveEffects.value;
+							GameState.lastEvent.value = null;
 						}}
 						className={`p-2.5 rounded-xl border transition-all ${
 							effects

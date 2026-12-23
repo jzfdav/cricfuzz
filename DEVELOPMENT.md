@@ -10,59 +10,72 @@ This document covers the setup, build process, and architecture for developers c
 - **Signals**: High-performance reactive state management
 - **Tailwind CSS**: Utility-first CSS
 - **Biome**: Fast formatter and linter
+- **Vitest & Playwright**: Unit and E2E testing
 - **Lucide Icons**: Consistent, beautiful icons
 - **Framer Motion**: Smooth UI animations
 
 ## Prerequisites
 
 - Node.js 20.19+ or 22.12+ (Vite requirement)
-- npm or yarn
+- pnpm 9+
 
 ## Setup
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Start development server
-npm run dev
+pnpm dev
+
+# Typecheck & lint
+pnpm typecheck
+pnpm lint
+
+# Run unit tests (single pass)
+pnpm test:run
+
+# Run E2E tests
+pnpm test:e2e
 
 # Build for production
-npm run build
+pnpm build
 
 # Preview production build
-npm run preview
-
-# Lint and Format with Biome
-npx @biomejs/biome check --write src/
+pnpm preview
 ```
 
 ## Production Build
 
 The production build is optimized with:
-- **Minification**: JavaScript and CSS are minified using Terser
+- **Minification**: JavaScript and CSS are minified using Vite/Terser
 - **Tree Shaking**: Unused code is eliminated
 - **Asset Optimization**: Tailwind CSS is purged to include only used classes
-- **Code Splitting**: Optimized bundle sizes
+- **PWA Support**: Offline precaching via `vite-plugin-pwa`
 
-Build output is in the `dist/` directory, ready for deployment to any static hosting service (Vercel, Netlify, GitHub Pages, etc.).
+Build output is in the `dist/` directory, ready for deployment to GitHub Pages or any static host.
 
 ## Project Structure
 
 ```
 cricfuzz/
 ├── src/
-│   ├── engine/          # Game Logic (Simulation, MatchController, Stats, Commentary)
-│   ├── utils/           # Shared Math Utilities
-│   ├── components/      # Preact Components (UI)
-│   ├── App.tsx          # Main App Component
-│   ├── main.tsx         # Entry Point
-│   ├── types/           # Support Interfaces
+│   ├── components/      # Preact UI components
+│   ├── data/            # Team metadata and commentary templates
+│   ├── engine/          # Simulation, orchestration, stats, and commentary
+│   ├── hooks/           # Reusable Preact hooks
+│   ├── styles/          # Event animation CSS
+│   ├── test/            # Vitest unit tests & Playwright E2E specs
+│   ├── types/           # Shared TypeScript interfaces
+│   ├── utils/           # Math, overs formatting, flags, and color helpers
+│   ├── App.tsx          # Main App component
+│   ├── main.tsx         # Entry point
 │   └── style.css        # Tailwind directives
 ├── public/
-│   └── teams/           # Team JSON data
+│   └── teams/           # Team JSON rosters (T20, ODI, Test)
+├── docs/                # Vision, design, audit findings, and action plan
 ├── index.html           # Entry HTML
-├── tsconfig.json        # TypeScript Config
-├── vite.config.js       # Vite + Preact
-└── package.json         # Dependencies
+├── tsconfig.json        # TypeScript config
+├── vite.config.js       # Vite + Preact + PWA config
+└── package.json         # Dependencies and scripts
 ```

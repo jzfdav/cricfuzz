@@ -1,7 +1,13 @@
 import type { CommentaryEntry, MatchHistoryEntry, Player } from "../types";
+import { emptyExtras } from "../types";
 import type { CommentaryEngine } from "./CommentaryEngine";
 import { GameplayService } from "./GameplayService";
-import { GameState, resetMatchState, resetPlayerStats } from "./GameState";
+import {
+	ballsRemaining,
+	GameState,
+	resetMatchState,
+	resetPlayerStats,
+} from "./GameState";
 import { MatchSetupService } from "./MatchSetupService";
 import type { BallOutcome } from "./SimulationEngine";
 import type { StatsEngine } from "./StatsEngine";
@@ -9,6 +15,8 @@ import type { StatsEngine } from "./StatsEngine";
 export class MatchController {
 	private setup: MatchSetupService;
 	private gameplay: GameplayService;
+	private inningsTimer: ReturnType<typeof setTimeout> | null = null;
+	private resultTimer: ReturnType<typeof setTimeout> | null = null;
 
 	constructor(
 		private stats: StatsEngine,
@@ -40,11 +48,24 @@ export class MatchController {
 
 	/* --- MATCH CONTROL --- */
 
+	private clearPendingTimers() {
+		if (this.inningsTimer !== null) {
+			clearTimeout(this.inningsTimer);
+			this.inningsTimer = null;
+		}
+		if (this.resultTimer !== null) {
+			clearTimeout(this.resultTimer);
+			this.resultTimer = null;
+		}
+	}
+
 	stopMatch() {
+		this.clearPendingTimers();
 		GameState.isRunning.value = false;
 	}
 
 	startMatch(_t1: string | null, _t2: string | null, loopCallback: () => void) {
+		this.clearPendingTimers();
 		const boostPlayer = (squad: Player[]) => {
 			if (!squad || squad.length === 0) return null;
 			const p = squad[Math.floor(Math.random() * squad.length)];
@@ -63,7 +84,6 @@ export class MatchController {
 		const p2 = t2Data ? boostPlayer(t2Data.players) : null;
 
 		if (p1 && p2) {
-			console.log(`🔥 Match Winners (Boosted): ${p1.name} & ${p2.name}`);
 			this.addCommentary(
 				`Experts are keeping a close eye on ${p1.name} and ${p2.name} today - they looked in supreme touch during the warmups!`,
 				"info",
@@ -76,6 +96,8 @@ export class MatchController {
 	}
 
 	resumeMatch(loopCallback: () => void) {
+		if (GameState.matchResult.value) return;
+		this.clearPendingTimers();
 		GameState.isRunning.value = true;
 		loopCallback();
 	}
@@ -92,13 +114,10 @@ export class MatchController {
 	}
 
 	rematch(loopCallback: () => void) {
-		this.stopMatch();
 		this.resetToConfig();
-		this.resetPlayerStats();
+		this.selectRoster(GameState.format.value);
 		this.performToss();
-		GameState.view.value = "live";
-		GameState.isRunning.value = true;
-		loopCallback();
+		this.startMatch(null, null, loopCallback);
 	}
 
 	switchInnings(loopCallback: () => void) {
@@ -107,6 +126,7 @@ export class MatchController {
 		const entry: MatchHistoryEntry = {
 			team: GameState.battingTeamName.value,
 			score: GameState.score.value,
+			extras: GameState.extras.value,
 			wickets: GameState.wickets.value,
 			overs: GameState.balls.value,
 			batting: structuredClone(GameState.battingSquad.value),
@@ -121,70 +141,58 @@ export class MatchController {
 			GameState.totalTeam2Score.value += GameState.score.value;
 		}
 
-		if (GameState.format.value === "TEST" && GameState.innings.value === 3) {
-			const team1Total = GameState.totalTeam1Score.value;
-			const team2Total = GameState.totalTeam2Score.value;
-			const battingFirst = GameState.history.value[0].team;
-
-			let lead: number;
-			let _leader: string;
-
-			if (battingFirst === GameState.teams.team1Name.value) {
-				lead = team1Total - team2Total;
-				_leader = GameState.teams.team1Name.value;
-			} else {
-				lead = team2Total - team1Total;
-				_leader = GameState.teams.team2Name.value;
-			}
-
+		const isTest = GameState.format.value === "TEST";
+		const innings = GameState.innings.value;
+		const battingIsTeam1 = entry.team === GameState.teams.team1Name.value;
+		const difference =
+			GameState.totalTeam1Score.value - GameState.totalTeam2Score.value;
+		const lead = battingIsTeam1 ? difference : -difference;
+		const followOn = isTest && innings === 2 && lead <= -200;
+		if (isTest && innings === 3) {
 			if (lead < 0) {
 				this.endMatch(
-					`${GameState.bowlingTeamName.value} WINS by an innings and ${Math.abs(lead)} runs!`,
+					`${GameState.bowlingTeamName.value} WINS by an innings and ${-lead} runs!`,
+					false,
 				);
 				return;
 			}
-		}
-
-		GameState.innings.value++;
-
-		if (GameState.format.value !== "TEST" && GameState.innings.value === 2) {
-			GameState.target.value = GameState.score.value + 1;
-		} else if (
-			GameState.format.value === "TEST" &&
-			GameState.innings.value === 4
-		) {
-			const team1Total = GameState.totalTeam1Score.value;
-			const team2Total = GameState.totalTeam2Score.value;
-			const battingFirst = GameState.history.value[0].team;
-
-			if (battingFirst === GameState.teams.team1Name.value) {
-				// Team 1 batted 1st and 3rd. Team 2 batting 4th.
-				GameState.target.value = team1Total - team2Total + 1;
-			} else {
-				// Team 2 batted 1st and 3rd. Team 1 batting 4th.
-				GameState.target.value = team2Total - team1Total + 1;
+			if (ballsRemaining.value === 0) {
+				this.endMatch("MATCH DRAWN!", false);
+				return;
 			}
-		}
-
+			GameState.target.value = lead + 1;
+		} else if (!isTest) GameState.target.value = entry.score + 1;
+		GameState.innings.value++;
 		GameState.score.value = 0;
+		GameState.extras.value = emptyExtras();
+		GameState.freeHit.value = false;
+		GameState.timeline.value = [];
 		GameState.wickets.value = 0;
 		GameState.balls.value = 0;
 		GameState.allOut.value = false;
 		GameState.overRuns.value = 0;
+		GameState.overConceded.value = 0;
 		GameState.lastOverWasMaiden.value = false;
 		GameState.nextBatterIndex.value = 2;
 		GameState.inningsTimeline.value = [];
 		GameState.winProbability.value = 50;
 
-		const oldBat = GameState.battingSquad.value;
-		const oldBowl = GameState.bowlingSquad.value;
-		const oldBatName = GameState.battingTeamName.value;
-		const oldBowlName = GameState.bowlingTeamName.value;
+		if (followOn) {
+			this.addCommentary(
+				`${GameState.bowlingTeamName.value} enforce the follow-on. ${entry.team} bat again.`,
+				"intro",
+			);
+		} else {
+			const oldBat = GameState.battingSquad.value;
+			const oldBowl = GameState.bowlingSquad.value;
+			const oldBatName = GameState.battingTeamName.value;
+			const oldBowlName = GameState.bowlingTeamName.value;
 
-		GameState.battingSquad.value = oldBowl;
-		GameState.bowlingSquad.value = oldBat;
-		GameState.battingTeamName.value = oldBowlName;
-		GameState.bowlingTeamName.value = oldBatName;
+			GameState.battingSquad.value = oldBowl;
+			GameState.bowlingSquad.value = oldBat;
+			GameState.battingTeamName.value = oldBowlName;
+			GameState.bowlingTeamName.value = oldBatName;
+		}
 
 		GameState.battingSquad.value.forEach(resetPlayerStats);
 		GameState.bowlingSquad.value.forEach((p: Player) => {
@@ -199,29 +207,40 @@ export class MatchController {
 		GameState.striker.value = GameState.battingSquad.value[0];
 		GameState.nonStriker.value = GameState.battingSquad.value[1];
 
+		this.stats.bowlingEngine.reset();
+		GameState.bowler.value = "";
 		this.stats.selectBestBowler();
 
-		setTimeout(() => {
+		this.inningsTimer = setTimeout(() => {
+			this.inningsTimer = null;
+			if (GameState.view.value !== "live" || GameState.matchResult.value)
+				return;
 			GameState.isRunning.value = true;
 			loopCallback();
 		}, 2000);
 	}
 
-	endMatch(msg: string) {
+	endMatch(msg: string, recordHistory = true) {
 		this.stopMatch();
-		const entry: MatchHistoryEntry = {
-			team: GameState.battingTeamName.value,
-			score: GameState.score.value,
-			wickets: GameState.wickets.value,
-			overs: GameState.balls.value,
-			batting: structuredClone(GameState.battingSquad.value),
-			bowling: structuredClone(GameState.bowlingSquad.value),
-			timeline: structuredClone(GameState.inningsTimeline.value),
-		};
-		GameState.history.value = [...GameState.history.value, entry];
+		if (recordHistory) {
+			const entry: MatchHistoryEntry = {
+				team: GameState.battingTeamName.value,
+				score: GameState.score.value,
+				extras: GameState.extras.value,
+				wickets: GameState.wickets.value,
+				overs: GameState.balls.value,
+				batting: structuredClone(GameState.battingSquad.value),
+				bowling: structuredClone(GameState.bowlingSquad.value),
+				timeline: structuredClone(GameState.inningsTimeline.value),
+			};
+			GameState.history.value = [...GameState.history.value, entry];
+		}
 		GameState.matchResult.value = msg;
-		setTimeout(() => {
-			GameState.view.value = "result";
+		this.resultTimer = setTimeout(() => {
+			this.resultTimer = null;
+			if (GameState.matchResult.value === msg) {
+				GameState.view.value = "result";
+			}
 		}, 3000);
 	}
 
@@ -243,7 +262,9 @@ export class MatchController {
 	) {
 		if (!text) return;
 		const b = GameState.balls.value;
-		const ballIndex = b > 0 ? b - 1 : 0;
+		const latest = GameState.timeline.value[0]?.value;
+		const illegal = latest === "Wd" || latest === "Nb";
+		const ballIndex = illegal ? b : Math.max(b - 1, 0);
 		const overStr = `${Math.floor(ballIndex / 6)}.${(ballIndex % 6) + 1}`;
 
 		const entry = {

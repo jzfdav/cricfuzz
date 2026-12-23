@@ -1,7 +1,7 @@
 import type { CommentaryEntry, Player } from "../types";
 import type { CommentaryEngine } from "./CommentaryEngine";
-import { GameState } from "./GameState";
-import type { BallOutcome } from "./SimulationEngine";
+import { ballsRemaining, GameState } from "./GameState";
+import { type BallOutcome, isLegal } from "./SimulationEngine";
 import type { StatsEngine } from "./StatsEngine";
 
 export class GameplayService {
@@ -26,6 +26,8 @@ export class GameplayService {
 	processOutcome(res: BallOutcome) {
 		const striker = GameState.striker.value;
 		const oldRuns = striker.batStats.runs;
+		striker.batStats.entered = true;
+		GameState.nonStriker.value.batStats.entered = true;
 
 		this.stats.updateStats(res, striker, GameState.bowler.value);
 		const newRuns = striker.batStats.runs;
@@ -51,7 +53,7 @@ export class GameplayService {
 					GameState.battingSquad.value[GameState.nextBatterIndex.value];
 				if (nextBatter) {
 					this.addCommentary(
-						this.commentary.getNewBatterCommentary(nextBatter.name),
+						this.commentary.getNewBatterCommentary(nextBatter.name, nextBatter),
 						"intro",
 					);
 				}
@@ -118,34 +120,53 @@ export class GameplayService {
 					"run",
 				);
 			}
-
-			if (runsScored % 2 !== 0) this.swapBatters();
 		}
 
-		if (GameState.balls.value > 0 && GameState.balls.value % 6 === 0) {
-			if (GameState.overRuns.value === 0 && !GameState.allOut.value) {
+		if (!isLegal(res)) return;
+		const overComplete = GameState.balls.value % 6 === 0;
+		if (overComplete) {
+			if (GameState.overConceded.value === 0) {
 				const bowlerObj = GameState.bowlingSquad.value.find(
 					(p: Player) => p.name === GameState.bowler.value,
 				);
 				if (bowlerObj) bowlerObj.bowlStats.maidens++;
-				this.addCommentary(this.commentary.getMaidenCommentary(), "maiden");
+				this.addCommentary(
+					this.commentary.getMaidenCommentary(GameState.bowler.value),
+					"maiden",
+				);
 			}
 			GameState.overRuns.value = 0;
-			this.swapBatters();
-			this.stats.selectBestBowler();
+			GameState.overConceded.value = 0;
 		}
+		const target = GameState.target.value;
+		if (
+			this.inningsExhausted() ||
+			(target !== null && GameState.score.value >= target)
+		)
+			return;
+
+		// An odd run on the sixth ball cancels the change of ends.
+		const changedEnds = !res.isWicket && runsScored % 2 !== 0;
+		if (changedEnds !== overComplete) this.swapBatters();
+		if (overComplete) this.stats.selectBestBowler();
+	}
+
+	private inningsExhausted() {
+		return (
+			GameState.allOut.value ||
+			GameState.wickets.value >= 10 ||
+			ballsRemaining.value === 0
+		);
 	}
 
 	checkGameStatus(loopCallback: () => void) {
 		const format = GameState.format.value;
-		const config = GameState.formatConfigs[format];
-		const balls = GameState.balls.value;
+
 		const wickets = GameState.wickets.value;
 		const score = GameState.score.value;
 		const target = GameState.target.value;
 		const inn = GameState.innings.value;
-		const inningsEnded =
-			GameState.allOut.value || wickets >= 10 || balls >= config.balls;
+		const inningsEnded = this.inningsExhausted();
 
 		if (format === "TEST") {
 			if (inn === 4) {
@@ -155,29 +176,28 @@ export class GameplayService {
 					);
 					return;
 				}
-				if (inningsEnded) {
-					if (target && score < target - 1)
+				if (inningsEnded && target !== null) {
+					if (!GameState.allOut.value && wickets < 10)
+						this.endMatch("MATCH DRAWN!");
+					else if (score === target - 1) this.endMatch("MATCH TIED!");
+					else
 						this.endMatch(
 							`${GameState.bowlingTeamName.value} WINS by ${target - 1 - score} runs!`,
 						);
-					else if (target && score === target - 1) {
-						if (GameState.allOut.value || wickets >= 10)
-							this.endMatch("MATCH TIED!");
-						else this.endMatch("MATCH DRAWN!");
-					} else {
-						this.endMatch("MATCH DRAWN!");
-					}
+				}
+			} else if (inningsEnded) {
+				if (
+					ballsRemaining.value === 0 &&
+					(inn !== 3 || (!GameState.allOut.value && wickets < 10))
+				) {
+					this.endMatch("MATCH DRAWN!");
 					return;
 				}
-			} else {
-				if (inningsEnded) {
-					this.addCommentary(`End of Innings ${inn}.`, "intro");
-					this.switchInnings(loopCallback);
-				}
+				this.addCommentary(`End of Innings ${inn}.`, "intro");
+				this.switchInnings(loopCallback);
 			}
 			return;
 		}
-
 		if (inn === 1) {
 			if (inningsEnded) {
 				this.addCommentary("End of 1st Innings.", "intro");

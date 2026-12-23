@@ -1,4 +1,5 @@
 import { useState } from "preact/hooks";
+import { TEAMS } from "../data/teams";
 import type { GameEngine } from "../engine/GameEngine";
 import { type FormatType, GameState } from "../engine/GameState";
 import { getTeamFlag } from "../utils";
@@ -12,16 +13,20 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 	const [t2, setT2] = useState("aus");
 	const [format, setFormat] = useState<FormatType>("T20");
 	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState<string | null>(null);
 
 	const handleStart = async () => {
 		setLoading(true);
+		setError(null);
 		try {
 			GameState.format.value = format;
 			await engine.loadTeams(t1, t2);
 			engine.performToss();
 			engine.startMatch(t1, t2);
 		} catch (e: unknown) {
-			alert(`Failed to load teams: ${(e as Error).message}`);
+			setError(
+				`Failed to load teams: ${(e as Error).message || "Please try again."}`,
+			);
 		} finally {
 			setLoading(false);
 		}
@@ -37,25 +42,12 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 		}
 	};
 
-	const teams = [
-		{ id: "ind", name: "India" },
-		{ id: "aus", name: "Australia" },
-		{ id: "eng", name: "England" },
-		{ id: "afg", name: "Afghanistan" },
-		{ id: "ban", name: "Bangladesh" },
-		{ id: "ire", name: "Ireland" },
-		{ id: "nz", name: "New Zealand" },
-		{ id: "sl", name: "Sri Lanka" },
-		{ id: "wi", name: "West Indies" },
-		{ id: "zim", name: "Zimbabwe" },
-	];
-
 	const randomizeTeams = () => {
-		const idx1 = Math.floor(Math.random() * teams.length);
-		let idx2 = Math.floor(Math.random() * teams.length);
-		while (idx2 === idx1) idx2 = Math.floor(Math.random() * teams.length);
-		setT1(teams[idx1].id);
-		setT2(teams[idx2].id);
+		const idx1 = Math.floor(Math.random() * TEAMS.length);
+		let idx2 = Math.floor(Math.random() * TEAMS.length);
+		while (idx2 === idx1) idx2 = Math.floor(Math.random() * TEAMS.length);
+		setT1(TEAMS[idx1].id);
+		setT2(TEAMS[idx2].id);
 	};
 
 	return (
@@ -86,13 +78,13 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 						<TeamSelect
 							value={t1}
 							onChange={(v) => preventSame(v, true)}
-							teams={teams}
+							teams={TEAMS}
 						/>
 						<span className="font-black text-gray-600 text-sm">VS</span>
 						<TeamSelect
 							value={t2}
 							onChange={(v) => preventSame(v, false)}
-							teams={teams}
+							teams={TEAMS}
 							alignRight
 						/>
 					</div>
@@ -144,6 +136,15 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 					</div>
 				</div>
 
+				{error && (
+					<div
+						role="alert"
+						className="bg-red-900/20 border border-red-500/40 text-red-400 text-xs font-medium rounded-xl p-3 text-center"
+					>
+						{error}
+					</div>
+				)}
+
 				<button
 					type="button"
 					onClick={handleStart}
@@ -175,7 +176,7 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 interface TeamSelectProps {
 	value: string;
 	onChange: (val: string) => void;
-	teams: { id: string; name: string }[];
+	teams: readonly { id: string; name: string }[];
 	alignRight?: boolean;
 }
 

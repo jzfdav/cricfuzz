@@ -7,7 +7,7 @@ export default defineConfig({
 		preact(),
 		VitePWA({
 			registerType: "autoUpdate",
-			includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
+			includeAssets: ["favicon.ico", "favicon.svg", "apple-touch-icon.png"],
 			manifest: {
 				name: "CricFuzz",
 				short_name: "CricFuzz",
