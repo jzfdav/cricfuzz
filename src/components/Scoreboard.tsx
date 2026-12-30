@@ -4,6 +4,7 @@ import {
 	currentOver,
 	currentPhase,
 	GameState,
+	matchConditions,
 	requiredRunRate,
 	runRate,
 } from "../engine/GameState";
@@ -24,6 +25,7 @@ export function Scoreboard() {
 
 	return (
 		<header className="bg-[#161B22] p-5 border-b border-amber-500/30 sticky top-0 z-20 shadow-lg">
+			<p className="text-xs text-gray-400 mb-1">{matchConditions.value}</p>
 			<div className="flex justify-between items-end mb-2">
 				<div>
 					<div className="flex items-center gap-2">

@@ -7,304 +7,930 @@
 			{
 				"name": "Rahmanullah Gurbaz",
 				"role": "WicketKeeper",
-				"battingSkill": 90,
+				"battingSkill": 82,
 				"bowlingSkill": 0,
 				"bowlingStyle": "Pace",
-				"aggression": 96,
-				"economy": 0
+				"aggression": 88,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.01084,
+						"wicket": 1.02194
+					},
+					"Spin": {
+						"boundary": 0.97945,
+						"wicket": 0.95843
+					},
+					"bowlers": {
+						"Mustafizur Rahman": {
+							"boundary": 0.9918,
+							"wicket": 1.01706
+						},
+						"Taskin Ahmed": {
+							"boundary": 0.99206,
+							"wicket": 1.0309
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 80.9635,
+					"aggression": 87.469
+				}
 			},
 			{
 				"name": "Ibrahim Zadran",
 				"role": "Batter",
-				"battingSkill": 88,
-				"bowlingSkill": 10,
+				"battingSkill": 89,
+				"bowlingSkill": 0,
 				"bowlingStyle": "Pace",
-				"aggression": 82,
-				"economy": 0
+				"aggression": 78,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.02799,
+						"wicket": 1.03887
+					},
+					"Spin": {
+						"boundary": 0.95879,
+						"wicket": 0.94276
+					}
+				},
+				"form": {
+					"battingSkill": 87.9757,
+					"aggression": 77.9569
+				}
+			},
+			{
+				"name": "Sediqullah Atal",
+				"role": "Batter",
+				"battingSkill": 78,
+				"bowlingSkill": 0,
+				"bowlingStyle": "Pace",
+				"aggression": 80,
+				"economy": 0,
+				"form": {
+					"battingSkill": 76.6867,
+					"aggression": 79.6896
+				}
+			},
+			{
+				"name": "Shahidullah Kamal",
+				"role": "All-Rounder",
+				"battingSkill": 81,
+				"bowlingSkill": 87,
+				"bowlingStyle": "Spin",
+				"aggression": 84,
+				"economy": 8.29,
+				"form": {
+					"battingSkill": 80.8815,
+					"aggression": 83.8151,
+					"bowlingSkill": 87.1063,
+					"economy": 8.2916
+				}
 			},
 			{
 				"name": "Azmatullah Omarzai",
 				"role": "All-Rounder",
-				"battingSkill": 86,
-				"bowlingSkill": 85,
-				"bowlingStyle": "Pace",
-				"aggression": 88,
-				"economy": 8.0
-			},
-			{
-				"name": "Mohammad Nabi",
-				"role": "All-Rounder",
-				"battingSkill": 85,
+				"battingSkill": 77,
 				"bowlingSkill": 88,
-				"bowlingStyle": "Spin",
-				"aggression": 85,
-				"economy": 7.2
+				"bowlingStyle": "Pace",
+				"aggression": 87,
+				"economy": 8.24,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00595,
+						"wicket": 1.02452
+					},
+					"Spin": {
+						"boundary": 0.99287,
+						"wicket": 0.97062
+					}
+				},
+				"form": {
+					"battingSkill": 78.8923,
+					"aggression": 88.1085,
+					"bowlingSkill": 89.019,
+					"economy": 8.2701
+				}
 			},
 			{
-				"name": "Najibullah Zadran",
+				"name": "Ijaz Ahmadzai",
 				"role": "Batter",
-				"battingSkill": 84,
-				"bowlingSkill": 0,
+				"battingSkill": 83,
+				"bowlingSkill": 77,
 				"bowlingStyle": "Pace",
-				"aggression": 94,
-				"economy": 0
+				"aggression": 91,
+				"economy": 8.6,
+				"form": {
+					"battingSkill": 84.3042,
+					"aggression": 91.8965
+				}
 			},
 			{
 				"name": "Rashid Khan",
 				"role": "Bowler",
-				"battingSkill": 70,
-				"bowlingSkill": 99,
+				"battingSkill": 65,
+				"bowlingSkill": 96,
 				"bowlingStyle": "Spin",
-				"aggression": 95,
-				"economy": 6.2
+				"aggression": 85,
+				"economy": 6.22,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.01204,
+						"wicket": 0.99639
+					},
+					"Spin": {
+						"boundary": 0.95011,
+						"wicket": 1.01498
+					}
+				},
+				"form": {
+					"battingSkill": 65.8873,
+					"aggression": 85.7582,
+					"bowlingSkill": 95.1231,
+					"economy": 6.2706
+				}
 			},
 			{
 				"name": "Noor Ahmad",
 				"role": "Bowler",
-				"battingSkill": 15,
-				"bowlingSkill": 92,
+				"battingSkill": 51,
+				"bowlingSkill": 82,
 				"bowlingStyle": "Spin",
-				"aggression": 40,
-				"economy": 6.8
+				"aggression": 71,
+				"economy": 7.53,
+				"form": {
+					"battingSkill": 50.8281,
+					"aggression": 71.1339,
+					"bowlingSkill": 83.2691,
+					"economy": 7.5272
+				}
 			},
 			{
 				"name": "Mujeeb Ur Rahman",
 				"role": "Bowler",
-				"battingSkill": 20,
-				"bowlingSkill": 90,
+				"battingSkill": 51,
+				"bowlingSkill": 88,
 				"bowlingStyle": "Spin",
-				"aggression": 35,
-				"economy": 6.5
+				"aggression": 73,
+				"economy": 6.83,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.98822,
+						"wicket": 0.99628
+					},
+					"Spin": {
+						"boundary": 1.01247,
+						"wicket": 1.00394
+					}
+				},
+				"form": {
+					"battingSkill": 50.8357,
+					"aggression": 73.0343,
+					"bowlingSkill": 86.4192,
+					"economy": 6.9198
+				}
 			},
 			{
 				"name": "Fazalhaq Farooqi",
 				"role": "Bowler",
-				"battingSkill": 10,
-				"bowlingSkill": 93,
-				"bowlingStyle": "Pace",
-				"aggression": 30,
-				"economy": 7.5
-			},
-			{
-				"name": "Naveen-ul-Haq",
-				"role": "Bowler",
-				"battingSkill": 15,
+				"battingSkill": 45,
 				"bowlingSkill": 88,
 				"bowlingStyle": "Pace",
-				"aggression": 35,
-				"economy": 7.8
+				"aggression": 63,
+				"economy": 7.19,
+				"form": {
+					"aggression": 62.9503,
+					"bowlingSkill": 88.1989,
+					"economy": 7.2137
+				}
 			},
 			{
-				"name": "Gulbadin Naib",
-				"role": "All-Rounder",
-				"battingSkill": 82,
-				"bowlingSkill": 83,
+				"name": "Farid Ahmad Malik",
+				"role": "Bowler",
+				"battingSkill": 55,
+				"bowlingSkill": 92,
 				"bowlingStyle": "Pace",
-				"aggression": 92,
-				"economy": 8.5
+				"aggression": 68,
+				"economy": 8.57,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00581,
+						"wicket": 1.0
+					},
+					"Spin": {
+						"boundary": 0.99383,
+						"wicket": 1.0
+					}
+				},
+				"form": {
+					"bowlingSkill": 91.664,
+					"economy": 8.6076
+				}
 			}
 		],
 		"odi": [
 			{
 				"name": "Rahmanullah Gurbaz",
 				"role": "WicketKeeper",
-				"battingSkill": 92,
+				"battingSkill": 82,
 				"bowlingSkill": 0,
 				"bowlingStyle": "Pace",
-				"aggression": 90,
-				"economy": 0
+				"aggression": 84,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00311,
+						"wicket": 1.01781
+					},
+					"Spin": {
+						"boundary": 0.99377,
+						"wicket": 0.96437
+					},
+					"bowlers": {
+						"Mustafizur Rahman": {
+							"boundary": 1.00485,
+							"wicket": 1.01469
+						},
+						"Taskin Ahmed": {
+							"boundary": 0.97016,
+							"wicket": 1.00187
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 80.9106,
+					"aggression": 84.3951
+				}
 			},
-			{
-				"name": "Ibrahim Zadran",
-				"role": "Batter",
-				"battingSkill": 91,
-				"bowlingSkill": 0,
-				"bowlingStyle": "Pace",
-				"aggression": 80,
-				"economy": 0
-			},
-			{
-				"name": "Rahmat Shah",
-				"role": "Batter",
-				"battingSkill": 89,
-				"bowlingSkill": 25,
-				"bowlingStyle": "Spin",
-				"aggression": 72,
-				"economy": 5.5
-			},
-			{
-				"name": "Hashmatullah Shahidi",
-				"role": "Batter",
-				"battingSkill": 88,
-				"bowlingSkill": 0,
-				"bowlingStyle": "Pace",
-				"aggression": 70,
-				"economy": 0
-			},
-			{
-				"name": "Azmatullah Omarzai",
-				"role": "All-Rounder",
-				"battingSkill": 88,
-				"bowlingSkill": 86,
-				"bowlingStyle": "Pace",
-				"aggression": 85,
-				"economy": 5.8
-			},
-			{
-				"name": "Mohammad Nabi",
-				"role": "All-Rounder",
-				"battingSkill": 84,
-				"bowlingSkill": 89,
-				"bowlingStyle": "Spin",
-				"aggression": 80,
-				"economy": 4.8
-			},
-			{
-				"name": "Rashid Khan",
-				"role": "Bowler",
-				"battingSkill": 65,
-				"bowlingSkill": 99,
-				"bowlingStyle": "Spin",
-				"aggression": 90,
-				"economy": 4.5
-			},
-			{
-				"name": "Mujeeb Ur Rahman",
-				"role": "Bowler",
-				"battingSkill": 20,
-				"bowlingSkill": 91,
-				"bowlingStyle": "Spin",
-				"aggression": 30,
-				"economy": 4.8
-			},
-			{
-				"name": "Fazalhaq Farooqi",
-				"role": "Bowler",
-				"battingSkill": 10,
-				"bowlingSkill": 92,
-				"bowlingStyle": "Pace",
-				"aggression": 35,
-				"economy": 5.5
-			},
-			{
-				"name": "Naveen-ul-Haq",
-				"role": "Bowler",
-				"battingSkill": 15,
-				"bowlingSkill": 86,
-				"bowlingStyle": "Pace",
-				"aggression": 40,
-				"economy": 6.2
-			},
-			{
-				"name": "Ikram Alikhil",
-				"role": "WicketKeeper",
-				"battingSkill": 80,
-				"bowlingSkill": 0,
-				"bowlingStyle": "Pace",
-				"aggression": 72,
-				"economy": 0
-			}
-		],
-		"test": [
 			{
 				"name": "Ibrahim Zadran",
 				"role": "Batter",
 				"battingSkill": 90,
 				"bowlingSkill": 0,
 				"bowlingStyle": "Pace",
-				"aggression": 65,
-				"economy": 0
+				"aggression": 78,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.98816,
+						"wicket": 1.0367
+					},
+					"Spin": {
+						"boundary": 1.02043,
+						"wicket": 0.9367
+					},
+					"bowlers": {
+						"Maheesh Theekshana": {
+							"boundary": 1.03222,
+							"wicket": 0.93847
+						},
+						"Taskin Ahmed": {
+							"boundary": 1.00564,
+							"wicket": 1.00573
+						},
+						"Wanindu Hasaranga": {
+							"boundary": 1.03662,
+							"wicket": 0.90838
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 90.9078,
+					"aggression": 77.9557
+				}
 			},
 			{
 				"name": "Rahmat Shah",
 				"role": "Batter",
-				"battingSkill": 88,
-				"bowlingSkill": 30,
+				"battingSkill": 81,
+				"bowlingSkill": 81,
 				"bowlingStyle": "Spin",
-				"aggression": 60,
-				"economy": 4.0
+				"aggression": 70,
+				"economy": 5.81,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.9734,
+						"wicket": 0.99604
+					},
+					"Spin": {
+						"boundary": 1.03825,
+						"wicket": 1.00569
+					},
+					"bowlers": {
+						"Alzarri Joseph": {
+							"boundary": 0.96428,
+							"wicket": 0.9699
+						},
+						"Blessing Muzarabani": {
+							"boundary": 1.01105,
+							"wicket": 1.04132
+						},
+						"George Dockrell": {
+							"boundary": 1.0621,
+							"wicket": 1.05569
+						},
+						"Maheesh Theekshana": {
+							"boundary": 1.04842,
+							"wicket": 0.99875
+						},
+						"Mehidy Hasan Miraz": {
+							"boundary": 1.03035,
+							"wicket": 0.99577
+						},
+						"Mustafizur Rahman": {
+							"boundary": 0.95971,
+							"wicket": 0.96801
+						},
+						"Shoriful Islam": {
+							"boundary": 0.96312,
+							"wicket": 0.99893
+						},
+						"Sikandar Raza": {
+							"boundary": 1.04505,
+							"wicket": 0.98376
+						},
+						"Taskin Ahmed": {
+							"boundary": 0.95916,
+							"wicket": 1.04604
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 82.3598,
+					"aggression": 70.5367
+				}
 			},
 			{
 				"name": "Hashmatullah Shahidi",
 				"role": "Batter",
-				"battingSkill": 86,
-				"bowlingSkill": 0,
+				"battingSkill": 80,
+				"bowlingSkill": 66,
 				"bowlingStyle": "Pace",
-				"aggression": 55,
-				"economy": 0
+				"aggression": 68,
+				"economy": 5.85,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.9968,
+						"wicket": 1.02149
+					},
+					"Spin": {
+						"boundary": 1.00287,
+						"wicket": 0.98074
+					},
+					"bowlers": {
+						"Kuldeep Yadav": {
+							"boundary": 0.98199,
+							"wicket": 1.01343
+						},
+						"Maheesh Theekshana": {
+							"boundary": 1.01326,
+							"wicket": 0.95125
+						},
+						"Mehidy Hasan Miraz": {
+							"boundary": 0.97388,
+							"wicket": 0.99327
+						},
+						"Sikandar Raza": {
+							"boundary": 1.00671,
+							"wicket": 0.96372
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 82.0006,
+					"aggression": 68.8235,
+					"economy": 5.8403
+				}
 			},
 			{
-				"name": "Nasir Jamal",
+				"name": "Sediqullah Atal",
 				"role": "Batter",
-				"battingSkill": 78,
-				"bowlingSkill": 0,
+				"battingSkill": 85,
+				"bowlingSkill": 74,
 				"bowlingStyle": "Pace",
-				"aggression": 58,
-				"economy": 0
+				"aggression": 81,
+				"economy": 5.68,
+				"form": {
+					"battingSkill": 86.1654,
+					"aggression": 81.4291
+				}
 			},
 			{
 				"name": "Azmatullah Omarzai",
 				"role": "All-Rounder",
-				"battingSkill": 85,
+				"battingSkill": 81,
 				"bowlingSkill": 88,
 				"bowlingStyle": "Pace",
-				"aggression": 70,
-				"economy": 3.8
+				"aggression": 88,
+				"economy": 5.36,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.01244,
+						"wicket": 0.99605
+					},
+					"Spin": {
+						"boundary": 0.98896,
+						"wicket": 1.0035
+					}
+				},
+				"form": {
+					"battingSkill": 79.8548,
+					"aggression": 88.0363,
+					"bowlingSkill": 88.1008,
+					"economy": 5.3444
+				}
+			},
+			{
+				"name": "Mohammad Nabi",
+				"role": "All-Rounder",
+				"battingSkill": 72,
+				"bowlingSkill": 76,
+				"bowlingStyle": "Spin",
+				"aggression": 82,
+				"economy": 4.34,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.02186,
+						"wicket": 1.0522
+					},
+					"Spin": {
+						"boundary": 0.97998,
+						"wicket": 0.9522
+					},
+					"bowlers": {
+						"George Dockrell": {
+							"boundary": 0.95698,
+							"wicket": 0.91958
+						},
+						"Sikandar Raza": {
+							"boundary": 0.99708,
+							"wicket": 0.93288
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 71.4635,
+					"aggression": 82.0193,
+					"bowlingSkill": 76.2258,
+					"economy": 4.3378
+				}
 			},
 			{
 				"name": "Rashid Khan",
 				"role": "Bowler",
 				"battingSkill": 60,
-				"bowlingSkill": 99,
+				"bowlingSkill": 94,
 				"bowlingStyle": "Spin",
-				"aggression": 80,
-				"economy": 3.5
+				"aggression": 91,
+				"economy": 4.29,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.02426,
+						"wicket": 1.01554
+					},
+					"Spin": {
+						"boundary": 0.95592,
+						"wicket": 0.97177
+					},
+					"bowlers": {
+						"George Dockrell": {
+							"boundary": 0.98738,
+							"wicket": 0.95748
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 59.6754,
+					"aggression": 90.8395,
+					"bowlingSkill": 96.5979,
+					"economy": 4.2936
+				}
 			},
 			{
-				"name": "Zahir Khan",
+				"name": "AM Ghazanfar",
 				"role": "Bowler",
-				"battingSkill": 10,
+				"battingSkill": 40,
+				"bowlingSkill": 89,
+				"bowlingStyle": "Spin",
+				"aggression": 79,
+				"economy": 4.58,
+				"form": {
+					"battingSkill": 39.862,
+					"aggression": 78.95,
+					"bowlingSkill": 87.6463,
+					"economy": 4.5576
+				}
+			},
+			{
+				"name": "Fazalhaq Farooqi",
+				"role": "Bowler",
+				"battingSkill": 40,
+				"bowlingSkill": 87,
+				"bowlingStyle": "Pace",
+				"aggression": 68,
+				"economy": 5.71,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.0219,
+						"wicket": 0.99366
+					},
+					"Spin": {
+						"boundary": 0.98686,
+						"wicket": 1.0038
+					}
+				},
+				"form": {
+					"battingSkill": 39.9739,
+					"aggression": 67.9556,
+					"bowlingSkill": 87.8449,
+					"economy": 5.6772
+				}
+			},
+			{
+				"name": "Yamin Ahmadzai",
+				"role": "Bowler",
+				"battingSkill": 42,
 				"bowlingSkill": 88,
+				"bowlingStyle": "Pace",
+				"aggression": 67,
+				"economy": 5.27,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.01343,
+						"wicket": 1.00061
+					},
+					"Spin": {
+						"boundary": 0.97761,
+						"wicket": 0.99898
+					}
+				},
+				"form": {
+					"battingSkill": 42.0631,
+					"aggression": 66.8493,
+					"bowlingSkill": 89.569,
+					"economy": 5.2613
+				}
+			}
+		],
+		"test": [
+			{
+				"name": "Abdul Malik",
+				"role": "Batter",
+				"battingSkill": 67,
+				"bowlingSkill": 64,
+				"bowlingStyle": "Pace",
+				"aggression": 62,
+				"economy": 3.99,
+				"form": {
+					"battingSkill": 67.8098,
+					"aggression": 61.9285,
+					"bowlingSkill": 64.6732,
+					"economy": 3.991
+				}
+			},
+			{
+				"name": "Sediqullah Atal",
+				"role": "Batter",
+				"battingSkill": 85,
+				"bowlingSkill": 67,
+				"bowlingStyle": "Pace",
+				"aggression": 57,
+				"economy": 3.7,
+				"form": {
+					"battingSkill": 85.6148,
+					"aggression": 56.9406
+				}
+			},
+			{
+				"name": "Rahmat Shah",
+				"role": "Batter",
+				"battingSkill": 92,
+				"bowlingSkill": 69,
 				"bowlingStyle": "Spin",
-				"aggression": 30,
-				"economy": 4.2
+				"aggression": 62,
+				"economy": 3.6,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.98781,
+						"wicket": 1.0294
+					},
+					"Spin": {
+						"boundary": 1.00449,
+						"wicket": 0.98917
+					}
+				},
+				"form": {
+					"battingSkill": 94.045,
+					"aggression": 61.8008
+				}
 			},
 			{
-				"name": "Naveed Zadran",
-				"role": "Bowler",
-				"battingSkill": 20,
-				"bowlingSkill": 85,
+				"name": "Hashmatullah Shahidi",
+				"role": "Batter",
+				"battingSkill": 85,
+				"bowlingSkill": 56,
 				"bowlingStyle": "Pace",
-				"aggression": 40,
-				"economy": 3.6
+				"aggression": 59,
+				"economy": 3.69,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.97323,
+						"wicket": 0.9492
+					},
+					"Spin": {
+						"boundary": 1.01118,
+						"wicket": 1.02122
+					}
+				},
+				"form": {
+					"battingSkill": 83.1045,
+					"aggression": 59.2477,
+					"bowlingSkill": 56.4576,
+					"economy": 3.6923
+				}
 			},
 			{
-				"name": "Nijat Masood",
-				"role": "Bowler",
-				"battingSkill": 15,
-				"bowlingSkill": 84,
-				"bowlingStyle": "Pace",
-				"aggression": 35,
-				"economy": 3.8
+				"name": "Shahidullah Kamal",
+				"role": "All-Rounder",
+				"battingSkill": 72,
+				"bowlingSkill": 75,
+				"bowlingStyle": "Spin",
+				"aggression": 63,
+				"economy": 3.28,
+				"form": {
+					"battingSkill": 71.4988,
+					"aggression": 63.0227,
+					"economy": 3.2905
+				}
 			},
 			{
 				"name": "Ikram Alikhil",
 				"role": "WicketKeeper",
-				"battingSkill": 75,
+				"battingSkill": 77,
 				"bowlingSkill": 0,
 				"bowlingStyle": "Pace",
-				"aggression": 60,
-				"economy": 0
+				"aggression": 55,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00269,
+						"wicket": 0.99234
+					},
+					"Spin": {
+						"boundary": 0.99839,
+						"wicket": 1.0046
+					}
+				},
+				"form": {
+					"battingSkill": 77.9274,
+					"aggression": 55.1315
+				}
+			},
+			{
+				"name": "Ismat Alam",
+				"role": "All-Rounder",
+				"battingSkill": 74,
+				"bowlingSkill": 83,
+				"bowlingStyle": "Pace",
+				"aggression": 59,
+				"economy": 2.96,
+				"form": {
+					"battingSkill": 73.2301,
+					"aggression": 58.3863,
+					"bowlingSkill": 83.0763,
+					"economy": 2.9496
+				}
 			},
 			{
 				"name": "Qais Ahmad",
 				"role": "Bowler",
-				"battingSkill": 50,
-				"bowlingSkill": 86,
+				"battingSkill": 57,
+				"bowlingSkill": 83,
 				"bowlingStyle": "Spin",
-				"aggression": 75,
-				"economy": 4.5
+				"aggression": 59,
+				"economy": 3.81,
+				"form": {
+					"battingSkill": 57.9247,
+					"aggression": 59.1209,
+					"bowlingSkill": 82.8457,
+					"economy": 3.8138
+				}
+			},
+			{
+				"name": "Zia Ur Rahman Akbar",
+				"role": "Bowler",
+				"battingSkill": 42,
+				"bowlingSkill": 73,
+				"bowlingStyle": "Spin",
+				"aggression": 48,
+				"economy": 3.23,
+				"form": {
+					"battingSkill": 42.0869,
+					"aggression": 47.4908,
+					"bowlingSkill": 71.4426,
+					"economy": 3.2415
+				}
+			},
+			{
+				"name": "Mohammad Saleem Safi",
+				"role": "Bowler",
+				"battingSkill": 40,
+				"bowlingSkill": 87,
+				"bowlingStyle": "Pace",
+				"aggression": 55,
+				"economy": 3.49,
+				"form": {
+					"battingSkill": 40.5091,
+					"aggression": 55.1014,
+					"bowlingSkill": 86.9454,
+					"economy": 3.4767
+				}
+			},
+			{
+				"name": "Yamin Ahmadzai",
+				"role": "Bowler",
+				"battingSkill": 37,
+				"bowlingSkill": 84,
+				"bowlingStyle": "Pace",
+				"aggression": 49,
+				"economy": 3.25,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.98618,
+						"wicket": 1.0047
+					},
+					"Spin": {
+						"boundary": 1.00439,
+						"wicket": 0.99851
+					}
+				},
+				"form": {
+					"battingSkill": 37.2904,
+					"aggression": 48.7707,
+					"bowlingSkill": 83.9433,
+					"economy": 3.2651
+				}
 			}
 		]
+	},
+	"conditions": {
+		"T20": {
+			"date": "2026-12-27",
+			"flatThreshold": 0.1742025708164723,
+			"opponents": {
+				"AUS": {
+					"neutral": 0.9666666666666667,
+					"home": 0.9816666666666667,
+					"away": 0.9650967293449315
+				},
+				"BAN": {
+					"neutral": 0.9981900452488688,
+					"home": 1.0131900452488687,
+					"away": 0.9935334363234932
+				},
+				"ENG": {
+					"neutral": 0.959918200408998,
+					"home": 0.9749182004089979,
+					"away": 0.959918200408998
+				},
+				"IND": {
+					"neutral": 0.9613963039014374,
+					"home": 0.9763963039014374,
+					"away": 0.9578598453310103
+				},
+				"IRE": {
+					"neutral": 1.0141176470588236,
+					"home": 1.0291176470588235,
+					"away": 1.0121575976386683
+				},
+				"NZ": {
+					"neutral": 0.976068376068376,
+					"home": 0.9910683760683761,
+					"away": 0.976068376068376
+				},
+				"SL": {
+					"neutral": 1.0,
+					"home": 1.015,
+					"away": 0.9987936732081478
+				},
+				"WI": {
+					"neutral": 0.9859649122807017,
+					"home": 1.0009649122807018,
+					"away": 0.9784649122807018
+				},
+				"ZIM": {
+					"neutral": 1.019047619047619,
+					"home": 1.034047619047619,
+					"away": 1.022609304140325
+				}
+			}
+		},
+		"ODI": {
+			"date": "2026-12-20",
+			"flatThreshold": 0.20386146260321986,
+			"opponents": {
+				"AUS": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 0.9991714845232568
+				},
+				"BAN": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 0.9993940799599356
+				},
+				"ENG": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 0.9984178424296997
+				},
+				"IND": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 0.9946841683366734
+				},
+				"IRE": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 1.0014992363633444
+				},
+				"NZ": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 0.9991779817279277
+				},
+				"SL": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 0.9960556145386655
+				},
+				"WI": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 1.000234082011147
+				},
+				"ZIM": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 0.9988672354116147
+				}
+			}
+		},
+		"TEST": {
+			"date": "2026-12-01",
+			"flatThreshold": 0.2,
+			"opponents": {
+				"AUS": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.0
+				},
+				"BAN": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.0003461189803249
+				},
+				"ENG": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.0
+				},
+				"IND": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 0.9973463253509496
+				},
+				"IRE": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.0
+				},
+				"NZ": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.0
+				},
+				"SL": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 0.9985920812482401
+				},
+				"WI": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.0
+				},
+				"ZIM": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.000990315590424
+				}
+			}
+		}
+	},
+	"formWindow": {
+		"from": "2026-12-30",
+		"until": "2027-03-30"
 	}
 }

@@ -190,3 +190,28 @@ test("event effects keep the center clear and respect motion settings", async ({
 	await page.getByTitle("Effects On").click();
 	await expect(glow).toHaveCount(0);
 });
+
+test("changing the host updates the venue and keeps it through a rematch", async ({
+	page,
+}) => {
+	await page.clock.install();
+	await page.goto("/");
+	await page.setViewportSize({ width: 390, height: 844 });
+	const venue = page.getByLabel("Venue", { exact: true });
+	await expect(venue).toHaveValue("neutral");
+	await venue.selectOption("second");
+	await page.getByLabel("Team 2", { exact: true }).selectOption("ban");
+	await expect(venue.locator("option:checked")).toHaveText(
+		"Dhaka · Bangladesh home",
+	);
+	await page.getByRole("button", { name: "Start Match" }).click();
+	const host = page.getByText(/Dhaka · Bangladesh home · .* pitch/);
+	await expect(host).toBeVisible();
+	await page.getByRole("slider").press("End");
+	await page.clock.runFor(30000);
+	await expect(page.getByText("Match Finished")).toBeVisible();
+	await expect(host).toBeVisible();
+	await page.getByRole("button", { name: /Rematch/ }).click();
+	await expect(page.getByTitle("Pause", { exact: true })).toBeVisible();
+	await expect(host).toBeVisible();
+});

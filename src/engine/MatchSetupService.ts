@@ -1,7 +1,9 @@
 import type { Player, Squad, TeamData } from "../types";
 import type { CommentaryEngine } from "./CommentaryEngine";
-import { GameState } from "./GameState";
+import { type FormatType, GameState } from "./GameState";
 import type { StatsEngine } from "./StatsEngine";
+
+import { selectPitch, skillMultiplier } from "./Venue";
 
 export class MatchSetupService {
 	constructor(
@@ -35,7 +37,11 @@ export class MatchSetupService {
 		}
 	}
 
-	selectRoster(format: string) {
+	selectRoster(
+		format: string,
+		strength?: number,
+		asOf = new Date().toISOString().slice(0, 10),
+	) {
 		const d1 = GameState.teams.team1Data.value;
 		const d2 = GameState.teams.team2Data.value;
 		if (!d1 || !d2) return;
@@ -49,25 +55,41 @@ export class MatchSetupService {
 			return d.players || [];
 		};
 
-		const initStats = (p: Partial<Player>): Player => {
-			return {
-				...(p as Player),
-				bowlingStyle: p.bowlingStyle || "Pace",
-				batStats: {
-					runs: 0,
-					balls: 0,
-					fours: 0,
-					sixes: 0,
-					entered: false,
-					out: false,
-				},
-				bowlStats: { runsConceded: 0, wicketsTaken: 0, maidens: 0, balls: 0 },
+		const matchFormat = format.toUpperCase() as FormatType;
+
+		const initStats = (team: TeamData, opponent: TeamData) => {
+			const scale = skillMultiplier(
+				matchFormat,
+				GameState.venue.value,
+				team,
+				opponent,
+				strength,
+				asOf,
+			);
+			const window = team.formWindow;
+			const active = window && window.from <= asOf && asOf < window.until;
+			return (p: Player): Player => {
+				const form = active ? p.form : undefined;
+				return {
+					...p,
+					...form,
+					battingSkill: (form?.battingSkill ?? p.battingSkill) * scale,
+					bowlingSkill: (form?.bowlingSkill ?? p.bowlingSkill) * scale,
+					bowlingStyle: p.bowlingStyle || "Pace",
+					batStats: {
+						runs: 0,
+						balls: 0,
+						fours: 0,
+						sixes: 0,
+						entered: false,
+						out: false,
+					},
+					bowlStats: { runsConceded: 0, wicketsTaken: 0, maidens: 0, balls: 0 },
+				};
 			};
 		};
-
-		// Format rosters are ordered from openers to tailenders.
-		const p1 = getSquad(d1).map(initStats);
-		const p2 = getSquad(d2).map(initStats);
+		const p1 = getSquad(d1).map(initStats(d1, d2));
+		const p2 = getSquad(d2).map(initStats(d2, d1));
 		GameState.teams.team1.value = {
 			id: d1.id,
 			name: d1.name,
@@ -88,8 +110,14 @@ export class MatchSetupService {
 			type: "info" | "wicket" | "four" | "six",
 		) => void,
 	) {
-		const pitches = ["Flat", "Green", "Dusty", "Balanced", "Dry"] as const;
-		const p = pitches[Math.floor(Math.random() * pitches.length)];
+		const host = [
+			GameState.teams.team1Data.value,
+			GameState.teams.team2Data.value,
+		].find((t) => t?.id.toUpperCase() === GameState.venue.value);
+		const p = selectPitch(
+			Math.random(),
+			host?.conditions?.[GameState.format.value].flatThreshold,
+		);
 		GameState.pitch.value = p;
 
 		let bowlProb = 0.5;

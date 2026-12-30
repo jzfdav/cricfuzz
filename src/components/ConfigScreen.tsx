@@ -2,6 +2,7 @@ import { useState } from "preact/hooks";
 import { TEAMS } from "../data/teams";
 import type { GameEngine } from "../engine/GameEngine";
 import { type FormatType, GameState } from "../engine/GameState";
+import { venueFor, venueName } from "../engine/Venue";
 import { getTeamFlag } from "../utils";
 
 interface ConfigScreenProps {
@@ -12,6 +13,7 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 	const [t1, setT1] = useState("ind");
 	const [t2, setT2] = useState("aus");
 	const [format, setFormat] = useState<FormatType>("T20");
+	const [host, setHost] = useState("neutral");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -20,6 +22,8 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 		setError(null);
 		try {
 			GameState.format.value = format;
+			GameState.venue.value =
+				host === "neutral" ? "neutral" : venueFor(host === "first" ? t1 : t2);
 			await engine.loadTeams(t1, t2);
 			engine.performToss();
 			engine.startMatch(t1, t2);
@@ -63,7 +67,13 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 				{/* Team Selection */}
 				<div className="bg-[#161B22] p-6 rounded-2xl border border-gray-800 space-y-4">
 					<div className="flex justify-between items-center text-[10px] text-gray-500 uppercase font-bold">
-						<span>Home Team</span>
+						<span>
+							{host === "neutral"
+								? "Team 1"
+								: host === "first"
+									? "Home team"
+									: "Away team"}
+						</span>
 						<button
 							type="button"
 							onClick={randomizeTeams}
@@ -72,7 +82,13 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 						>
 							🎲 Randomize
 						</button>
-						<span>Away Team</span>
+						<span>
+							{host === "neutral"
+								? "Team 2"
+								: host === "second"
+									? "Home team"
+									: "Away team"}
+						</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<TeamSelect
@@ -87,6 +103,28 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 							teams={TEAMS}
 							alignRight
 						/>
+					</div>
+					<div className="border-t border-gray-800 pt-3 flex items-center gap-3">
+						<label
+							className="text-[10px] uppercase text-gray-400 font-bold"
+							htmlFor="venue-select"
+						>
+							Venue
+						</label>
+						<select
+							id="venue-select"
+							className="min-w-0 flex-1 text-sm font-bold text-amber-500 bg-[#161B22] text-right"
+							value={host}
+							onChange={(e) => setHost(e.currentTarget.value)}
+						>
+							<option value="neutral">Neutral venue</option>
+							{[t1, t2].map((id, i) => (
+								<option key={id} value={i === 0 ? "first" : "second"}>
+									{venueName(venueFor(id))} ·{" "}
+									{TEAMS.find((t) => t.id === id)?.name} home
+								</option>
+							))}
+						</select>
 					</div>
 				</div>
 
@@ -184,6 +222,7 @@ function TeamSelect({ value, onChange, teams, alignRight }: TeamSelectProps) {
 	return (
 		<select
 			value={value}
+			aria-label={alignRight ? "Team 2" : "Team 1"}
 			onChange={(e) => onChange((e.target as HTMLSelectElement).value)}
 			className={`w-full bg-transparent text-lg sm:text-2xl font-black text-amber-500 outline-none truncate ${alignRight ? "text-right" : "text-left"}`}
 		>

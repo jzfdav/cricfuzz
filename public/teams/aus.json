@@ -5,306 +5,1249 @@
 	"rosters": {
 		"t20": [
 			{
-				"name": "Travis Head",
-				"role": "Batter",
-				"battingSkill": 96,
-				"bowlingSkill": 40,
-				"bowlingStyle": "Spin",
-				"aggression": 98,
-				"economy": 8.5
-			},
-			{
-				"name": "David Warner",
-				"role": "Batter",
-				"battingSkill": 92,
-				"bowlingSkill": 0,
-				"bowlingStyle": "Pace",
-				"aggression": 94,
-				"economy": 0
-			},
-			{
 				"name": "Mitchell Marsh",
 				"role": "All-Rounder",
-				"battingSkill": 90,
-				"bowlingSkill": 82,
+				"battingSkill": 91,
+				"bowlingSkill": 87,
 				"bowlingStyle": "Pace",
-				"aggression": 92,
-				"economy": 8.8
+				"aggression": 93,
+				"economy": 7.8,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.02209,
+						"wicket": 1.00639
+					},
+					"Spin": {
+						"boundary": 0.97073,
+						"wicket": 0.99153
+					},
+					"bowlers": {
+						"Adil Rashid": {
+							"boundary": 0.97604,
+							"wicket": 0.98739
+						},
+						"Akeal Hosein": {
+							"boundary": 0.95948,
+							"wicket": 0.97963
+						},
+						"Liam Dawson": {
+							"boundary": 0.97786,
+							"wicket": 0.98967
+						},
+						"Mahedi Hasan": {
+							"boundary": 0.9506,
+							"wicket": 0.98124
+						},
+						"Matt Henry": {
+							"boundary": 1.01673,
+							"wicket": 1.00336
+						},
+						"Mitchell Santner": {
+							"boundary": 0.9837,
+							"wicket": 0.98976
+						},
+						"Mustafizur Rahman": {
+							"boundary": 0.98209,
+							"wicket": 1.03597
+						},
+						"Nasum Ahmed": {
+							"boundary": 0.94835,
+							"wicket": 0.99634
+						},
+						"Sam Curran": {
+							"boundary": 1.00847,
+							"wicket": 0.9934
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 93.1606,
+					"aggression": 94.0774
+				}
 			},
 			{
-				"name": "Glenn Maxwell",
-				"role": "All-Rounder",
-				"battingSkill": 92,
-				"bowlingSkill": 85,
-				"bowlingStyle": "Spin",
-				"aggression": 98,
-				"economy": 7.5
+				"name": "Jake Fraser-McGurk",
+				"role": "Batter",
+				"battingSkill": 74,
+				"bowlingSkill": 0,
+				"bowlingStyle": "Pace",
+				"aggression": 91,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00266,
+						"wicket": 1.00573
+					},
+					"Spin": {
+						"boundary": 0.99278,
+						"wicket": 0.98447
+					}
+				},
+				"form": {
+					"battingSkill": 73.7702,
+					"aggression": 91.2942
+				}
 			},
 			{
-				"name": "Marcus Stoinis",
-				"role": "All-Rounder",
-				"battingSkill": 88,
-				"bowlingSkill": 84,
+				"name": "Sam Harper",
+				"role": "WicketKeeper",
+				"battingSkill": 82,
+				"bowlingSkill": 0,
 				"bowlingStyle": "Pace",
-				"aggression": 95,
-				"economy": 8.6
+				"aggression": 91,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.01908,
+						"wicket": 0.99911
+					},
+					"Spin": {
+						"boundary": 0.97976,
+						"wicket": 1.00095
+					}
+				},
+				"form": {
+					"battingSkill": 81.9959,
+					"aggression": 90.9792
+				}
+			},
+			{
+				"name": "Mitch Owen",
+				"role": "All-Rounder",
+				"battingSkill": 75,
+				"bowlingSkill": 87,
+				"bowlingStyle": "Pace",
+				"aggression": 91,
+				"economy": 8.46,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.02436,
+						"wicket": 1.0157
+					},
+					"Spin": {
+						"boundary": 0.96954,
+						"wicket": 0.98038
+					}
+				},
+				"form": {
+					"battingSkill": 74.861,
+					"aggression": 90.94
+				}
 			},
 			{
 				"name": "Tim David",
 				"role": "Batter",
-				"battingSkill": 87,
-				"bowlingSkill": 20,
+				"battingSkill": 89,
+				"bowlingSkill": 73,
 				"bowlingStyle": "Spin",
-				"aggression": 97,
-				"economy": 9.2
+				"aggression": 99,
+				"economy": 8.82,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.0179,
+						"wicket": 0.99795
+					},
+					"Spin": {
+						"boundary": 0.96831,
+						"wicket": 1.00363
+					},
+					"bowlers": {
+						"Axar Patel": {
+							"boundary": 0.94878,
+							"wicket": 1.00264
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 87.2945,
+					"aggression": 98.2657
+				}
 			},
 			{
-				"name": "Matthew Wade",
-				"role": "WicketKeeper",
-				"battingSkill": 85,
-				"bowlingSkill": 0,
+				"name": "Nikhil Chaudhary",
+				"role": "All-Rounder",
+				"battingSkill": 81,
+				"bowlingSkill": 86,
+				"bowlingStyle": "Spin",
+				"aggression": 87,
+				"economy": 7.91,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.98594,
+						"wicket": 1.05984
+					},
+					"Spin": {
+						"boundary": 1.00636,
+						"wicket": 0.97293
+					},
+					"bowlers": {
+						"Adil Rashid": {
+							"boundary": 0.99069,
+							"wicket": 0.93672
+						},
+						"Liam Dawson": {
+							"boundary": 1.02379,
+							"wicket": 0.94557
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 81.3079,
+					"aggression": 86.9672,
+					"bowlingSkill": 86.1089,
+					"economy": 7.9218
+				}
+			},
+			{
+				"name": "Jack Edwards",
+				"role": "All-Rounder",
+				"battingSkill": 79,
+				"bowlingSkill": 85,
 				"bowlingStyle": "Pace",
-				"aggression": 93,
-				"economy": 0
+				"aggression": 89,
+				"economy": 8.56,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00599,
+						"wicket": 0.99545
+					},
+					"Spin": {
+						"boundary": 0.98709,
+						"wicket": 1.00981
+					}
+				},
+				"form": {
+					"battingSkill": 79.5437,
+					"aggression": 89.0997,
+					"bowlingSkill": 85.3988,
+					"economy": 8.5482
+				}
 			},
 			{
-				"name": "Pat Cummins",
+				"name": "Xavier Bartlett",
 				"role": "Bowler",
-				"battingSkill": 65,
-				"bowlingSkill": 96,
+				"battingSkill": 54,
+				"bowlingSkill": 88,
 				"bowlingStyle": "Pace",
-				"aggression": 60,
-				"economy": 7.4
+				"aggression": 71,
+				"economy": 7.9,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00576,
+						"wicket": 1.00158
+					},
+					"Spin": {
+						"boundary": 0.99232,
+						"wicket": 0.99789
+					}
+				},
+				"form": {
+					"battingSkill": 54.0118,
+					"aggression": 71.0155,
+					"bowlingSkill": 87.817,
+					"economy": 7.9032
+				}
 			},
 			{
-				"name": "Mitchell Starc",
+				"name": "Nathan Ellis",
 				"role": "Bowler",
-				"battingSkill": 40,
-				"bowlingSkill": 95,
+				"battingSkill": 49,
+				"bowlingSkill": 94,
 				"bowlingStyle": "Pace",
-				"aggression": 50,
-				"economy": 8.2
+				"aggression": 64,
+				"economy": 7.67,
+				"form": {
+					"bowlingSkill": 93.6311,
+					"economy": 7.6553
+				}
 			},
 			{
 				"name": "Adam Zampa",
 				"role": "Bowler",
-				"battingSkill": 10,
-				"bowlingSkill": 97,
+				"battingSkill": 38,
+				"bowlingSkill": 89,
 				"bowlingStyle": "Spin",
-				"aggression": 30,
-				"economy": 6.8
+				"aggression": 64,
+				"economy": 7.44,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.006,
+						"wicket": 1.00513
+					},
+					"Spin": {
+						"boundary": 0.98708,
+						"wicket": 0.98896
+					}
+				},
+				"form": {
+					"battingSkill": 37.8129,
+					"aggression": 63.8084,
+					"bowlingSkill": 88.6088,
+					"economy": 7.4893
+				}
 			},
 			{
-				"name": "Josh Hazlewood",
+				"name": "Spencer Johnson",
 				"role": "Bowler",
-				"battingSkill": 10,
-				"bowlingSkill": 94,
+				"battingSkill": 44,
+				"bowlingSkill": 96,
 				"bowlingStyle": "Pace",
-				"aggression": 30,
-				"economy": 7.2
+				"aggression": 69,
+				"economy": 8.09,
+				"form": {
+					"bowlingSkill": 96.0637,
+					"economy": 8.0721
+				}
 			}
 		],
 		"odi": [
 			{
 				"name": "Travis Head",
 				"role": "Batter",
-				"battingSkill": 94,
-				"bowlingSkill": 35,
+				"battingSkill": 85,
+				"bowlingSkill": 77,
 				"bowlingStyle": "Spin",
-				"aggression": 90,
-				"economy": 7.5
-			},
-			{
-				"name": "David Warner",
-				"role": "Batter",
-				"battingSkill": 93,
-				"bowlingSkill": 0,
-				"bowlingStyle": "Pace",
-				"aggression": 88,
-				"economy": 0
-			},
-			{
-				"name": "Steve Smith",
-				"role": "Batter",
-				"battingSkill": 96,
-				"bowlingSkill": 40,
-				"bowlingStyle": "Spin",
-				"aggression": 82,
-				"economy": 6.0
-			},
-			{
-				"name": "Marnus Labuschagne",
-				"role": "Batter",
-				"battingSkill": 90,
-				"bowlingSkill": 45,
-				"bowlingStyle": "Spin",
-				"aggression": 78,
-				"economy": 6.5
-			},
-			{
-				"name": "Josh Inglis",
-				"role": "WicketKeeper",
-				"battingSkill": 88,
-				"bowlingSkill": 0,
-				"bowlingStyle": "Pace",
-				"aggression": 86,
-				"economy": 0
-			},
-			{
-				"name": "Glenn Maxwell",
-				"role": "All-Rounder",
-				"battingSkill": 94,
-				"bowlingSkill": 88,
-				"bowlingStyle": "Spin",
-				"aggression": 97,
-				"economy": 6.8
-			},
-			{
-				"name": "Marcus Stoinis",
-				"role": "All-Rounder",
-				"battingSkill": 86,
-				"bowlingSkill": 84,
-				"bowlingStyle": "Pace",
-				"aggression": 90,
-				"economy": 7.8
-			},
-			{
-				"name": "Pat Cummins",
-				"role": "Bowler",
-				"battingSkill": 60,
-				"bowlingSkill": 96,
-				"bowlingStyle": "Pace",
-				"aggression": 55,
-				"economy": 6.5
-			},
-			{
-				"name": "Mitchell Starc",
-				"role": "Bowler",
-				"battingSkill": 35,
-				"bowlingSkill": 94,
-				"bowlingStyle": "Pace",
-				"aggression": 45,
-				"economy": 7.2
-			},
-			{
-				"name": "Adam Zampa",
-				"role": "Bowler",
-				"battingSkill": 10,
-				"bowlingSkill": 98,
-				"bowlingStyle": "Spin",
-				"aggression": 30,
-				"economy": 5.8
-			},
-			{
-				"name": "Josh Hazlewood",
-				"role": "Bowler",
-				"battingSkill": 10,
-				"bowlingSkill": 95,
-				"bowlingStyle": "Pace",
-				"aggression": 30,
-				"economy": 6.2
-			}
-		],
-		"test": [
-			{
-				"name": "Usman Khawaja",
-				"role": "Batter",
-				"battingSkill": 94,
-				"bowlingSkill": 0,
-				"bowlingStyle": "Pace",
-				"aggression": 65,
-				"economy": 0
-			},
-			{
-				"name": "Steve Smith",
-				"role": "Batter",
-				"battingSkill": 98,
-				"bowlingSkill": 30,
-				"bowlingStyle": "Spin",
-				"aggression": 68,
-				"economy": 0
-			},
-			{
-				"name": "Marnus Labuschagne",
-				"role": "Batter",
-				"battingSkill": 92,
-				"bowlingSkill": 50,
-				"bowlingStyle": "Spin",
-				"aggression": 62,
-				"economy": 0
-			},
-			{
-				"name": "Travis Head",
-				"role": "Batter",
-				"battingSkill": 91,
-				"bowlingSkill": 45,
-				"bowlingStyle": "Spin",
-				"aggression": 90,
-				"economy": 0
+				"aggression": 94,
+				"economy": 5.77,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.03164,
+						"wicket": 1.03056
+					},
+					"Spin": {
+						"boundary": 0.95164,
+						"wicket": 0.95328
+					},
+					"bowlers": {
+						"Adil Rashid": {
+							"boundary": 0.96464,
+							"wicket": 0.94194
+						},
+						"Kuldeep Yadav": {
+							"boundary": 0.96219,
+							"wicket": 0.917
+						},
+						"Mitchell Santner": {
+							"boundary": 0.94685,
+							"wicket": 0.94443
+						},
+						"Mohammed Siraj": {
+							"boundary": 1.04698,
+							"wicket": 1.04424
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 83.9349,
+					"aggression": 94.3541,
+					"bowlingSkill": 77.227,
+					"economy": 5.7854
+				}
 			},
 			{
 				"name": "Mitchell Marsh",
-				"role": "All-Rounder",
-				"battingSkill": 88,
-				"bowlingSkill": 84,
+				"role": "Batter",
+				"battingSkill": 82,
+				"bowlingSkill": 81,
 				"bowlingStyle": "Pace",
-				"aggression": 82,
-				"economy": 4.5
+				"aggression": 88,
+				"economy": 5.54,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.03539,
+						"wicket": 1.04424
+					},
+					"Spin": {
+						"boundary": 0.95539,
+						"wicket": 0.94424
+					},
+					"bowlers": {
+						"Adil Rashid": {
+							"boundary": 0.96053,
+							"wicket": 0.98986
+						},
+						"Jofra Archer": {
+							"boundary": 1.01914,
+							"wicket": 1.04718
+						},
+						"Maheesh Theekshana": {
+							"boundary": 0.93376,
+							"wicket": 0.9171
+						},
+						"Mohammed Siraj": {
+							"boundary": 1.01581,
+							"wicket": 1.00474
+						},
+						"Ravindra Jadeja": {
+							"boundary": 0.94601,
+							"wicket": 0.93219
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 81.9585,
+					"aggression": 89.2863
+				}
+			},
+			{
+				"name": "Cameron Green",
+				"role": "All-Rounder",
+				"battingSkill": 81,
+				"bowlingSkill": 78,
+				"bowlingStyle": "Pace",
+				"aggression": 78,
+				"economy": 5.59,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.04535,
+						"wicket": 0.94331
+					},
+					"Spin": {
+						"boundary": 0.96535,
+						"wicket": 1.04331
+					},
+					"bowlers": {
+						"Ravindra Jadeja": {
+							"boundary": 0.96922,
+							"wicket": 1.01507
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 80.7016,
+					"aggression": 77.5042,
+					"bowlingSkill": 77.7018,
+					"economy": 5.5812
+				}
+			},
+			{
+				"name": "Matt Renshaw",
+				"role": "Batter",
+				"battingSkill": 83,
+				"bowlingSkill": 82,
+				"bowlingStyle": "Pace",
+				"aggression": 84,
+				"economy": 5.53,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.98833,
+						"wicket": 0.97981
+					},
+					"Spin": {
+						"boundary": 1.01238,
+						"wicket": 1.02141
+					},
+					"bowlers": {
+						"Gus Atkinson": {
+							"boundary": 0.95719,
+							"wicket": 0.95323
+						},
+						"Jofra Archer": {
+							"boundary": 0.96169,
+							"wicket": 0.95024
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 83.4,
+					"aggression": 83.638,
+					"bowlingSkill": 81.9771,
+					"economy": 5.5439
+				}
+			},
+			{
+				"name": "Josh Inglis",
+				"role": "Batter",
+				"battingSkill": 77,
+				"bowlingSkill": 0,
+				"bowlingStyle": "Pace",
+				"aggression": 88,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.0098,
+						"wicket": 1.00727
+					},
+					"Spin": {
+						"boundary": 0.9854,
+						"wicket": 0.98918
+					}
+				},
+				"form": {
+					"battingSkill": 76.6795,
+					"aggression": 87.4407
+				}
 			},
 			{
 				"name": "Alex Carey",
 				"role": "WicketKeeper",
+				"battingSkill": 79,
+				"bowlingSkill": 0,
+				"bowlingStyle": "Pace",
+				"aggression": 82,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.98558,
+						"wicket": 0.98735
+					},
+					"Spin": {
+						"boundary": 1.0179,
+						"wicket": 1.01571
+					},
+					"bowlers": {
+						"Adil Rashid": {
+							"boundary": 1.03793,
+							"wicket": 1.02615
+						},
+						"Jasprit Bumrah": {
+							"boundary": 0.99512,
+							"wicket": 0.98781
+						},
+						"Jofra Archer": {
+							"boundary": 0.99127,
+							"wicket": 0.97758
+						},
+						"Kuldeep Yadav": {
+							"boundary": 1.02483,
+							"wicket": 1.06571
+						},
+						"Ravindra Jadeja": {
+							"boundary": 1.00712,
+							"wicket": 1.03236
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 78.7599,
+					"aggression": 81.3717
+				}
+			},
+			{
+				"name": "Cooper Connolly",
+				"role": "All-Rounder",
+				"battingSkill": 77,
+				"bowlingSkill": 84,
+				"bowlingStyle": "Spin",
+				"aggression": 83,
+				"economy": 5.15,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.01024,
+						"wicket": 0.99049
+					},
+					"Spin": {
+						"boundary": 0.98409,
+						"wicket": 1.01478
+					}
+				},
+				"form": {
+					"battingSkill": 76.3451,
+					"aggression": 83.068,
+					"bowlingSkill": 83.3424,
+					"economy": 5.1461
+				}
+			},
+			{
+				"name": "Jack Edwards",
+				"role": "All-Rounder",
+				"battingSkill": 71,
+				"bowlingSkill": 86,
+				"bowlingStyle": "Pace",
+				"aggression": 79,
+				"economy": 5.53,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.0108,
+						"wicket": 1.02061
+					},
+					"Spin": {
+						"boundary": 0.99602,
+						"wicket": 0.99241
+					}
+				},
+				"form": {
+					"battingSkill": 71.0754,
+					"aggression": 79.03,
+					"bowlingSkill": 86.0033,
+					"economy": 5.5302
+				}
+			},
+			{
+				"name": "Xavier Bartlett",
+				"role": "Bowler",
+				"battingSkill": 50,
+				"bowlingSkill": 93,
+				"bowlingStyle": "Pace",
+				"aggression": 83,
+				"economy": 5.46,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.9969,
+						"wicket": 1.03746
+					},
+					"Spin": {
+						"boundary": 1.00249,
+						"wicket": 0.96993
+					}
+				},
+				"form": {
+					"battingSkill": 49.77,
+					"aggression": 83.2805,
+					"bowlingSkill": 91.5149,
+					"economy": 5.5129
+				}
+			},
+			{
+				"name": "Adam Zampa",
+				"role": "Bowler",
+				"battingSkill": 44,
+				"bowlingSkill": 88,
+				"bowlingStyle": "Spin",
+				"aggression": 68,
+				"economy": 5.55,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.0233,
+						"wicket": 1.03056
+					},
+					"Spin": {
+						"boundary": 0.95927,
+						"wicket": 0.94658
+					}
+				},
+				"form": {
+					"battingSkill": 43.9898,
+					"aggression": 68.2321,
+					"bowlingSkill": 86.7164,
+					"economy": 5.5822
+				}
+			},
+			{
+				"name": "Spencer Johnson",
+				"role": "Bowler",
+				"battingSkill": 53,
+				"bowlingSkill": 81,
+				"bowlingStyle": "Pace",
+				"aggression": 75,
+				"economy": 5.61,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00383,
+						"wicket": 0.99811
+					},
+					"Spin": {
+						"boundary": 0.98501,
+						"wicket": 1.00741
+					}
+				},
+				"form": {
+					"battingSkill": 53.0735,
+					"aggression": 74.9812,
+					"bowlingSkill": 81.8878,
+					"economy": 5.6121
+				}
+			}
+		],
+		"test": [
+			{
+				"name": "Jake Weatherald",
+				"role": "Batter",
+				"battingSkill": 74,
+				"bowlingSkill": 0,
+				"bowlingStyle": "Pace",
+				"aggression": 71,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.99915,
+						"wicket": 1.00063
+					},
+					"Spin": {
+						"boundary": 1.01657,
+						"wicket": 0.98771
+					}
+				},
+				"form": {
+					"battingSkill": 73.4103,
+					"aggression": 70.9878
+				}
+			},
+			{
+				"name": "Travis Head",
+				"role": "Batter",
+				"battingSkill": 87,
+				"bowlingSkill": 74,
+				"bowlingStyle": "Spin",
+				"aggression": 77,
+				"economy": 3.64,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.02708,
+						"wicket": 1.03385
+					},
+					"Spin": {
+						"boundary": 0.94708,
+						"wicket": 0.93385
+					},
+					"bowlers": {
+						"Dhananjaya de Silva": {
+							"boundary": 0.93159,
+							"wicket": 0.9332
+						},
+						"Jasprit Bumrah": {
+							"boundary": 1.00351,
+							"wicket": 1.06401
+						},
+						"Jofra Archer": {
+							"boundary": 0.98708,
+							"wicket": 1.00398
+						},
+						"Josh Tongue": {
+							"boundary": 1.02585,
+							"wicket": 1.02534
+						},
+						"Justin Greaves": {
+							"boundary": 1.00875,
+							"wicket": 1.05119
+						},
+						"Mohammed Siraj": {
+							"boundary": 1.05551,
+							"wicket": 1.05936
+						},
+						"Ollie Robinson": {
+							"boundary": 1.02979,
+							"wicket": 1.03149
+						},
+						"Ravindra Jadeja": {
+							"boundary": 0.92963,
+							"wicket": 0.90441
+						},
+						"Roston Chase": {
+							"boundary": 0.97078,
+							"wicket": 0.89513
+						},
+						"Shamar Joseph": {
+							"boundary": 1.03664,
+							"wicket": 1.06758
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 88.0982,
+					"aggression": 76.8303,
+					"bowlingSkill": 73.0295,
+					"economy": 3.6277
+				}
+			},
+			{
+				"name": "Jack Clayton",
+				"role": "Batter",
 				"battingSkill": 86,
 				"bowlingSkill": 0,
 				"bowlingStyle": "Pace",
-				"aggression": 70,
-				"economy": 0
+				"aggression": 57,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.99093,
+						"wicket": 1.03308
+					},
+					"Spin": {
+						"boundary": 1.01835,
+						"wicket": 0.93308
+					},
+					"bowlers": {
+						"Nathan Smith": {
+							"boundary": 0.95609,
+							"wicket": 1.05867
+						},
+						"Will O'Rourke": {
+							"boundary": 0.9897,
+							"wicket": 1.02909
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 85.9092,
+					"aggression": 56.9949
+				}
+			},
+			{
+				"name": "Steve Smith",
+				"role": "Batter",
+				"battingSkill": 94,
+				"bowlingSkill": 72,
+				"bowlingStyle": "Spin",
+				"aggression": 63,
+				"economy": 3.96,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.99515,
+						"wicket": 1.01994
+					},
+					"Spin": {
+						"boundary": 1.008,
+						"wicket": 0.96712
+					},
+					"bowlers": {
+						"Akash Deep": {
+							"boundary": 0.99383,
+							"wicket": 1.01801
+						},
+						"Jasprit Bumrah": {
+							"boundary": 0.96882,
+							"wicket": 1.06845
+						},
+						"Jofra Archer": {
+							"boundary": 1.00824,
+							"wicket": 0.96994
+						},
+						"Josh Tongue": {
+							"boundary": 1.00538,
+							"wicket": 1.06994
+						},
+						"Kemar Roach": {
+							"boundary": 1.03101,
+							"wicket": 0.9834
+						},
+						"Matt Henry": {
+							"boundary": 1.0271,
+							"wicket": 1.06867
+						},
+						"Mehidy Hasan Miraz": {
+							"boundary": 0.99653,
+							"wicket": 1.00765
+						},
+						"Mohammed Siraj": {
+							"boundary": 0.97766,
+							"wicket": 1.0423
+						},
+						"Ollie Robinson": {
+							"boundary": 0.9625,
+							"wicket": 1.02226
+						},
+						"Prabath Jayasuriya": {
+							"boundary": 0.98364,
+							"wicket": 0.93861
+						},
+						"Ravindra Jadeja": {
+							"boundary": 0.968,
+							"wicket": 0.98636
+						},
+						"Roston Chase": {
+							"boundary": 1.03508,
+							"wicket": 0.92435
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 92.2374,
+					"aggression": 62.3109,
+					"bowlingSkill": 71.9173,
+					"economy": 3.961
+				}
+			},
+			{
+				"name": "Cameron Green",
+				"role": "All-Rounder",
+				"battingSkill": 81,
+				"bowlingSkill": 78,
+				"bowlingStyle": "Pace",
+				"aggression": 60,
+				"economy": 3.43,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.02071,
+						"wicket": 1.02509
+					},
+					"Spin": {
+						"boundary": 0.95791,
+						"wicket": 0.94899
+					},
+					"bowlers": {
+						"Glenn Phillips": {
+							"boundary": 0.97351,
+							"wicket": 0.94398
+						},
+						"Jasprit Bumrah": {
+							"boundary": 1.00138,
+							"wicket": 1.0378
+						},
+						"Jayden Seales": {
+							"boundary": 0.99306,
+							"wicket": 1.0356
+						},
+						"Matt Henry": {
+							"boundary": 1.02992,
+							"wicket": 1.0111
+						},
+						"Mohammed Siraj": {
+							"boundary": 0.9974,
+							"wicket": 1.00674
+						},
+						"Ravindra Jadeja": {
+							"boundary": 0.93702,
+							"wicket": 0.94398
+						},
+						"Shamar Joseph": {
+							"boundary": 1.04531,
+							"wicket": 1.07509
+						},
+						"Will O'Rourke": {
+							"boundary": 1.01767,
+							"wicket": 1.00578
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 81.7244,
+					"aggression": 60.1413,
+					"bowlingSkill": 77.2459,
+					"economy": 3.4098
+				}
+			},
+			{
+				"name": "Josh Inglis",
+				"role": "Batter",
+				"battingSkill": 81,
+				"bowlingSkill": 0,
+				"bowlingStyle": "Pace",
+				"aggression": 68,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.98546,
+						"wicket": 1.00823
+					},
+					"Spin": {
+						"boundary": 1.02324,
+						"wicket": 0.98685
+					}
+				},
+				"form": {
+					"battingSkill": 81.742,
+					"aggression": 67.3271
+				}
+			},
+			{
+				"name": "Alex Carey",
+				"role": "WicketKeeper",
+				"battingSkill": 81,
+				"bowlingSkill": 0,
+				"bowlingStyle": "Pace",
+				"aggression": 69,
+				"economy": 0,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.00142,
+						"wicket": 0.99045
+					},
+					"Spin": {
+						"boundary": 0.9973,
+						"wicket": 1.01813
+					},
+					"bowlers": {
+						"Glenn Phillips": {
+							"boundary": 0.9573,
+							"wicket": 1.00688
+						},
+						"Mohammed Siraj": {
+							"boundary": 1.03303,
+							"wicket": 0.96681
+						},
+						"Ollie Robinson": {
+							"boundary": 0.96297,
+							"wicket": 0.98524
+						},
+						"Prabath Jayasuriya": {
+							"boundary": 1.03523,
+							"wicket": 1.02195
+						},
+						"Shamar Joseph": {
+							"boundary": 1.02765,
+							"wicket": 1.01793
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 80.3639,
+					"aggression": 67.4191
+				}
 			},
 			{
 				"name": "Pat Cummins",
 				"role": "Bowler",
-				"battingSkill": 65,
-				"bowlingSkill": 98,
+				"battingSkill": 59,
+				"bowlingSkill": 91,
 				"bowlingStyle": "Pace",
 				"aggression": 55,
-				"economy": 4.0
+				"economy": 2.92,
+				"matchups": {
+					"Pace": {
+						"boundary": 0.99971,
+						"wicket": 1.04029
+					},
+					"Spin": {
+						"boundary": 1.00044,
+						"wicket": 0.94029
+					},
+					"bowlers": {
+						"Jasprit Bumrah": {
+							"boundary": 0.97137,
+							"wicket": 1.06412
+						},
+						"Mohammed Siraj": {
+							"boundary": 1.03458,
+							"wicket": 1.02613
+						},
+						"Ravindra Jadeja": {
+							"boundary": 0.98833,
+							"wicket": 0.99029
+						}
+					}
+				},
+				"form": {
+					"battingSkill": 60.9136,
+					"aggression": 54.274,
+					"bowlingSkill": 88.0719,
+					"economy": 2.9403
+				}
 			},
 			{
-				"name": "Mitchell Starc",
+				"name": "Todd Murphy",
 				"role": "Bowler",
-				"battingSkill": 40,
-				"bowlingSkill": 94,
-				"bowlingStyle": "Pace",
-				"aggression": 50,
-				"economy": 4.8
-			},
-			{
-				"name": "Nathan Lyon",
-				"role": "Bowler",
-				"battingSkill": 25,
-				"bowlingSkill": 96,
+				"battingSkill": 52,
+				"bowlingSkill": 86,
 				"bowlingStyle": "Spin",
-				"aggression": 40,
-				"economy": 3.8
-			},
-			{
-				"name": "Josh Hazlewood",
-				"role": "Bowler",
-				"battingSkill": 15,
-				"bowlingSkill": 96,
-				"bowlingStyle": "Pace",
-				"aggression": 35,
-				"economy": 3.5
+				"aggression": 59,
+				"economy": 3.12,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.04371,
+						"wicket": 1.0086
+					},
+					"Spin": {
+						"boundary": 0.96371,
+						"wicket": 0.99286
+					}
+				},
+				"form": {
+					"battingSkill": 52.3776,
+					"aggression": 58.8531,
+					"bowlingSkill": 85.0385,
+					"economy": 3.0991
+				}
 			},
 			{
 				"name": "Scott Boland",
 				"role": "Bowler",
-				"battingSkill": 10,
+				"battingSkill": 44,
+				"bowlingSkill": 94,
+				"bowlingStyle": "Pace",
+				"aggression": 44,
+				"economy": 2.87,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.02585,
+						"wicket": 1.02767
+					},
+					"Spin": {
+						"boundary": 0.94585,
+						"wicket": 0.94204
+					}
+				},
+				"form": {
+					"battingSkill": 44.4403,
+					"aggression": 43.48,
+					"bowlingSkill": 91.7074,
+					"economy": 2.8557
+				}
+			},
+			{
+				"name": "Josh Hazlewood",
+				"role": "Bowler",
+				"battingSkill": 47,
 				"bowlingSkill": 88,
 				"bowlingStyle": "Pace",
-				"aggression": 30,
-				"economy": 4.0
+				"aggression": 54,
+				"economy": 2.81,
+				"matchups": {
+					"Pace": {
+						"boundary": 1.03313,
+						"wicket": 0.99525
+					},
+					"Spin": {
+						"boundary": 0.95313,
+						"wicket": 1.00671
+					}
+				},
+				"form": {
+					"battingSkill": 46.5568,
+					"aggression": 53.8971,
+					"bowlingSkill": 87.229,
+					"economy": 2.8266
+				}
 			}
 		]
+	},
+	"conditions": {
+		"T20": {
+			"date": "2026-12-27",
+			"flatThreshold": 0.17376286069454364,
+			"opponents": {
+				"AFG": {
+					"neutral": 1.0333333333333334,
+					"home": 1.0499032706550684,
+					"away": 1.0333333333333334
+				},
+				"BAN": {
+					"neutral": 1.0315352697095435,
+					"home": 1.0465352697095436,
+					"away": 1.025805315792493
+				},
+				"ENG": {
+					"neutral": 0.9931947069943289,
+					"home": 1.0149936050659543,
+					"away": 0.9882416020446662
+				},
+				"IND": {
+					"neutral": 0.9946869070208728,
+					"home": 1.0080942683239047,
+					"away": 0.9933037165601722
+				},
+				"IRE": {
+					"neutral": 1.0473118279569893,
+					"home": 1.063160530605223,
+					"away": 1.0473118279569893
+				},
+				"NZ": {
+					"neutral": 1.0094488188976378,
+					"home": 1.025243046761823,
+					"away": 1.0168487407017182
+				},
+				"SL": {
+					"neutral": 1.0333333333333334,
+					"home": 1.0477983022096562,
+					"away": 1.0301075008409015
+				},
+				"WI": {
+					"neutral": 1.0193548387096774,
+					"home": 1.038186923299804,
+					"away": 1.0188698738879833
+				},
+				"ZIM": {
+					"neutral": 1.05,
+					"home": 1.065,
+					"away": 1.0522304334187926
+				}
+			}
+		},
+		"ODI": {
+			"date": "2026-12-20",
+			"flatThreshold": 0.17602237363420753,
+			"opponents": {
+				"AFG": {
+					"neutral": 1,
+					"home": 1.0208285154767431,
+					"away": 1.0
+				},
+				"BAN": {
+					"neutral": 1,
+					"home": 1.0219420051446677,
+					"away": 1.0002912442396312
+				},
+				"ENG": {
+					"neutral": 1,
+					"home": 1.02425794134055,
+					"away": 0.9944601606256432
+				},
+				"IND": {
+					"neutral": 1,
+					"home": 1.0284933555333138,
+					"away": 0.9960788020932451
+				},
+				"IRE": {
+					"neutral": 1,
+					"home": 1.02,
+					"away": 1.0014602377374986
+				},
+				"NZ": {
+					"neutral": 1,
+					"home": 1.020115148831755,
+					"away": 0.9975153496548418
+				},
+				"SL": {
+					"neutral": 1,
+					"home": 1.0232197896570145,
+					"away": 0.9900224101864951
+				},
+				"WI": {
+					"neutral": 1,
+					"home": 1.0176022989721636,
+					"away": 1.0025172713683115
+				},
+				"ZIM": {
+					"neutral": 1,
+					"home": 1.02108668499486,
+					"away": 1.0034288053169071
+				}
+			}
+		},
+		"TEST": {
+			"date": "2026-12-01",
+			"flatThreshold": 0.1654201849618014,
+			"opponents": {
+				"AFG": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.0
+				},
+				"BAN": {
+					"neutral": 1,
+					"home": 1.029781152993348,
+					"away": 1.0014390243146645
+				},
+				"ENG": {
+					"neutral": 1,
+					"home": 1.0336558255203336,
+					"away": 0.997175917495517
+				},
+				"IND": {
+					"neutral": 1,
+					"home": 1.0418660160975852,
+					"away": 0.9898690746637205
+				},
+				"IRE": {
+					"neutral": 1,
+					"home": 1.03,
+					"away": 1.0
+				},
+				"NZ": {
+					"neutral": 1,
+					"home": 1.03441380368301,
+					"away": 1.0026248686928707
+				},
+				"SL": {
+					"neutral": 1,
+					"home": 1.0358005555571779,
+					"away": 0.9965326261135026
+				},
+				"WI": {
+					"neutral": 1,
+					"home": 1.028927108258625,
+					"away": 1.0019255766558006
+				},
+				"ZIM": {
+					"neutral": 1,
+					"home": 1.0304918300224553,
+					"away": 1.0002885962005372
+				}
+			}
+		}
+	},
+	"formWindow": {
+		"from": "2026-12-30",
+		"until": "2027-03-30"
 	}
 }

@@ -8,6 +8,7 @@ import type {
 } from "../types";
 import { emptyExtras } from "../types";
 import { formatOvers } from "../utils";
+import { type Venue, venueName } from "./Venue";
 
 export type FormatType = "T20" | "ODI" | "TEST";
 export type PitchType = "Green" | "Dry" | "Balanced" | "Flat" | "Dusty";
@@ -55,6 +56,7 @@ export function createEmptyPlayer(name: string): Player {
 export const GameState = {
 	// Configuration
 	format: signal<FormatType>("T20"),
+	venue: signal<Venue>("neutral"),
 	pitch: signal<PitchType>("Balanced"),
 	teams: {
 		team1: signal<TeamStructure | null>(null),
@@ -266,6 +268,7 @@ export const currentPhase = computed(() => {
 });
 
 export function resetMatchState() {
+	GameState.venue.value = "neutral";
 	GameState.score.value = 0;
 	GameState.extras.value = emptyExtras();
 	GameState.freeHit.value = false;
@@ -310,3 +313,17 @@ export function resetPlayerStats(p: Player) {
 	};
 	p.bowlStats = { runsConceded: 0, wicketsTaken: 0, maidens: 0, balls: 0 };
 }
+
+export const matchConditions = computed(() => {
+	const venue = GameState.venue.value;
+	const host = [GameState.teams.team1.value, GameState.teams.team2.value].find(
+		(t) => t?.id.toUpperCase() === venue,
+	);
+	return [
+		venueName(venue),
+		host && `${host.name} home`,
+		`${GameState.pitch.value} pitch`,
+	]
+		.filter(Boolean)
+		.join(" · ");
+});

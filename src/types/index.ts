@@ -14,7 +14,20 @@ export interface BowlStats {
 	balls: number;
 }
 
+export interface MatchupWeights {
+	boundary: number;
+	wicket: number;
+}
+
 export interface Player {
+	form?: Partial<
+		Pick<Player, "battingSkill" | "bowlingSkill" | "aggression" | "economy">
+	>;
+	matchups?: {
+		Pace: MatchupWeights;
+		Spin: MatchupWeights;
+		bowlers?: Record<string, MatchupWeights>;
+	};
 	name: string;
 	role: "Batter" | "Bowler" | "All-Rounder" | "WicketKeeper";
 	battingSkill: number;
@@ -34,7 +47,15 @@ export interface Rosters {
 	test: Squad;
 }
 
+export interface VenueProfile {
+	date: string;
+	flatThreshold: number;
+	opponents: Record<string, { home: number; away: number; neutral: number }>;
+}
+
 export interface TeamData {
+	formWindow?: { from: string; until: string };
+	conditions?: Record<"T20" | "ODI" | "TEST", VenueProfile>;
 	id: string;
 	name: string;
 	color: string;

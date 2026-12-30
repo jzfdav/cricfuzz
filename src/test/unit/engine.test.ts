@@ -775,3 +775,53 @@ describe("Scoring and innings transitions", () => {
 		expect(GameState.extras.value.Wd).toBe(0);
 	});
 });
+
+describe("precomputed batting matchups", () => {
+	it.each([
+		"T20",
+		"ODI",
+		"TEST",
+	] as const)("selects one profile on balanced, seaming and turning %s pitches", (format) => {
+		const sim = new SimulationEngine();
+		const batter = makePlayer("Opener", "Batter", 85, 10);
+		batter.batStats.balls = 25;
+		const bowler = makePlayer("Quick", "Bowler", 30, 90);
+		bowler.economy = { T20: 7.76, ODI: 5.21, TEST: 3.19 }[format];
+		const neutral = { boundary: 1, wicket: 1 };
+		const advantage = { boundary: 1.12, wicket: 0.85 };
+		const disadvantage = { boundary: 0.88, wicket: 1.15 };
+		for (const pitch of ["Balanced", "Green", "Dusty"] as const) {
+			const totals = () => {
+				let boundaries = 0,
+					wickets = 0;
+				for (let i = 0; i < 4000; i++) {
+					let step = 0;
+					const ball = sim.simulateBall(
+						batter,
+						bowler,
+						{ format, pitch },
+						() => (step++ === 0 ? (i + 0.5) / 4000 : 0.5),
+					);
+					if (ball.isWicket) wickets++;
+					if (ball.runs === 4 || ball.runs === 6) boundaries++;
+				}
+				return { boundaries, wickets };
+			};
+			bowler.bowlingStyle = "Pace";
+			batter.matchups = undefined;
+			const baseline = totals();
+			batter.matchups = { Pace: advantage, Spin: disadvantage };
+			const pace = totals();
+			expect(pace.boundaries).toBeGreaterThan(baseline.boundaries);
+			expect(pace.wickets).toBeLessThan(baseline.wickets);
+			bowler.bowlingStyle = "Spin";
+			const spin = totals();
+			expect(spin.boundaries).toBeLessThan(baseline.boundaries);
+			expect(spin.wickets).toBeGreaterThan(baseline.wickets);
+			batter.matchups.bowlers = { Quick: neutral };
+			expect(totals()).toEqual(baseline);
+			bowler.bowlingStyle = undefined;
+			expect(totals()).toEqual(baseline);
+		}
+	});
+});

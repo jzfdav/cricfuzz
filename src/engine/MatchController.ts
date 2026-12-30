@@ -38,8 +38,8 @@ export class MatchController {
 		return this.setup.loadTeams(t1Id, t2Id);
 	}
 
-	selectRoster(format: string) {
-		return this.setup.selectRoster(format);
+	selectRoster(format: string, strength?: number, asOf?: string) {
+		return this.setup.selectRoster(format, strength, asOf);
 	}
 
 	performToss() {
@@ -66,30 +66,6 @@ export class MatchController {
 
 	startMatch(_t1: string | null, _t2: string | null, loopCallback: () => void) {
 		this.clearPendingTimers();
-		const boostPlayer = (squad: Player[]) => {
-			if (!squad || squad.length === 0) return null;
-			const p = squad[Math.floor(Math.random() * squad.length)];
-			const factor = 1 + (Math.random() * 0.2 + 0.1);
-			const ecoFactor = 1 - (Math.random() * 0.2 + 0.1);
-
-			p.aggression = Math.floor((p.aggression || 75) * factor);
-			p.economy = (p.economy || 8.0) * ecoFactor;
-			return p;
-		};
-
-		const t1Data = GameState.teams.team1.value;
-		const t2Data = GameState.teams.team2.value;
-
-		const p1 = t1Data ? boostPlayer(t1Data.players) : null;
-		const p2 = t2Data ? boostPlayer(t2Data.players) : null;
-
-		if (p1 && p2) {
-			this.addCommentary(
-				`Experts are keeping a close eye on ${p1.name} and ${p2.name} today - they looked in supreme touch during the warmups!`,
-				"info",
-			);
-		}
-
 		GameState.view.value = "live";
 		GameState.isRunning.value = true;
 		loopCallback();
@@ -114,7 +90,9 @@ export class MatchController {
 	}
 
 	rematch(loopCallback: () => void) {
+		const venue = GameState.venue.value;
 		this.resetToConfig();
+		GameState.venue.value = venue;
 		this.selectRoster(GameState.format.value);
 		this.performToss();
 		this.startMatch(null, null, loopCallback);

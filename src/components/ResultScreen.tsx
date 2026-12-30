@@ -1,6 +1,6 @@
 import { useMemo, useState } from "preact/hooks";
 import type { GameEngine } from "../engine/GameEngine";
-import { GameState } from "../engine/GameState";
+import { GameState, matchConditions } from "../engine/GameState";
 import type { MatchHistoryEntry, Player } from "../types";
 import { formatOvers, getTeamFlag } from "../utils";
 import { WormGraph } from "./WormGraph";
@@ -35,7 +35,7 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 				<h1 className="text-3xl font-black italic mb-2">{result}</h1>
 				<p className="text-xs text-gray-400 italic mb-4">
 					{GameState.tossResult.value} •{" "}
-					<span className="text-gray-500">{GameState.pitch.value} Pitch</span>
+					<span className="text-gray-500">{matchConditions.value}</span>
 				</p>
 				<div className="max-w-xl mx-auto p-4 bg-gray-800/30 rounded-xl border border-gray-800">
 					<p className="text-sm text-gray-300 font-medium italic leading-relaxed">

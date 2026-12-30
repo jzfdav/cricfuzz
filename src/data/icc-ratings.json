@@ -1,0 +1,50 @@
+{
+	"T20": {
+		"date": "2026-12-27",
+		"source": "https://www.iccchampionstrophy.com/rankings/team-rankings/mens/t20i",
+		"ratings": {
+			"ENG": 269,
+			"IND": 267,
+			"AUS": 260,
+			"NZ": 248,
+			"WI": 236,
+			"BAN": 222,
+			"SL": 220,
+			"AFG": 220,
+			"IRE": 205,
+			"ZIM": 200
+		}
+	},
+	"ODI": {
+		"date": "2026-12-20",
+		"source": "https://www.iccchampionstrophy.com/rankings/team-rankings/mens/odi",
+		"ratings": {
+			"IND": 116,
+			"NZ": 107,
+			"AUS": 100,
+			"ENG": 95,
+			"SL": 94,
+			"AFG": 94,
+			"WI": 79,
+			"BAN": 79,
+			"ZIM": 63,
+			"IRE": 44
+		}
+	},
+	"TEST": {
+		"date": "2026-12-01",
+		"source": "https://www.iccchampionstrophy.com/rankings/team-rankings/mens/test",
+		"ratings": {
+			"AUS": 122,
+			"NZ": 106,
+			"IND": 105,
+			"ENG": 102,
+			"WI": 78,
+			"BAN": 72,
+			"SL": 70,
+			"ZIM": 21,
+			"AFG": null,
+			"IRE": null
+		}
+	}
+}

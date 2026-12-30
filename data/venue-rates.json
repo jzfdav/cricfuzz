@@ -1,0 +1,154 @@
+{
+	"cities": {
+		"IND": "Mumbai",
+		"AUS": "Melbourne",
+		"BAN": "Dhaka",
+		"ENG": "London",
+		"NZ": "Hamilton",
+		"SL": "Colombo",
+		"IRE": "Dublin",
+		"WI": "Bridgetown",
+		"AFG": "Sharjah",
+		"ZIM": "Harare"
+	},
+	"formats": {
+		"T20": {
+			"all": {
+				"matches": 778,
+				"rpo": 8.402
+			},
+			"IND": {
+				"matches": 10,
+				"rpo": 9.966
+			},
+			"AUS": {
+				"matches": 8,
+				"rpo": 7.906
+			},
+			"BAN": {
+				"matches": 27,
+				"rpo": 6.898
+			},
+			"ENG": {
+				"matches": 1,
+				"rpo": 8.915
+			},
+			"NZ": {
+				"matches": 9,
+				"rpo": 9.197
+			},
+			"SL": {
+				"matches": 35,
+				"rpo": 7.77
+			},
+			"IRE": {
+				"matches": 13,
+				"rpo": 8.885
+			},
+			"WI": {
+				"matches": 10,
+				"rpo": 8.826
+			},
+			"AFG": {
+				"matches": 6,
+				"rpo": 7.824
+			},
+			"ZIM": {
+				"matches": 34,
+				"rpo": 7.869
+			}
+		},
+		"ODI": {
+			"all": {
+				"matches": 782,
+				"rpo": 5.611
+			},
+			"IND": {
+				"matches": 9,
+				"rpo": 6.445
+			},
+			"AUS": {
+				"matches": 3,
+				"rpo": 5.028
+			},
+			"BAN": {
+				"matches": 28,
+				"rpo": 4.799
+			},
+			"ENG": {
+				"matches": 31,
+				"rpo": 5.719
+			},
+			"NZ": {
+				"matches": 17,
+				"rpo": 5.585
+			},
+			"SL": {
+				"matches": 35,
+				"rpo": 5.237
+			},
+			"IRE": {
+				"matches": 19,
+				"rpo": 5.813
+			},
+			"WI": {
+				"matches": 13,
+				"rpo": 5.205
+			},
+			"AFG": {
+				"matches": 2,
+				"rpo": 5.741
+			},
+			"ZIM": {
+				"matches": 24,
+				"rpo": 5.369
+			}
+		},
+		"TEST": {
+			"all": {
+				"matches": 481,
+				"rpo": 3.316
+			},
+			"IND": {
+				"matches": 3,
+				"rpo": 3.42
+			},
+			"AUS": {
+				"matches": 8,
+				"rpo": 3.058
+			},
+			"BAN": {
+				"matches": 15,
+				"rpo": 3.216
+			},
+			"ENG": {
+				"matches": 34,
+				"rpo": 3.508
+			},
+			"NZ": {
+				"matches": 9,
+				"rpo": 3.39
+			},
+			"SL": {
+				"matches": 14,
+				"rpo": 3.267
+			},
+			"IRE": {
+				"matches": 1,
+				"rpo": 2.953
+			},
+			"WI": {
+				"matches": 3,
+				"rpo": 3.102
+			},
+			"AFG": {
+				"matches": 0,
+				"rpo": null
+			},
+			"ZIM": {
+				"matches": 6,
+				"rpo": 3.022
+			}
+		}
+	}
+}

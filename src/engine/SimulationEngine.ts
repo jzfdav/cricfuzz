@@ -1,6 +1,7 @@
 import type { Extras, Player } from "../types";
 import { clamp } from "../utils";
 import { BattingEngine } from "./BattingEngine";
+import { economyFactor } from "./Economy";
 import {
 	ballsRemaining,
 	type FormatType,
@@ -104,7 +105,6 @@ export class SimulationEngine {
 
 		let batterSkill = striker.battingSkill || 75;
 		let bowlerSkill = bowler.bowlingSkill || 75;
-		const bowlerEconomy = bowler.economy || 8.0;
 
 		const totalBalls = ctx
 			? config.balls - (format === "TEST" ? (ctx.priorBalls ?? 0) : 0)
@@ -132,7 +132,7 @@ export class SimulationEngine {
 
 		const skillFactor = clamp(batterSkill / 90, 0.6, 1.4);
 		const bowlSkillFactor = clamp(bowlerSkill / 90, 0.6, 1.4);
-		const ecoFactor = clamp((10 - bowlerEconomy) / 3, 0.4, 1.8);
+		const ecoFactor = economyFactor(format, bowler.economy);
 
 		// --- Phase Logic ---
 		const currentOver = Math.floor(ballsThrown / 6);
@@ -161,6 +161,16 @@ export class SimulationEngine {
 		weights[5] *= (config.boundaryMod * aggFactor * 1.1) / ecoFactor;
 		weights[6] *=
 			(config.wicketMod * bowlSkillFactor * aggFactor) / skillFactor;
+
+		// A named matchup already includes the style effect. Use only one profile.
+		const splits = striker.matchups;
+		if (splits && bowler.bowlingStyle) {
+			const matchup =
+				splits.bowlers?.[bowler.name] ?? splits[bowler.bowlingStyle];
+			weights[4] *= matchup.boundary;
+			weights[5] *= matchup.boundary;
+			weights[6] *= matchup.wicket;
+		}
 
 		// Weighted Random
 		const outcomes = [0, 1, 2, 3, 4, 6, "W"] as const;

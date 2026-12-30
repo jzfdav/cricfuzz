@@ -1,0 +1,703 @@
+format,batter,bowler,style,balls,runs,outs,inStyleSample
+t20,Abhishek Sharma,Adil Rashid,Spin,29,66,4,yes
+t20,Abhishek Sharma,Blessing Muzarabani,Pace,24,9,4,yes
+t20,Abhishek Sharma,Jacob Duffy,Pace,47,108,1,yes
+t20,Abhishek Sharma,Sikandar Raza,Spin,32,44,1,yes
+t20,Abhishek Sharma,Xavier Bartlett,Pace,36,62,0,yes
+t20,Brian Bennett,Dasun Shanaka,Pace,31,48,0,yes
+t20,Brian Bennett,Dushmantha Chameera,Pace,27,29,2,yes
+t20,Brian Bennett,Mahedi Hasan,Spin,29,56,0,yes
+t20,Brian Bennett,Maheesh Theekshana,Spin,46,61,1,yes
+t20,Brian Bennett,Nuwan Thushara,Pace,26,40,0,yes
+t20,Brian Bennett,Rishad Hossain,Spin,24,32,0,yes
+t20,Brian Bennett,Taskin Ahmed,Pace,37,32,1,yes
+t20,Daryl Mitchell,Arshdeep Singh,Pace,56,95,3,yes
+t20,Daryl Mitchell,Axar Patel,Spin,29,36,2,yes
+t20,Daryl Mitchell,Maheesh Theekshana,Spin,31,25,1,yes
+t20,Daryl Mitchell,Varun Chakaravarthy,Spin,25,22,1,yes
+t20,Dasun Shanaka,Adam Zampa,Spin,31,29,2,yes
+t20,Dasun Shanaka,Adil Rashid,Spin,50,41,3,yes
+t20,Dasun Shanaka,Liam Dawson,Spin,33,38,2,yes
+t20,Dasun Shanaka,Mustafizur Rahman,Pace,54,70,1,yes
+t20,Dasun Shanaka,Taskin Ahmed,Pace,25,22,1,yes
+t20,Devon Conway,Adam Zampa,Spin,39,53,0,yes
+t20,Devon Conway,Arshdeep Singh,Pace,25,44,4,yes
+t20,Devon Conway,Matthew Forde,Pace,36,15,2,yes
+t20,Devon Conway,Romario Shepherd,Pace,37,60,0,yes
+t20,Finn Allen,Arshdeep Singh,Pace,48,80,2,yes
+t20,Finn Allen,Axar Patel,Spin,29,66,4,yes
+t20,Finn Allen,Luke Wood,Pace,25,46,2,yes
+t20,Finn Allen,Nasum Ahmed,Spin,26,50,2,yes
+t20,George Dockrell,Ryan Burl,Spin,25,36,2,yes
+t20,Glenn Phillips,Adam Zampa,Spin,38,72,1,yes
+t20,Glenn Phillips,Adil Rashid,Spin,36,57,1,yes
+t20,Glenn Phillips,Arshdeep Singh,Pace,50,81,1,yes
+t20,Glenn Phillips,Axar Patel,Spin,57,90,5,yes
+t20,Glenn Phillips,Varun Chakaravarthy,Spin,25,49,0,yes
+t20,Harry Brook,Arshdeep Singh,Pace,24,52,0,yes
+t20,Harry Brook,Axar Patel,Spin,49,92,1,yes
+t20,Harry Brook,Gudakesh Motie,Spin,24,21,2,yes
+t20,Harry Brook,Mitchell Santner,Spin,32,41,0,yes
+t20,Harry Brook,Prince Yadav,Pace,26,48,1,yes
+t20,Harry Tector,Arshdeep Singh,Pace,25,18,1,yes
+t20,Harry Tector,Blessing Muzarabani,Pace,25,24,1,yes
+t20,Harry Tector,Ryan Burl,Spin,34,31,1,yes
+t20,Ishan Kishan,Adil Rashid,Spin,27,50,3,yes
+t20,Ishan Kishan,Akeal Hosein,Spin,29,38,0,yes
+t20,Ishan Kishan,Jacob Duffy,Pace,31,38,3,yes
+t20,Ishan Kishan,Mitchell Santner,Spin,52,95,2,yes
+t20,Ishan Kishan,Roston Chase,Spin,46,43,4,yes
+t20,Ishan Kishan,Sam Curran,Pace,25,39,1,yes
+t20,Ishan Kishan,Sikandar Raza,Spin,25,47,2,yes
+t20,Ishan Kishan,Will Jacks,Spin,24,27,0,yes
+t20,Jacob Bethell,Gudakesh Motie,Spin,31,63,1,yes
+t20,Jacob Bethell,Romario Shepherd,Pace,24,39,0,yes
+t20,Jacob Bethell,Roston Chase,Spin,24,38,0,yes
+t20,Jacob Bethell,Varun Chakaravarthy,Spin,35,68,0,yes
+t20,Kamindu Mendis,Roston Chase,Spin,44,44,0,yes
+t20,Kamindu Mendis,Shamar Joseph,Pace,27,35,0,yes
+t20,Kusal Mendis,Adam Zampa,Spin,31,43,1,yes
+t20,Kusal Mendis,Adil Rashid,Spin,29,45,1,yes
+t20,Kusal Mendis,Blessing Muzarabani,Pace,32,49,2,yes
+t20,Kusal Mendis,Gudakesh Motie,Spin,26,20,1,yes
+t20,Kusal Mendis,Mahedi Hasan,Spin,39,78,1,yes
+t20,Kusal Mendis,Mitchell Santner,Spin,47,40,4,yes
+t20,Kusal Mendis,Mustafizur Rahman,Pace,50,71,4,yes
+t20,Kusal Mendis,Rishad Hossain,Spin,33,45,1,yes
+t20,Kusal Mendis,Sikandar Raza,Spin,24,18,0,yes
+t20,Kusal Mendis,Taskin Ahmed,Pace,56,119,2,yes
+t20,Kusal Mendis,Wellington Masakadza,Spin,24,31,0,yes
+t20,Litton Das,Akeal Hosein,Spin,44,39,4,yes
+t20,Litton Das,Dushmantha Chameera,Pace,24,37,0,yes
+t20,Litton Das,Maheesh Theekshana,Spin,29,37,1,yes
+t20,Litton Das,Nuwan Thushara,Pace,29,36,1,yes
+t20,Mark Chapman,Axar Patel,Spin,25,33,2,yes
+t20,Mitchell Marsh,Adil Rashid,Spin,55,78,2,yes
+t20,Mitchell Marsh,Akeal Hosein,Spin,39,44,1,yes
+t20,Mitchell Marsh,Liam Dawson,Spin,27,41,1,yes
+t20,Mitchell Marsh,Mahedi Hasan,Spin,37,35,1,yes
+t20,Mitchell Marsh,Matt Henry,Pace,27,37,1,yes
+t20,Mitchell Marsh,Mitchell Santner,Spin,52,80,2,yes
+t20,Mitchell Marsh,Mustafizur Rahman,Pace,36,17,3,yes
+t20,Mitchell Marsh,Nasum Ahmed,Spin,44,42,2,yes
+t20,Mitchell Marsh,Sam Curran,Pace,39,48,1,yes
+t20,Mitchell Santner,Arshdeep Singh,Pace,34,29,2,yes
+t20,Najmul Hossain Shanto,Sikandar Raza,Spin,56,65,2,yes
+t20,Nikhil Chaudhary,Adil Rashid,Spin,40,44,0,yes
+t20,Nikhil Chaudhary,Liam Dawson,Spin,30,52,0,yes
+t20,Pathum Nissanka,Adam Zampa,Spin,38,44,2,yes
+t20,Pathum Nissanka,Akeal Hosein,Spin,29,39,0,yes
+t20,Pathum Nissanka,Arshdeep Singh,Pace,42,75,1,yes
+t20,Pathum Nissanka,Axar Patel,Spin,37,52,2,yes
+t20,Pathum Nissanka,Brad Evans,Pace,36,64,1,yes
+t20,Pathum Nissanka,Jacob Duffy,Pace,25,32,1,yes
+t20,Pathum Nissanka,Mahedi Hasan,Spin,29,31,2,yes
+t20,Pathum Nissanka,Matt Henry,Pace,37,48,3,yes
+t20,Pathum Nissanka,Michael Bracewell,Spin,26,43,0,yes
+t20,Pathum Nissanka,Mitchell Santner,Spin,31,30,0,yes
+t20,Pathum Nissanka,Mohammed Siraj,Pace,29,27,0,yes
+t20,Pathum Nissanka,Mustafizur Rahman,Pace,45,61,1,yes
+t20,Pathum Nissanka,Sikandar Raza,Spin,41,50,1,yes
+t20,Phil Salt,Akeal Hosein,Spin,97,119,3,yes
+t20,Phil Salt,Arshdeep Singh,Pace,46,44,3,yes
+t20,Phil Salt,Gudakesh Motie,Spin,50,99,1,yes
+t20,Phil Salt,Romario Shepherd,Pace,31,72,2,yes
+t20,Rahmanullah Gurbaz,Mustafizur Rahman,Pace,24,20,1,yes
+t20,Rahmanullah Gurbaz,Taskin Ahmed,Pace,27,24,2,yes
+t20,Romario Shepherd,Mitchell Santner,Spin,30,37,2,yes
+t20,Roston Chase,Mahedi Hasan,Spin,29,20,1,yes
+t20,Roston Chase,Taskin Ahmed,Pace,33,38,0,yes
+t20,Rovman Powell,Adam Zampa,Spin,31,43,1,yes
+t20,Rovman Powell,Adil Rashid,Spin,85,91,4,yes
+t20,Rovman Powell,Arshdeep Singh,Pace,44,87,4,yes
+t20,Rovman Powell,Axar Patel,Spin,25,35,3,yes
+t20,Rovman Powell,Liam Dawson,Spin,24,35,1,yes
+t20,Rovman Powell,Mustafizur Rahman,Pace,31,37,3,yes
+t20,Rovman Powell,Sam Curran,Pace,27,48,2,yes
+t20,Ryan Burl,Mustafizur Rahman,Pace,31,31,1,yes
+t20,Sam Curran,Adam Zampa,Spin,29,40,0,yes
+t20,Sam Curran,Gudakesh Motie,Spin,26,34,0,yes
+t20,Shai Hope,Adil Rashid,Spin,28,19,3,yes
+t20,Shai Hope,Arshdeep Singh,Pace,34,31,1,yes
+t20,Shai Hope,Axar Patel,Spin,53,95,0,yes
+t20,Shai Hope,Jacob Duffy,Pace,24,21,2,yes
+t20,Shai Hope,Liam Dawson,Spin,24,23,0,yes
+t20,Shai Hope,Nathan Ellis,Pace,24,36,0,yes
+t20,Sherfane Rutherford,Adil Rashid,Spin,40,29,3,yes
+t20,Shimron Hetmyer,Adam Zampa,Spin,43,67,1,yes
+t20,Shimron Hetmyer,Arshdeep Singh,Pace,35,70,2,yes
+t20,Shimron Hetmyer,Dushmantha Chameera,Pace,30,47,0,yes
+t20,Shivam Dube,Adil Rashid,Spin,32,71,0,yes
+t20,Shreyas Iyer,Adil Rashid,Spin,41,73,0,yes
+t20,Shreyas Iyer,Dasun Shanaka,Pace,29,33,0,yes
+t20,Shreyas Iyer,Dushmantha Chameera,Pace,29,46,0,yes
+t20,Shreyas Iyer,Liam Dawson,Spin,27,41,2,yes
+t20,Shreyas Iyer,Mitchell Santner,Spin,57,59,3,yes
+t20,Shreyas Iyer,Sam Curran,Pace,42,64,0,yes
+t20,Sikandar Raza,Axar Patel,Spin,24,32,1,yes
+t20,Sikandar Raza,Dasun Shanaka,Pace,24,32,0,yes
+t20,Sikandar Raza,Dushmantha Chameera,Pace,41,63,4,yes
+t20,Sikandar Raza,Gareth Delany,Spin,24,35,1,yes
+t20,Sikandar Raza,Mahedi Hasan,Spin,29,14,2,yes
+t20,Sikandar Raza,Maheesh Theekshana,Spin,24,30,0,yes
+t20,Sikandar Raza,Mustafizur Rahman,Pace,45,64,2,yes
+t20,Sikandar Raza,Taskin Ahmed,Pace,27,29,1,yes
+t20,Tanzid Hasan,Akeal Hosein,Spin,29,41,1,yes
+t20,Tanzid Hasan,Blessing Muzarabani,Pace,63,66,1,yes
+t20,Tanzid Hasan,Nuwan Thushara,Pace,29,21,4,yes
+t20,Tanzid Hasan,Roston Chase,Spin,24,24,1,yes
+t20,Tanzid Hasan,Sikandar Raza,Spin,55,73,0,yes
+t20,Tilak Varma,Adil Rashid,Spin,33,27,1,yes
+t20,Tilak Varma,Romario Shepherd,Pace,34,53,2,yes
+t20,Tilak Varma,Roston Chase,Spin,27,27,1,yes
+t20,Tim David,Axar Patel,Spin,36,39,2,yes
+t20,Tim Seifert,Adil Rashid,Spin,49,75,2,yes
+t20,Tim Seifert,Arshdeep Singh,Pace,35,62,4,yes
+t20,Tim Seifert,Luke Wood,Pace,29,43,1,yes
+t20,Tim Seifert,Sam Curran,Pace,36,60,0,yes
+t20,Towhid Hridoy,Adam Zampa,Spin,25,35,1,yes
+t20,Towhid Hridoy,Sikandar Raza,Spin,30,37,2,yes
+t20,Wessly Madhevere,Taskin Ahmed,Pace,35,62,1,yes
+t20,Will Jacks,Akeal Hosein,Spin,40,66,2,yes
+odi,Adil Rashid,Mitchell Santner,Spin,48,63,1,yes
+odi,Alex Carey,Adil Rashid,Spin,134,144,4,yes
+odi,Alex Carey,Jasprit Bumrah,Pace,86,81,2,yes
+odi,Alex Carey,Jofra Archer,Pace,62,57,1,yes
+odi,Alex Carey,Kuldeep Yadav,Spin,91,90,5,yes
+odi,Alex Carey,Ravindra Jadeja,Spin,48,36,2,yes
+odi,Avishka Fernando,Alzarri Joseph,Pace,56,50,5,yes
+odi,Avishka Fernando,Mohammed Siraj,Pace,71,85,5,yes
+odi,Ben Curran,Dushmantha Chameera,Pace,48,37,0,yes
+odi,Ben Duckett,Adam Zampa,Spin,71,94,1,yes
+odi,Ben Duckett,Dilshan Madushanka,Pace,60,55,1,yes
+odi,Ben Duckett,Dunith Wellalage,Spin,71,71,3,yes
+odi,Brendan Taylor,Mustafizur Rahman,Pace,62,34,1,yes
+odi,Brendan Taylor,Ravindra Jadeja,Spin,73,67,1,yes
+odi,Brendan Taylor,Shoriful Islam,Pace,56,51,1,yes
+odi,Brian Bennett,Mark Adair,Pace,66,61,2,yes
+odi,Cameron Green,Ravindra Jadeja,Spin,52,40,0,yes
+odi,Curtis Campher,Adil Rashid,Spin,48,25,0,yes
+odi,Curtis Campher,Blessing Muzarabani,Pace,65,54,0,yes
+odi,Curtis Campher,Michael Bracewell,Spin,53,33,0,yes
+odi,Curtis Campher,Wellington Masakadza,Spin,65,39,0,yes
+odi,Daryl Mitchell,Adil Rashid,Spin,69,103,0,yes
+odi,Daryl Mitchell,Gudakesh Motie,Spin,50,29,0,yes
+odi,Daryl Mitchell,Kuldeep Yadav,Spin,166,184,2,yes
+odi,Daryl Mitchell,Mohammed Siraj,Pace,92,83,1,yes
+odi,Daryl Mitchell,Ravindra Jadeja,Spin,170,148,0,yes
+odi,Daryl Mitchell,Sam Curran,Pace,54,61,2,yes
+odi,Devon Conway,Mehidy Hasan Miraz,Spin,62,41,0,yes
+odi,Devon Conway,Mohammed Siraj,Pace,51,32,2,yes
+odi,Devon Conway,Mustafizur Rahman,Pace,66,60,2,yes
+odi,Devon Conway,Taskin Ahmed,Pace,60,45,0,yes
+odi,Dunith Wellalage,Kuldeep Yadav,Spin,49,38,1,yes
+odi,Dunith Wellalage,Mohammed Siraj,Pace,53,69,1,yes
+odi,Glenn Phillips,Kuldeep Yadav,Spin,69,58,2,yes
+odi,Glenn Phillips,Ravindra Jadeja,Spin,61,47,0,yes
+odi,Harry Brook,Adam Zampa,Spin,54,76,3,yes
+odi,Harry Brook,Dilshan Madushanka,Pace,48,52,0,yes
+odi,Harry Brook,Dunith Wellalage,Spin,103,100,1,yes
+odi,Harry Brook,Gudakesh Motie,Spin,56,45,0,yes
+odi,Harry Tector,Alzarri Joseph,Pace,55,53,1,yes
+odi,Harry Tector,Roston Chase,Spin,65,49,1,yes
+odi,Harry Tector,Sikandar Raza,Spin,116,74,0,yes
+odi,Harry Tector,Wellington Masakadza,Spin,90,79,0,yes
+odi,Hashmatullah Shahidi,Kuldeep Yadav,Spin,54,25,2,yes
+odi,Hashmatullah Shahidi,Maheesh Theekshana,Spin,55,44,0,yes
+odi,Hashmatullah Shahidi,Mehidy Hasan Miraz,Spin,144,76,3,yes
+odi,Hashmatullah Shahidi,Sikandar Raza,Spin,92,66,1,yes
+odi,Ibrahim Zadran,Maheesh Theekshana,Spin,91,89,1,yes
+odi,Ibrahim Zadran,Taskin Ahmed,Pace,58,58,0,yes
+odi,Ibrahim Zadran,Wanindu Hasaranga,Spin,52,57,0,yes
+odi,Janith Liyanage,Blessing Muzarabani,Pace,48,51,1,yes
+odi,Janith Liyanage,Liam Dawson,Spin,53,39,0,yes
+odi,Janith Liyanage,Mehidy Hasan Miraz,Spin,83,56,1,yes
+odi,Joe Root,Adam Zampa,Spin,83,74,2,yes
+odi,Joe Root,Alzarri Joseph,Pace,90,70,3,yes
+odi,Joe Root,Dunith Wellalage,Spin,118,99,0,yes
+odi,Joe Root,Dushmantha Chameera,Pace,51,51,1,yes
+odi,Joe Root,Jasprit Bumrah,Pace,88,74,3,yes
+odi,Joe Root,Kuldeep Yadav,Spin,108,100,1,yes
+odi,Joe Root,Matt Henry,Pace,105,77,0,yes
+odi,Joe Root,Mitchell Santner,Spin,168,145,3,yes
+odi,Joe Root,Mustafizur Rahman,Pace,48,43,0,yes
+odi,Joe Root,Ravindra Jadeja,Spin,147,126,5,yes
+odi,Joe Root,Roston Chase,Spin,50,63,0,yes
+odi,Joe Root,Wanindu Hasaranga,Spin,61,59,0,yes
+odi,KL Rahul,Adam Zampa,Spin,183,174,5,yes
+odi,KL Rahul,Adil Rashid,Spin,71,69,1,yes
+odi,KL Rahul,Alzarri Joseph,Pace,61,66,2,yes
+odi,KL Rahul,Mitchell Santner,Spin,70,61,2,yes
+odi,KL Rahul,Mustafizur Rahman,Pace,51,31,0,yes
+odi,KL Rahul,Wanindu Hasaranga,Spin,66,41,2,yes
+odi,Keacy Carty,Adil Rashid,Spin,85,58,2,yes
+odi,Keacy Carty,Liam McCarthy,Pace,54,52,2,yes
+odi,Keacy Carty,Mehidy Hasan Miraz,Spin,67,64,0,yes
+odi,Keacy Carty,Michael Bracewell,Spin,60,44,2,yes
+odi,Keacy Carty,Mitchell Santner,Spin,133,54,3,yes
+odi,Keacy Carty,Rishad Hossain,Spin,86,64,4,yes
+odi,Kusal Mendis,Adam Zampa,Spin,77,67,3,yes
+odi,Kusal Mendis,Adil Rashid,Spin,89,65,4,yes
+odi,Kusal Mendis,Alzarri Joseph,Pace,57,54,3,yes
+odi,Kusal Mendis,Blessing Muzarabani,Pace,98,87,2,yes
+odi,Kusal Mendis,Jamie Overton,Pace,56,63,1,yes
+odi,Kusal Mendis,Jasprit Bumrah,Pace,123,73,2,yes
+odi,Kusal Mendis,Kuldeep Yadav,Spin,49,45,2,yes
+odi,Kusal Mendis,Mehidy Hasan Miraz,Spin,121,132,2,yes
+odi,Kusal Mendis,Michael Bracewell,Spin,63,67,0,yes
+odi,Kusal Mendis,Mitchell Santner,Spin,74,55,1,yes
+odi,Kusal Mendis,Mohammed Siraj,Pace,83,42,4,yes
+odi,Kusal Mendis,Mustafizur Rahman,Pace,131,100,2,yes
+odi,Kusal Mendis,Ravindra Jadeja,Spin,68,58,1,yes
+odi,Kusal Mendis,Roston Chase,Spin,73,81,0,yes
+odi,Kusal Mendis,Shoriful Islam,Pace,58,42,1,yes
+odi,Kusal Mendis,Sikandar Raza,Spin,78,60,1,yes
+odi,Kusal Mendis,Taskin Ahmed,Pace,142,71,4,yes
+odi,Litton Das,Alzarri Joseph,Pace,50,19,2,yes
+odi,Litton Das,Ravindra Jadeja,Spin,53,54,1,yes
+odi,Litton Das,Sikandar Raza,Spin,73,90,1,yes
+odi,Lorcan Tucker,Sikandar Raza,Spin,76,59,0,yes
+odi,Lorcan Tucker,Wellington Masakadza,Spin,56,31,1,yes
+odi,Maheesh Theekshana,Mitchell Santner,Spin,53,16,0,yes
+odi,Matt Renshaw,Gus Atkinson,Pace,48,20,0,yes
+odi,Matt Renshaw,Jofra Archer,Pace,54,28,0,yes
+odi,Mehidy Hasan Miraz,Gudakesh Motie,Spin,79,63,1,yes
+odi,Michael Bracewell,Roston Chase,Spin,52,33,1,yes
+odi,Mitchell Marsh,Adil Rashid,Spin,138,117,4,yes
+odi,Mitchell Marsh,Jofra Archer,Pace,61,51,2,yes
+odi,Mitchell Marsh,Maheesh Theekshana,Spin,50,26,0,yes
+odi,Mitchell Marsh,Mohammed Siraj,Pace,78,65,0,yes
+odi,Mitchell Marsh,Ravindra Jadeja,Spin,84,61,1,yes
+odi,Mitchell Santner,Adil Rashid,Spin,79,115,3,yes
+odi,Mitchell Santner,Kuldeep Yadav,Spin,65,65,0,yes
+odi,Mohammad Nabi,George Dockrell,Spin,116,73,1,yes
+odi,Mohammad Nabi,Sikandar Raza,Spin,85,81,1,yes
+odi,Najmul Hossain Shanto,Dilshan Madushanka,Pace,50,41,1,yes
+odi,Najmul Hossain Shanto,Maheesh Theekshana,Spin,89,55,1,yes
+odi,Najmul Hossain Shanto,Mark Adair,Pace,49,42,0,yes
+odi,Pathum Nissanka,Alzarri Joseph,Pace,62,58,1,yes
+odi,Pathum Nissanka,Blessing Muzarabani,Pace,112,100,2,yes
+odi,Pathum Nissanka,Brad Evans,Pace,61,60,0,yes
+odi,Pathum Nissanka,Jasprit Bumrah,Pace,52,40,3,yes
+odi,Pathum Nissanka,Mohammed Siraj,Pace,60,51,2,yes
+odi,Pathum Nissanka,Shoriful Islam,Pace,77,78,2,yes
+odi,Pathum Nissanka,Sikandar Raza,Spin,70,65,1,yes
+odi,Pathum Nissanka,Taskin Ahmed,Pace,93,69,2,yes
+odi,Pathum Nissanka,Wellington Masakadza,Spin,49,51,0,yes
+odi,Paul Stirling,Blessing Muzarabani,Pace,126,56,3,yes
+odi,Paul Stirling,Wellington Masakadza,Spin,61,46,1,yes
+odi,Pavan Rathnayake,Jamie Overton,Pace,55,60,1,yes
+odi,Pavan Rathnayake,Liam Dawson,Spin,66,53,2,yes
+odi,Rahmanullah Gurbaz,Mustafizur Rahman,Pace,83,75,2,yes
+odi,Rahmanullah Gurbaz,Taskin Ahmed,Pace,69,35,1,yes
+odi,Rahmat Shah,Alzarri Joseph,Pace,48,27,0,yes
+odi,Rahmat Shah,Blessing Muzarabani,Pace,119,107,4,yes
+odi,Rahmat Shah,George Dockrell,Spin,143,132,5,yes
+odi,Rahmat Shah,Maheesh Theekshana,Spin,66,58,1,yes
+odi,Rahmat Shah,Mehidy Hasan Miraz,Spin,72,50,1,yes
+odi,Rahmat Shah,Mustafizur Rahman,Pace,52,27,0,yes
+odi,Rahmat Shah,Shoriful Islam,Pace,49,27,1,yes
+odi,Rahmat Shah,Sikandar Raza,Spin,98,81,1,yes
+odi,Rahmat Shah,Taskin Ahmed,Pace,81,45,5,yes
+odi,Rashid Khan,George Dockrell,Spin,49,69,1,yes
+odi,Ravindra Jadeja,Adam Zampa,Spin,81,51,3,yes
+odi,Rohit Sharma,Adam Zampa,Spin,174,176,4,yes
+odi,Rohit Sharma,Adil Rashid,Spin,128,147,2,yes
+odi,Rohit Sharma,Alzarri Joseph,Pace,102,105,4,yes
+odi,Rohit Sharma,Dilshan Madushanka,Pace,72,97,3,yes
+odi,Rohit Sharma,Dunith Wellalage,Spin,91,101,3,yes
+odi,Rohit Sharma,Dushmantha Chameera,Pace,73,87,1,yes
+odi,Rohit Sharma,Jofra Archer,Pace,74,47,0,yes
+odi,Rohit Sharma,Kyle Jamieson,Pace,96,69,4,yes
+odi,Rohit Sharma,Matt Henry,Pace,60,59,3,yes
+odi,Rohit Sharma,Mitchell Santner,Spin,118,112,2,yes
+odi,Rohit Sharma,Mustafizur Rahman,Pace,145,163,3,yes
+odi,Rohit Sharma,Sam Curran,Pace,66,69,2,yes
+odi,Rohit Sharma,Taskin Ahmed,Pace,74,64,2,yes
+odi,Rohit Sharma,Wanindu Hasaranga,Spin,69,81,0,yes
+odi,Roston Chase,Kuldeep Yadav,Spin,62,43,2,yes
+odi,Roston Chase,Ravindra Jadeja,Spin,48,43,1,yes
+odi,Roston Chase,Wanindu Hasaranga,Spin,55,43,1,yes
+odi,Ryan Burl,Mark Adair,Pace,55,55,0,yes
+odi,Sam Curran,Gudakesh Motie,Spin,48,49,1,yes
+odi,Sam Curran,Roston Chase,Spin,59,34,1,yes
+odi,Shai Hope,Adil Rashid,Spin,114,107,1,yes
+odi,Shai Hope,Dushmantha Chameera,Pace,58,53,2,yes
+odi,Shai Hope,Kuldeep Yadav,Spin,258,210,5,yes
+odi,Shai Hope,Mark Adair,Pace,92,78,0,yes
+odi,Shai Hope,Mehidy Hasan Miraz,Spin,249,172,2,yes
+odi,Shai Hope,Mitchell Santner,Spin,109,77,0,yes
+odi,Shai Hope,Mohammed Siraj,Pace,108,78,3,yes
+odi,Shai Hope,Mustafizur Rahman,Pace,194,219,2,yes
+odi,Shai Hope,Ravindra Jadeja,Spin,203,145,1,yes
+odi,Shai Hope,Rishad Hossain,Spin,52,58,0,yes
+odi,Shai Hope,Wanindu Hasaranga,Spin,143,81,0,yes
+odi,Sherfane Rutherford,Michael Bracewell,Spin,54,71,2,yes
+odi,Shreyas Iyer,Adam Zampa,Spin,98,75,4,yes
+odi,Shreyas Iyer,Adil Rashid,Spin,59,55,1,yes
+odi,Shreyas Iyer,Alzarri Joseph,Pace,64,32,2,yes
+odi,Shreyas Iyer,Kyle Jamieson,Pace,83,48,2,yes
+odi,Shreyas Iyer,Michael Bracewell,Spin,65,40,0,yes
+odi,Shreyas Iyer,Mitchell Santner,Spin,104,85,1,yes
+odi,Shreyas Iyer,Rachin Ravindra,Spin,50,60,0,yes
+odi,Shreyas Iyer,Roston Chase,Spin,57,75,0,yes
+odi,Shubman Gill,Adil Rashid,Spin,90,90,2,yes
+odi,Shubman Gill,Alzarri Joseph,Pace,70,103,0,yes
+odi,Shubman Gill,Dilshan Madushanka,Pace,54,72,2,yes
+odi,Shubman Gill,Dunith Wellalage,Spin,96,91,3,yes
+odi,Shubman Gill,Dushmantha Chameera,Pace,54,36,0,yes
+odi,Shubman Gill,Gudakesh Motie,Spin,79,68,2,yes
+odi,Shubman Gill,Gus Atkinson,Pace,57,46,1,yes
+odi,Shubman Gill,Jayden Seales,Pace,148,165,2,yes
+odi,Shubman Gill,Jofra Archer,Pace,70,64,0,yes
+odi,Shubman Gill,Kyle Jamieson,Pace,66,44,2,yes
+odi,Shubman Gill,Matt Henry,Pace,81,62,2,yes
+odi,Shubman Gill,Mehidy Hasan Miraz,Spin,56,40,1,yes
+odi,Shubman Gill,Michael Bracewell,Spin,57,77,0,yes
+odi,Shubman Gill,Mitchell Santner,Spin,126,125,1,yes
+odi,Shubman Gill,Roston Chase,Spin,59,74,1,yes
+odi,Shubman Gill,Wanindu Hasaranga,Spin,70,79,0,yes
+odi,Sikandar Raza,Adam Zampa,Spin,56,70,0,yes
+odi,Sikandar Raza,Dushmantha Chameera,Pace,59,74,0,yes
+odi,Sikandar Raza,Maheesh Theekshana,Spin,55,29,1,yes
+odi,Sikandar Raza,Mark Adair,Pace,58,60,3,yes
+odi,Sikandar Raza,Mehidy Hasan Miraz,Spin,89,95,1,yes
+odi,Sikandar Raza,Mustafizur Rahman,Pace,107,74,4,yes
+odi,Sikandar Raza,Shoriful Islam,Pace,58,61,0,yes
+odi,Sikandar Raza,Taskin Ahmed,Pace,81,50,0,yes
+odi,Tanzid Hasan,Maheesh Theekshana,Spin,51,23,1,yes
+odi,Tom Banton,Dilshan Madushanka,Pace,65,88,0,yes
+odi,Tom Banton,Dunith Wellalage,Spin,50,50,2,yes
+odi,Tom Banton,Xavier Bartlett,Pace,49,53,2,yes
+odi,Tom Latham,Adil Rashid,Spin,75,65,2,yes
+odi,Tom Latham,Gudakesh Motie,Spin,50,30,1,yes
+odi,Tom Latham,Jasprit Bumrah,Pace,93,76,1,yes
+odi,Tom Latham,Kuldeep Yadav,Spin,109,114,3,yes
+odi,Tom Latham,Mehidy Hasan Miraz,Spin,110,99,4,yes
+odi,Tom Latham,Mustafizur Rahman,Pace,120,115,3,yes
+odi,Tom Latham,Taskin Ahmed,Pace,53,66,0,yes
+odi,Towhid Hridoy,Adam Zampa,Spin,58,50,0,yes
+odi,Towhid Hridoy,Brad Evans,Pace,58,37,0,yes
+odi,Towhid Hridoy,Dunith Wellalage,Spin,122,71,0,yes
+odi,Towhid Hridoy,Ravindra Jadeja,Spin,56,29,0,yes
+odi,Towhid Hridoy,Wanindu Hasaranga,Spin,72,47,0,yes
+odi,Travis Head,Adil Rashid,Spin,70,74,1,yes
+odi,Travis Head,Kuldeep Yadav,Spin,70,72,0,yes
+odi,Travis Head,Mitchell Santner,Spin,65,55,1,yes
+odi,Travis Head,Mohammed Siraj,Pace,81,111,3,yes
+odi,Virat Kohli,Adam Zampa,Spin,295,302,6,yes
+odi,Virat Kohli,Adil Rashid,Spin,153,139,5,yes
+odi,Virat Kohli,Alzarri Joseph,Pace,94,131,3,yes
+odi,Virat Kohli,Dilshan Madushanka,Pace,53,50,2,yes
+odi,Virat Kohli,Dunith Wellalage,Spin,95,95,3,yes
+odi,Virat Kohli,Dushmantha Chameera,Pace,62,83,0,yes
+odi,Virat Kohli,Glenn Phillips,Spin,60,56,0,yes
+odi,Virat Kohli,Kyle Jamieson,Pace,67,56,1,yes
+odi,Virat Kohli,Matt Henry,Pace,71,57,3,yes
+odi,Virat Kohli,Mehidy Hasan Miraz,Spin,82,69,0,yes
+odi,Virat Kohli,Mitchell Santner,Spin,260,181,3,yes
+odi,Virat Kohli,Mustafizur Rahman,Pace,58,68,1,yes
+odi,Virat Kohli,Roston Chase,Spin,85,77,0,yes
+odi,Virat Kohli,Wanindu Hasaranga,Spin,124,111,1,yes
+odi,Wessly Madhevere,Mehidy Hasan Miraz,Spin,72,50,3,yes
+odi,Wessly Madhevere,Taskin Ahmed,Pace,49,27,1,yes
+odi,Will Jacks,Alzarri Joseph,Pace,49,63,2,yes
+odi,Will Jacks,Matthew Forde,Pace,49,59,3,yes
+odi,Will Young,Alzarri Joseph,Pace,48,32,1,yes
+odi,Will Young,Arshdeep Singh,Pace,63,48,2,yes
+odi,Will Young,Jayden Seales,Pace,53,41,1,yes
+odi,Will Young,Kuldeep Yadav,Spin,48,66,1,yes
+odi,Will Young,Mehidy Hasan Miraz,Spin,48,53,0,yes
+odi,Will Young,Mustafizur Rahman,Pace,59,46,1,yes
+odi,Will Young,Shoriful Islam,Pace,66,46,1,yes
+test,Alex Carey,Glenn Phillips,Spin,140,33,2,yes
+test,Alex Carey,Mohammed Siraj,Pace,130,108,1,yes
+test,Alex Carey,Ollie Robinson,Pace,133,47,2,yes
+test,Alex Carey,Prabath Jayasuriya,Spin,95,88,2,yes
+test,Alex Carey,Shamar Joseph,Pace,97,81,3,yes
+test,Andrew Balbirnie,Prabath Jayasuriya,Spin,109,48,0,yes
+test,Andy McBrine,Mehidy Hasan Miraz,Spin,188,70,1,yes
+test,Andy McBrine,Taijul Islam,Spin,125,58,2,yes
+test,Ben Curran,Hasan Mahmud,Pace,90,33,0,yes
+test,Ben Curran,Mehidy Hasan Miraz,Spin,100,35,2,yes
+test,Ben Duckett,Jasprit Bumrah,Pace,221,141,2,yes
+test,Ben Duckett,Matt Henry,Pace,134,99,3,yes
+test,Ben Duckett,Mohammed Siraj,Pace,225,203,1,yes
+test,Ben Duckett,Nathan Smith,Pace,97,91,2,yes
+test,Ben Duckett,Pat Cummins,Pace,118,93,3,yes
+test,Ben Duckett,Ravindra Jadeja,Spin,115,103,0,yes
+test,Brendan Taylor,Mehidy Hasan Miraz,Spin,130,98,3,yes
+test,Brendan Taylor,Taijul Islam,Spin,274,174,2,yes
+test,Cameron Green,Glenn Phillips,Spin,104,56,1,yes
+test,Cameron Green,Jasprit Bumrah,Pace,96,37,2,yes
+test,Cameron Green,Jayden Seales,Pace,102,34,2,yes
+test,Cameron Green,Matt Henry,Pace,107,63,1,yes
+test,Cameron Green,Mohammed Siraj,Pace,193,81,2,yes
+test,Cameron Green,Ravindra Jadeja,Spin,104,34,1,yes
+test,Cameron Green,Shamar Joseph,Pace,112,77,5,yes
+test,Cameron Green,Will O'Rourke,Pace,124,63,1,yes
+test,Craig Ervine,Lahiru Kumara,Pace,150,83,1,yes
+test,Craig Ervine,Taijul Islam,Spin,148,110,4,yes
+test,Curtis Campher,Mehidy Hasan Miraz,Spin,129,44,0,yes
+test,Curtis Campher,Prabath Jayasuriya,Spin,180,66,2,yes
+test,Curtis Campher,Taijul Islam,Spin,132,44,1,yes
+test,Daryl Mitchell,Gus Atkinson,Pace,150,73,2,yes
+test,Daryl Mitchell,Jofra Archer,Pace,117,37,0,yes
+test,Daryl Mitchell,Prabath Jayasuriya,Spin,134,103,2,yes
+test,Daryl Mitchell,Ravindra Jadeja,Spin,123,55,1,yes
+test,Daryl Mitchell,Taijul Islam,Spin,104,73,1,yes
+test,Daryl Mitchell,Washington Sundar,Spin,149,102,4,yes
+test,Devon Conway,Blessing Muzarabani,Pace,111,71,1,yes
+test,Devon Conway,Gus Atkinson,Pace,112,58,2,yes
+test,Devon Conway,Jasprit Bumrah,Pace,187,122,1,yes
+test,Devon Conway,Jayden Seales,Pace,208,117,0,yes
+test,Devon Conway,Justin Greaves,Pace,114,62,2,yes
+test,Devon Conway,Mehidy Hasan Miraz,Spin,197,94,2,yes
+test,Devon Conway,Ollie Robinson,Pace,183,82,2,yes
+test,Devon Conway,Roston Chase,Spin,110,74,0,yes
+test,Devon Conway,Scott Boland,Pace,104,43,1,yes
+test,Devon Conway,Shoriful Islam,Pace,142,53,1,yes
+test,Devon Conway,Washington Sundar,Spin,127,43,4,yes
+test,Dhananjaya de Silva,Graeme Cremer,Spin,120,58,2,yes
+test,Dhananjaya de Silva,Jomel Warrican,Spin,107,45,1,yes
+test,Dhananjaya de Silva,Kemar Roach,Pace,96,46,1,yes
+test,Dhananjaya de Silva,Mehidy Hasan Miraz,Spin,258,142,2,yes
+test,Dhananjaya de Silva,Ravindra Jadeja,Spin,247,106,5,yes
+test,Dhananjaya de Silva,Roston Chase,Spin,145,76,1,yes
+test,Dhananjaya de Silva,Taijul Islam,Spin,380,190,5,yes
+test,Dinesh Chandimal,Josh Hazlewood,Pace,99,25,2,yes
+test,Dinesh Chandimal,Kemar Roach,Pace,220,128,2,yes
+test,Dinesh Chandimal,Mehidy Hasan Miraz,Spin,145,94,3,yes
+test,Dinesh Chandimal,Ravindra Jadeja,Spin,261,72,2,yes
+test,Dinesh Chandimal,Taijul Islam,Spin,485,183,2,yes
+test,Glenn Phillips,Pat Cummins,Pace,100,49,1,yes
+test,Glenn Phillips,Washington Sundar,Spin,165,55,1,yes
+test,Graeme Cremer,Lahiru Kumara,Pace,115,56,0,yes
+test,Harry Brook,Akash Deep,Pace,93,82,4,yes
+test,Harry Brook,Josh Hazlewood,Pace,90,65,2,yes
+test,Harry Brook,Matt Henry,Pace,145,96,4,yes
+test,Harry Brook,Mohammed Siraj,Pace,126,114,1,yes
+test,Harry Brook,Nathan Smith,Pace,193,171,1,yes
+test,Harry Brook,Pat Cummins,Pace,104,68,2,yes
+test,Harry Brook,Ravindra Jadeja,Spin,129,90,0,yes
+test,Harry Brook,Scott Boland,Pace,167,115,4,yes
+test,Harry Brook,Will O'Rourke,Pace,147,131,3,yes
+test,Harry Tector,Mehidy Hasan Miraz,Spin,106,45,2,yes
+test,Harry Tector,Prabath Jayasuriya,Spin,170,71,2,yes
+test,Harry Tector,Taijul Islam,Spin,142,67,3,yes
+test,Henry Nicholls,Akash Deep,Pace,99,32,0,yes
+test,Henry Nicholls,Jasprit Bumrah,Pace,143,78,1,yes
+test,Henry Nicholls,Jofra Archer,Pace,136,71,2,yes
+test,Henry Nicholls,Lahiru Kumara,Pace,145,140,1,yes
+test,Henry Nicholls,Mehidy Hasan Miraz,Spin,166,82,4,yes
+test,Henry Nicholls,Taskin Ahmed,Pace,105,71,0,yes
+test,Jack Clayton,Nathan Smith,Pace,107,25,2,yes
+test,Jack Clayton,Will O'Rourke,Pace,100,39,1,yes
+test,Jamie Smith,Akash Deep,Pace,90,79,1,yes
+test,Jamie Smith,Mohammed Siraj,Pace,101,58,2,yes
+test,Jamie Smith,Prabath Jayasuriya,Spin,138,87,2,yes
+test,Jamie Smith,Ravindra Jadeja,Spin,135,88,0,yes
+test,Joe Root,Akash Deep,Pace,168,104,1,yes
+test,Joe Root,Asitha Fernando,Pace,154,78,1,yes
+test,Joe Root,Cameron Green,Pace,221,139,2,yes
+test,Joe Root,Jasprit Bumrah,Pace,666,333,11,yes
+test,Joe Root,Jayden Seales,Pace,207,85,1,yes
+test,Joe Root,Josh Hazlewood,Pace,600,314,10,yes
+test,Joe Root,Kemar Roach,Pace,323,199,3,yes
+test,Joe Root,Kyle Jamieson,Pace,161,94,1,yes
+test,Joe Root,Matt Henry,Pace,440,259,5,yes
+test,Joe Root,Milan Rathnayaka,Pace,164,94,1,yes
+test,Joe Root,Mohammed Siraj,Pace,571,366,4,yes
+test,Joe Root,Nathan Smith,Pace,109,62,4,yes
+test,Joe Root,Pat Cummins,Pace,559,294,13,yes
+test,Joe Root,Prabath Jayasuriya,Spin,172,137,0,yes
+test,Joe Root,Ravindra Jadeja,Spin,1308,602,9,yes
+test,Joe Root,Roston Chase,Spin,185,123,1,yes
+test,Joe Root,Scott Boland,Pace,355,211,5,yes
+test,Joe Root,Washington Sundar,Spin,119,89,1,yes
+test,Joe Root,Will O'Rourke,Pace,156,142,3,yes
+test,John Campbell,Jasprit Bumrah,Pace,104,22,3,yes
+test,John Campbell,Mehidy Hasan Miraz,Spin,119,93,2,yes
+test,John Campbell,Taijul Islam,Spin,91,44,2,yes
+test,Joshua Da Silva,Mehidy Hasan Miraz,Spin,208,49,2,yes
+test,Joshua Da Silva,Taijul Islam,Spin,218,92,6,yes
+test,Justin Greaves,Mehidy Hasan Miraz,Spin,114,54,2,yes
+test,Justin Greaves,Prabath Jayasuriya,Spin,126,61,1,yes
+test,Justin Greaves,Taijul Islam,Spin,137,70,1,yes
+test,Justin Greaves,Taskin Ahmed,Pace,92,36,2,yes
+test,KL Rahul,Jofra Archer,Pace,136,50,0,yes
+test,KL Rahul,Jomel Warrican,Spin,110,49,2,yes
+test,KL Rahul,Josh Hazlewood,Pace,299,153,4,yes
+test,KL Rahul,Josh Tongue,Pace,91,49,2,yes
+test,KL Rahul,Kyle Jamieson,Pace,144,43,0,yes
+test,KL Rahul,Matt Henry,Pace,120,58,0,yes
+test,KL Rahul,Nathan Smith,Pace,139,38,1,yes
+test,KL Rahul,Ollie Robinson,Pace,198,69,2,yes
+test,KL Rahul,Pat Cummins,Pace,340,165,5,yes
+test,KL Rahul,Prabath Jayasuriya,Spin,106,62,1,yes
+test,KL Rahul,Roston Chase,Spin,153,84,3,yes
+test,Kamindu Mendis,Glenn Phillips,Spin,129,64,0,yes
+test,Kamindu Mendis,Mehidy Hasan Miraz,Spin,169,76,0,yes
+test,Kamindu Mendis,Taijul Islam,Spin,160,114,1,yes
+test,Kavem Hodge,Mehidy Hasan Miraz,Spin,94,44,0,yes
+test,Kavem Hodge,Taijul Islam,Spin,191,113,2,yes
+test,Kemar Roach,Mehidy Hasan Miraz,Spin,141,52,4,yes
+test,Kusal Mendis,Andy McBrine,Spin,159,111,0,yes
+test,Kusal Mendis,Kemar Roach,Pace,139,104,1,yes
+test,Kusal Mendis,Mehidy Hasan Miraz,Spin,211,203,2,yes
+test,Kusal Mendis,Ravindra Jadeja,Spin,134,98,1,yes
+test,Kusal Mendis,Taijul Islam,Spin,355,154,3,yes
+test,Litton Das,Asitha Fernando,Pace,111,88,2,yes
+test,Litton Das,Jayden Seales,Pace,101,61,2,yes
+test,Litton Das,Jomel Warrican,Spin,204,92,4,yes
+test,Litton Das,Matthew Humphreys,Spin,114,71,2,yes
+test,Litton Das,Prabath Jayasuriya,Spin,136,78,1,yes
+test,Lorcan Tucker,Mehidy Hasan Miraz,Spin,104,56,0,yes
+test,Lorcan Tucker,Prabath Jayasuriya,Spin,92,63,2,yes
+test,Lorcan Tucker,Taijul Islam,Spin,196,88,1,yes
+test,Mehidy Hasan Miraz,Jomel Warrican,Spin,198,84,6,yes
+test,Mehidy Hasan Miraz,Prabath Jayasuriya,Spin,99,62,1,yes
+test,Mehidy Hasan Miraz,Ravindra Jadeja,Spin,125,46,1,yes
+test,Mominul Haque,Andy McBrine,Spin,131,78,1,yes
+test,Mominul Haque,Blessing Muzarabani,Pace,106,44,1,yes
+test,Mominul Haque,Dhananjaya de Silva,Spin,146,100,4,yes
+test,Mominul Haque,Jomel Warrican,Spin,121,72,3,yes
+test,Mominul Haque,Kemar Roach,Pace,168,67,5,yes
+test,Mominul Haque,Kyle Jamieson,Pace,112,36,0,yes
+test,Mominul Haque,Lahiru Kumara,Pace,167,88,0,yes
+test,Mominul Haque,Matthew Humphreys,Spin,98,60,0,yes
+test,Mushfiqur Rahim,Andy McBrine,Spin,138,101,1,yes
+test,Mushfiqur Rahim,Asitha Fernando,Pace,240,103,1,yes
+test,Mushfiqur Rahim,Dhananjaya de Silva,Spin,108,67,0,yes
+test,Mushfiqur Rahim,Jomel Warrican,Spin,148,68,3,yes
+test,Mushfiqur Rahim,Kemar Roach,Pace,200,74,3,yes
+test,Mushfiqur Rahim,Matthew Humphreys,Spin,104,56,2,yes
+test,Mushfiqur Rahim,Pat Cummins,Pace,109,16,3,yes
+test,Mushfiqur Rahim,Prabath Jayasuriya,Spin,217,105,1,yes
+test,Mushfiqur Rahim,Ravindra Jadeja,Spin,195,104,0,yes
+test,Najmul Hossain Shanto,Blessing Muzarabani,Pace,102,34,3,yes
+test,Najmul Hossain Shanto,Dhananjaya de Silva,Spin,145,80,1,yes
+test,Najmul Hossain Shanto,Mohammed Siraj,Pace,128,70,2,yes
+test,Najmul Hossain Shanto,Prabath Jayasuriya,Spin,204,105,1,yes
+test,Nitish Kumar Reddy,Pat Cummins,Pace,99,55,3,yes
+test,Pat Cummins,Jasprit Bumrah,Pace,165,55,8,yes
+test,Pat Cummins,Mohammed Siraj,Pace,133,84,3,yes
+test,Pat Cummins,Ravindra Jadeja,Spin,197,81,9,yes
+test,Rachin Ravindra,Jasprit Bumrah,Pace,128,46,0,yes
+test,Rachin Ravindra,Josh Tongue,Pace,90,93,0,yes
+test,Rachin Ravindra,Prabath Jayasuriya,Spin,96,45,1,yes
+test,Rachin Ravindra,Ravindra Jadeja,Spin,117,82,1,yes
+test,Rachin Ravindra,Roston Chase,Spin,112,102,0,yes
+test,Rachin Ravindra,Washington Sundar,Spin,116,43,3,yes
+test,Ravindra Jadeja,Dhananjaya de Silva,Spin,95,54,0,yes
+test,Ravindra Jadeja,Jofra Archer,Pace,94,40,1,yes
+test,Ravindra Jadeja,Jomel Warrican,Spin,101,56,0,yes
+test,Ravindra Jadeja,Josh Hazlewood,Pace,109,41,2,yes
+test,Ravindra Jadeja,Kemar Roach,Pace,122,46,1,yes
+test,Ravindra Jadeja,Mehidy Hasan Miraz,Spin,98,60,1,yes
+test,Ravindra Jadeja,Ollie Robinson,Pace,96,41,1,yes
+test,Ravindra Jadeja,Pat Cummins,Pace,187,117,4,yes
+test,Ravindra Jadeja,Scott Boland,Pace,112,38,2,yes
+test,Ravindra Jadeja,Todd Murphy,Spin,138,31,3,yes
+test,Rishabh Pant,Glenn Phillips,Spin,134,113,1,yes
+test,Rishabh Pant,Josh Hazlewood,Pace,136,109,3,yes
+test,Rishabh Pant,Mehidy Hasan Miraz,Spin,130,98,4,yes
+test,Rishabh Pant,Pat Cummins,Pace,249,141,4,yes
+test,Rishabh Pant,Roston Chase,Spin,95,58,1,yes
+test,Roston Chase,Pat Cummins,Pace,100,29,3,yes
+test,Roston Chase,Ravindra Jadeja,Spin,156,105,3,yes
+test,Shubman Gill,Jomel Warrican,Spin,100,32,1,yes
+test,Shubman Gill,Josh Hazlewood,Pace,106,51,1,yes
+test,Shubman Gill,Josh Tongue,Pace,119,113,1,yes
+test,Shubman Gill,Kyle Jamieson,Pace,119,53,3,yes
+test,Shubman Gill,Mehidy Hasan Miraz,Spin,118,98,3,yes
+test,Shubman Gill,Pat Cummins,Pace,195,117,3,yes
+test,Shubman Gill,Taijul Islam,Spin,101,37,2,yes
+test,Steve Smith,Akash Deep,Pace,105,55,1,yes
+test,Steve Smith,Jasprit Bumrah,Pace,227,95,4,yes
+test,Steve Smith,Jofra Archer,Pace,220,130,0,yes
+test,Steve Smith,Josh Tongue,Pace,133,79,4,yes
+test,Steve Smith,Kemar Roach,Pace,228,157,1,yes
+test,Steve Smith,Matt Henry,Pace,146,104,3,yes
+test,Steve Smith,Mehidy Hasan Miraz,Spin,111,52,2,yes
+test,Steve Smith,Mohammed Siraj,Pace,310,145,4,yes
+test,Steve Smith,Ollie Robinson,Pace,191,72,2,yes
+test,Steve Smith,Prabath Jayasuriya,Spin,346,159,2,yes
+test,Steve Smith,Ravindra Jadeja,Spin,806,322,8,yes
+test,Steve Smith,Roston Chase,Spin,130,93,0,yes
+test,Tagenarine Chanderpaul,Brad Evans,Pace,106,37,1,yes
+test,Tagenarine Chanderpaul,Josh Hazlewood,Pace,97,46,3,yes
+test,Tagenarine Chanderpaul,Mohammed Siraj,Pace,91,36,3,yes
+test,Tagenarine Chanderpaul,Wellington Masakadza,Spin,150,67,0,yes
+test,Taijul Islam,Jomel Warrican,Spin,132,30,3,yes
+test,Tom Blundell,Jasprit Bumrah,Pace,179,59,3,yes
+test,Tom Blundell,Ollie Robinson,Pace,111,61,0,yes
+test,Tom Blundell,Pat Cummins,Pace,141,70,1,yes
+test,Tom Blundell,Prabath Jayasuriya,Spin,96,46,3,yes
+test,Tom Blundell,Ravindra Jadeja,Spin,108,34,3,yes
+test,Tom Latham,Asitha Fernando,Pace,137,47,2,yes
+test,Tom Latham,Dhananjaya de Silva,Spin,107,51,1,yes
+test,Tom Latham,Graeme Cremer,Spin,129,79,0,yes
+test,Tom Latham,Gus Atkinson,Pace,147,85,3,yes
+test,Tom Latham,Jasprit Bumrah,Pace,217,99,4,yes
+test,Tom Latham,Jayden Seales,Pace,146,62,0,yes
+test,Tom Latham,Jofra Archer,Pace,98,55,3,yes
+test,Tom Latham,Josh Hazlewood,Pace,306,120,3,yes
+test,Tom Latham,Justin Greaves,Pace,108,53,1,yes
+test,Tom Latham,Kemar Roach,Pace,410,147,8,yes
+test,Tom Latham,Lahiru Kumara,Pace,304,157,0,yes
+test,Tom Latham,Mehidy Hasan Miraz,Spin,358,200,2,yes
+test,Tom Latham,Ollie Robinson,Pace,102,31,2,yes
+test,Tom Latham,Pat Cummins,Pace,160,29,3,yes
+test,Tom Latham,Ravindra Jadeja,Spin,210,121,0,yes
+test,Tom Latham,Roston Chase,Spin,137,96,0,yes
+test,Tom Latham,Shoriful Islam,Pace,151,82,2,yes
+test,Tom Latham,Taskin Ahmed,Pace,225,129,2,yes
+test,Travis Head,Dhananjaya de Silva,Spin,94,43,1,yes
+test,Travis Head,Jasprit Bumrah,Pace,220,133,6,yes
+test,Travis Head,Jofra Archer,Pace,147,57,1,yes
+test,Travis Head,Josh Tongue,Pace,134,99,2,yes
+test,Travis Head,Justin Greaves,Pace,111,64,3,yes
+test,Travis Head,Mohammed Siraj,Pace,186,175,5,yes
+test,Travis Head,Ollie Robinson,Pace,115,89,2,yes
+test,Travis Head,Ravindra Jadeja,Spin,293,151,2,yes
+test,Travis Head,Roston Chase,Spin,114,86,0,yes
+test,Travis Head,Shamar Joseph,Pace,116,97,4,yes
+test,Washington Sundar,Jofra Archer,Pace,94,36,2,yes
+test,Washington Sundar,Pat Cummins,Pace,132,56,2,yes
+test,Wellington Masakadza,Mehidy Hasan Miraz,Spin,95,14,4,yes
+test,Yashasvi Jaiswal,Jomel Warrican,Spin,143,96,2,yes
+test,Yashasvi Jaiswal,Josh Tongue,Pace,128,105,2,yes
+test,Yashasvi Jaiswal,Matt Henry,Pace,133,58,2,yes
+test,Yashasvi Jaiswal,Pat Cummins,Pace,173,95,1,yes
+test,Yashasvi Jaiswal,Scott Boland,Pace,94,42,3,yes
+t20,George Dockrell,Mujeeb Ur Rahman,Spin,24,25,1,no
+t20,George Dockrell,Rashid Khan,Spin,59,86,2,no
+t20,Harry Tector,Rashid Khan,Spin,25,23,0,no
+t20,Litton Das,Fazalhaq Farooqi,Pace,34,41,1,no
+t20,Litton Das,Mujeeb Ur Rahman,Spin,45,40,3,no
+t20,Litton Das,Rashid Khan,Spin,29,27,0,no
+t20,Lorcan Tucker,Mujeeb Ur Rahman,Spin,26,32,1,no
+t20,Lorcan Tucker,Rashid Khan,Spin,48,44,5,no
+t20,Ryan Burl,Rashid Khan,Spin,54,63,5,no
+t20,Sikandar Raza,Rashid Khan,Spin,58,59,3,no
+odi,Brendan Taylor,Mohammad Nabi,Spin,90,67,2,no
+odi,George Dockrell,Mohammad Nabi,Spin,70,62,3,no
+odi,George Dockrell,Rashid Khan,Spin,71,64,3,no
+odi,Kusal Mendis,Mohammad Nabi,Spin,85,59,2,no
+odi,Litton Das,Fazalhaq Farooqi,Pace,98,68,3,no
+odi,Litton Das,Rashid Khan,Spin,64,55,1,no
+odi,Mehidy Hasan Miraz,Mohammad Nabi,Spin,96,67,0,no
+odi,Mehidy Hasan Miraz,Rashid Khan,Spin,102,65,0,no
+odi,Najmul Hossain Shanto,Mohammad Nabi,Spin,48,30,1,no
+odi,Najmul Hossain Shanto,Rashid Khan,Spin,48,39,0,no
+odi,Pathum Nissanka,Fazalhaq Farooqi,Pace,96,90,1,no
+odi,Paul Stirling,Mohammad Nabi,Spin,281,261,5,no
+odi,Paul Stirling,Rashid Khan,Spin,207,109,6,no
+odi,Roston Chase,Rashid Khan,Spin,59,32,2,no
+odi,Ryan Burl,Mohammad Nabi,Spin,86,41,5,no
+odi,Ryan Burl,Rashid Khan,Spin,82,46,3,no
+odi,Shai Hope,Mohammad Nabi,Spin,135,100,1,no
+odi,Shai Hope,Rashid Khan,Spin,154,87,3,no
+odi,Sikandar Raza,Mohammad Nabi,Spin,187,126,1,no
+odi,Sikandar Raza,Rashid Khan,Spin,144,102,5,no
