@@ -62,7 +62,9 @@ export function VoiceCommentary() {
 	const [enabled, setEnabled] = useState(false);
 	const [failed, setFailed] = useState(false);
 	const running = GameState.isRunning.value;
-	const latest = GameState.commentary.value;
+	const latest = enabled
+		? GameState.commentary.value
+		: GameState.commentary.peek();
 	const completed = GameState.history.value.length;
 	const previousCompleted = useRef(completed);
 	const previous = useRef(latest[0]);
@@ -134,10 +136,11 @@ export function VoiceCommentary() {
 			title={label}
 			onClick={() => {
 				setFailed(false);
+				previous.current = GameState.commentary.peek()[0];
 				setEnabled(!enabled);
 				if (enabled) stop();
 				else if (running) {
-					const event = highlight(latest.slice(0, 1));
+					const event = highlight(GameState.commentary.peek().slice(0, 1));
 					if (event) speak(event);
 				}
 			}}

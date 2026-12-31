@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 
+import { batch } from "@preact/signals";
 import { CommentaryEngine } from "./CommentaryEngine";
 import { GameState } from "./GameState";
 import { MatchController } from "./MatchController";
@@ -76,8 +77,8 @@ export class GameEngine {
 		this.clearTimer();
 		if (!GameState.isRunning.value) return;
 
-		// Core Tick
-		this.playBall();
+		// Publish score, commentary and innings changes together for each delivery.
+		batch(() => this.playBall());
 
 		if (!GameState.isRunning.value || GameState.matchResult.value) return;
 

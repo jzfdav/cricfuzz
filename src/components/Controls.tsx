@@ -17,7 +17,7 @@ export function Controls({ engine }: ControlsProps) {
 
 	return (
 		<div className="relative">
-			<div className="controls-enter flex items-center gap-4 bg-[#161B22]/90 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-2xl">
+			<div className="controls-enter flex items-center gap-4 bg-[#161B22] sm:bg-[#161B22]/90 sm:backdrop-blur-md p-3 rounded-2xl border border-white/10 sm:shadow-2xl">
 				{/* Speed Control Section - Redesigned */}
 				<div className="min-w-0 grow flex flex-col gap-1 px-2">
 					<div className="flex justify-between items-center">

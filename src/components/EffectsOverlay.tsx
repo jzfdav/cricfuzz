@@ -23,11 +23,11 @@ export function EffectsOverlay() {
 }
 
 export function ShakeWrapper({ children }: { children: ComponentChildren }) {
-	const type = GameState.lastEvent.value?.type;
-	const shake =
-		GameState.immersiveEffects.value &&
-		GameState.speed.value <= 70 &&
-		(type === "wicket" || type === "six");
+	const type =
+		GameState.immersiveEffects.value && GameState.speed.value <= 70
+			? GameState.lastEvent.value?.type
+			: undefined;
+	const shake = type === "wicket" || type === "six";
 
 	return (
 		<div className="overflow-clip">

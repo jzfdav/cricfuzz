@@ -44,58 +44,54 @@ export function useWormGraphScales({
 	height,
 	padding,
 }: ScaleOptions) {
-	const graphWidth = width - padding * 2;
-	const graphHeight = height - padding * 2;
-
-	const { maxOvers, ticks, maxScore } = useMemo(() => {
-		const axis = overAxis(
+	return useMemo(() => {
+		const graphWidth = width - padding * 2;
+		const graphHeight = height - padding * 2;
+		const { maxOvers, ticks } = overAxis(
 			totalOvers,
 			data.at(-1)?.over ?? 0,
-			targetData?.at(-1)?.over,
+			targetData?.at(-1)?.over ?? 0,
 			graphWidth,
 		);
-		const mScore = Math.max(
-			data[data.length - 1]?.score || 0,
-			targetData ? targetData[targetData.length - 1]?.score || 0 : 0,
+		const maxScore = Math.max(
+			data.at(-1)?.score ?? 0,
+			targetData?.at(-1)?.score ?? 0,
 			100,
 		);
+		const getX = (over: number) => padding + (over / maxOvers) * graphWidth;
+		const getY = (score: number) =>
+			height - padding - (score / maxScore) * graphHeight;
 
-		return { ...axis, maxScore: mScore };
-	}, [data, targetData, totalOvers, graphWidth]);
+		const buildPath = (pts: DataPoint[]) => {
+			if (!pts.length) return "";
+			let d = `M ${getX(0)} ${getY(0)} `;
+			pts.forEach((p) => {
+				d += `L ${getX(p.over)} ${getY(p.score)} `;
+			});
+			return d;
+		};
 
-	const getX = (over: number) => padding + (over / maxOvers) * graphWidth;
-	const getY = (score: number) =>
-		height - padding - (score / maxScore) * graphHeight;
+		const getWicketDots = (pts: DataPoint[]) => {
+			return pts
+				.filter((p, i) => i > 0 && p.wickets > pts[i - 1].wickets)
+				.map((p) => ({
+					cx: getX(p.over),
+					cy: getY(p.score),
+					over: p.over,
+					score: p.score,
+					wicketNo: p.wickets,
+				}));
+		};
 
-	const buildPath = (pts: DataPoint[]) => {
-		if (!pts.length) return "";
-		let d = `M ${getX(0)} ${getY(0)} `;
-		pts.forEach((p) => {
-			d += `L ${getX(p.over)} ${getY(p.score)} `;
-		});
-		return d;
-	};
-
-	const getWicketDots = (pts: DataPoint[]) => {
-		return pts
-			.filter((p, i) => i > 0 && p.wickets > pts[i - 1].wickets)
-			.map((p) => ({
-				cx: getX(p.over),
-				cy: getY(p.score),
-				over: p.over,
-				score: p.score,
-				wicketNo: p.wickets,
-			}));
-	};
-
-	return {
-		getX,
-		getY,
-		ticks,
-		maxScore,
-		mainLine: buildPath(data),
-		targetLine: targetData ? buildPath(targetData) : "",
-		mainWickets: getWicketDots(data),
-		targetWickets: targetData ? getWicketDots(targetData) : [],
-	};
+		return {
+			getX,
+			getY,
+			ticks,
+			maxScore,
+			mainLine: buildPath(data),
+			targetLine: targetData ? buildPath(targetData) : "",
+			mainWickets: getWicketDots(data),
+			targetWickets: targetData ? getWicketDots(targetData) : [],
+		};
+	}, [data, targetData, totalOvers, width, height, padding]);
 }

@@ -1,3 +1,4 @@
+import { memo } from "preact/compat";
 import { GameState } from "../engine/GameState";
 import type { CommentaryEntry } from "../types";
 
@@ -17,7 +18,9 @@ interface CommentaryItemProps {
 	item: CommentaryEntry;
 }
 
-function CommentaryItem({ item }: CommentaryItemProps) {
+const CommentaryItem = memo(function CommentaryItem({
+	item,
+}: CommentaryItemProps) {
 	// Style based on type
 	let className = "p-3 border-l-4 text-sm font-medium animate-fade-in ";
 
@@ -54,4 +57,4 @@ function CommentaryItem({ item }: CommentaryItemProps) {
 			{item.text}
 		</div>
 	);
-}
+});

@@ -175,7 +175,7 @@ test("wicket shake stays inside a mobile viewport", async ({ page }) => {
 	await page.clock.install();
 	await page.goto("/");
 	await page.addStyleTag({
-		content: ".animate-shake { animation-play-state: paused }",
+		content: ".animate-shake { animation-play-state: paused !important }",
 	});
 	await page.getByRole("button", { name: "Start Match" }).click();
 	const shake = page.locator(".animate-shake");
@@ -248,4 +248,42 @@ test("shows the shared Test clock on narrow screens", async ({ page }) => {
 	expect(
 		await position.evaluate((el) => el.scrollWidth <= el.clientWidth),
 	).toBe(true);
+});
+
+test("restores live scores after a hidden tab and keeps the graph collapsed", async ({
+	page,
+}) => {
+	await page.clock.install();
+	await page.goto("/");
+	await page.getByRole("button", { name: "Start Match" }).click();
+	await page.getByTitle("Pause", { exact: true }).click();
+	const graph = page.getByRole("img", { name: "Worm Graph" });
+	await expect(graph).toBeVisible();
+	await page.getByRole("button", { name: "Hide Graph" }).click();
+	await expect(graph).toHaveCount(0);
+	await page.getByRole("button", { name: "Expand" }).click();
+	await expect(graph).toBeVisible();
+	await page
+		.getByRole("button", { name: "Close match analysis" })
+		.last()
+		.click();
+	await expect(graph).toHaveCount(0);
+	const balls = page.locator(".ball-pill");
+	const count = await balls.count();
+	const setHidden = (hidden: boolean) =>
+		page.evaluate((value) => {
+			Object.defineProperty(document, "hidden", { configurable: true, value });
+			document.dispatchEvent(new Event("visibilitychange"));
+		}, hidden);
+	await setHidden(true);
+	await expect(page.getByRole("main")).toHaveCount(0);
+	await expect(balls).toHaveCount(0);
+	await page.getByTitle("Play", { exact: true }).click();
+	await page.clock.runFor(3000);
+	await setHidden(false);
+	await expect(page.getByRole("main")).toBeVisible();
+	await expect.poll(() => balls.count()).toBeGreaterThan(count);
+	await expect(graph).toHaveCount(0);
+	await page.getByRole("button", { name: "Show Graph" }).click();
+	await expect(graph).toBeVisible();
 });

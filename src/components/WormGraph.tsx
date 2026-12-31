@@ -10,6 +10,7 @@ interface DataPoint {
 }
 
 interface WormGraphProps {
+	suspended?: boolean;
 	data: DataPoint[];
 	targetData?: DataPoint[] | null;
 	totalOvers: number;
@@ -22,76 +23,11 @@ interface WormGraphProps {
 	};
 }
 
-export function WormGraph({
-	data,
-	targetData,
-	totalOvers,
-	color = "#fbbf24",
-	legend,
-}: WormGraphProps) {
-	const shadowFilterId = `worm-shadow-${useId()}`;
+export function WormGraph(props: WormGraphProps) {
 	const [expanded, setExpanded] = useState(false);
 	const [collapsed, setCollapsed] = useState(false);
-	const [selectedLegend, setSelectedLegend] = useState<
-		"main" | "target" | null
-	>(null);
-
-	// Config
-	const width = expanded ? 700 : 300;
-	const height = expanded ? 400 : 120;
-	const padding = expanded ? 40 : 25;
-
-	// Use Modular Scales Hook
-	const {
-		getX,
-		getY,
-		ticks,
-		maxScore,
-		mainLine,
-		targetLine,
-		mainWickets,
-		targetWickets,
-	} = useWormGraphScales({
-		data: data || [],
-		targetData,
-		totalOvers,
-		width,
-		height,
-		padding,
-	});
-
-	if (!data || data.length === 0) return null;
-
-	// Color Logic (Optimized with Utils)
-	let effectiveTargetColor = legend?.targetColor || "#555";
-	if (color && legend?.targetColor) {
-		const dist = getColorDistance(color, legend.targetColor);
-		if (dist < 60) {
-			const mainIsDark = getLuminance(color) < 128;
-			effectiveTargetColor = mainIsDark ? "#e2e8f0" : "#1e293b";
-		}
-	}
-
-	const hasDarkTeam = isDark(color) || isDark(effectiveTargetColor);
-	const graphBg = hasDarkTeam ? "#64748b" : "transparent";
-	const graphClass = hasDarkTeam ? "rounded-lg shadow-inner" : "";
-
-	// FOW Data Helpers
-	const getFOWList = (pts: DataPoint[]) =>
-		pts.filter((p, i) => i > 0 && p.wickets > pts[i - 1].wickets);
-	const activeFOW =
-		selectedLegend === "target" && targetData
-			? getFOWList(targetData)
-			: getFOWList(data);
-	const activeTeamName =
-		selectedLegend === "target" && legend?.target
-			? legend.target
-			: legend?.main;
-
-	const closeExpanded = () => {
-		setExpanded(false);
-		setSelectedLegend(null);
-	};
+	if (!props.data.length) return null;
+	const closeExpanded = () => setExpanded(false);
 
 	const cardContent = (
 		<>
@@ -141,156 +77,244 @@ export function WormGraph({
 				</h3>
 			)}
 
-			{/* Main Graph Content */}
-			{(!collapsed || expanded) && (
-				<div
-					className={`relative ${expanded ? "mt-8" : "mt-2"} ${graphClass}`}
-					style={{ backgroundColor: graphBg }}
-				>
-					<svg
-						role="img"
-						aria-label="Worm Graph"
-						width="100%"
-						height={height}
-						viewBox={`0 0 ${width} ${height}`}
-						className="overflow-visible"
-					>
-						{/* Grid (Modularly rendered) */}
-						{ticks.map((tick) => {
-							const x = getX(tick);
-							return (
-								<g key={`x-${tick}`}>
-									<line
-										x1={x}
-										y1={padding}
-										x2={x}
-										y2={height - padding}
-										stroke="#333"
-										strokeWidth="0.5"
-										strokeDasharray="2"
-									/>
-									<text
-										x={x}
-										y={height - padding + (expanded ? 20 : 12)}
-										fill={hasDarkTeam ? "#f1f5f9" : "#666"}
-										style={{ fontSize: expanded ? "12px" : "8px" }}
-										textAnchor="middle"
-										fontWeight="bold"
-									>
-										{tick}
-									</text>
-								</g>
-							);
-						})}
-						{Array.from({ length: Math.ceil(maxScore / 50) + 1 }).map(
-							(_, i) => {
-								const tick = i * 50;
-								if (tick > maxScore) return null;
-								const y = getY(tick);
-								if (tick === 0) return null;
-								return (
-									<g key={`y-${tick}`}>
-										<line
-											x1={padding}
-											y1={y}
-											x2={width - padding}
-											y2={y}
-											stroke="#333"
-											strokeWidth="0.5"
-											strokeDasharray="2"
-										/>
-										<text
-											x={padding - (expanded ? 10 : 6)}
-											y={y + (expanded ? 4 : 3)}
-											fill={hasDarkTeam ? "#f1f5f9" : "#666"}
-											style={{
-												textAnchor: "end",
-												fontSize: expanded ? "12px" : "8px",
-											}}
-											fontWeight="bold"
-										>
-											{tick}
-										</text>
-									</g>
-								);
-							},
-						)}
-						<line
-							x1={padding}
-							y1={height - padding}
-							x2={width - padding}
-							y2={height - padding}
-							stroke={hasDarkTeam ? "#cbd5e1" : "#555"}
-							strokeWidth="1"
-						/>
-						<line
-							x1={padding}
-							y1={padding}
-							x2={padding}
-							y2={height - padding}
-							stroke={hasDarkTeam ? "#cbd5e1" : "#555"}
-							strokeWidth="1"
-						/>
-
-						<defs>
-							<filter id={shadowFilterId}>
-								<feDropShadow
-									dx="0"
-									dy="1"
-									stdDeviation="1"
-									floodOpacity="0.5"
-								/>
-							</filter>
-						</defs>
-
-						{targetLine && (
-							<path
-								d={targetLine}
-								fill="none"
-								stroke={effectiveTargetColor}
-								strokeWidth="1.5"
-								strokeDasharray="3"
-								filter={`url(#${shadowFilterId})`}
-							/>
-						)}
-						<path
-							d={mainLine}
-							fill="none"
-							stroke={color}
-							strokeWidth={expanded ? 2.5 : 1.5}
-							filter={`url(#${shadowFilterId})`}
-						/>
-
-						{/* Target Wickets */}
-						{targetWickets.map((p, i) => (
-							<g key={`t-${i}`}>
-								<circle
-									cx={p.cx}
-									cy={p.cy}
-									r={expanded ? 4 : 2}
-									fill="#ef4444"
-									stroke={effectiveTargetColor}
-									strokeWidth={expanded ? 2 : 1}
-								/>
-							</g>
-						))}
-
-						{/* Main Wickets */}
-						{mainWickets.map((p, i) => (
-							<g key={`m-${i}`}>
-								<circle
-									cx={p.cx}
-									cy={p.cy}
-									r={expanded ? 4 : 2}
-									fill="#ef4444"
-									stroke={legend?.mainColor || color}
-									strokeWidth={expanded ? 2 : 1}
-								/>
-							</g>
-						))}
-					</svg>
-				</div>
+			{!props.suspended && (!collapsed || expanded) && (
+				<GraphContent {...props} expanded={expanded} />
 			)}
+		</>
+	);
+
+	if (expanded) {
+		return (
+			<div
+				className="fixed inset-0 z-50 flex items-center justify-center p-2"
+				role="dialog"
+				aria-modal="true"
+				aria-label="Match Analysis"
+			>
+				<button
+					type="button"
+					aria-label="Close match analysis"
+					onClick={closeExpanded}
+					className="fixed inset-0 bg-black/90 sm:backdrop-blur-xs cursor-default"
+				/>
+				<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative z-10 w-[95vw] max-w-[750px] p-4 sm:p-6 shadow-2xl flex flex-col gap-4">
+					{cardContent}
+				</div>
+			</div>
+		);
+	}
+
+	return (
+		<div className="relative mt-2">
+			<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative w-full hover:border-amber-500/50 shadow-xs">
+				{cardContent}
+			</div>
+		</div>
+	);
+}
+
+function GraphContent({
+	expanded,
+	data,
+	targetData,
+	totalOvers,
+	color = "#fbbf24",
+	legend,
+}: WormGraphProps & { expanded: boolean }) {
+	const shadowFilterId = `worm-shadow-${useId()}`;
+	const [selectedLegend, setSelectedLegend] = useState<
+		"main" | "target" | null
+	>(null);
+
+	// Config
+	const width = expanded ? 700 : 300;
+	const height = expanded ? 400 : 120;
+	const padding = expanded ? 40 : 25;
+
+	// Use Modular Scales Hook
+	const {
+		getX,
+		getY,
+		ticks,
+		maxScore,
+		mainLine,
+		targetLine,
+		mainWickets,
+		targetWickets,
+	} = useWormGraphScales({
+		data,
+		targetData,
+		totalOvers,
+		width,
+		height,
+		padding,
+	});
+
+	// Color Logic (Optimized with Utils)
+	let effectiveTargetColor = legend?.targetColor || "#555";
+	if (color && legend?.targetColor) {
+		const dist = getColorDistance(color, legend.targetColor);
+		if (dist < 60) {
+			const mainIsDark = getLuminance(color) < 128;
+			effectiveTargetColor = mainIsDark ? "#e2e8f0" : "#1e293b";
+		}
+	}
+
+	const hasDarkTeam = isDark(color) || isDark(effectiveTargetColor);
+	const graphBg = hasDarkTeam ? "#64748b" : "transparent";
+	const graphClass = hasDarkTeam ? "rounded-lg shadow-inner" : "";
+
+	const activeFOW =
+		selectedLegend === "target" && targetData ? targetWickets : mainWickets;
+	const activeTeamName =
+		selectedLegend === "target" && legend?.target
+			? legend.target
+			: legend?.main;
+
+	return (
+		<>
+			{/* Main Graph Content */}
+
+			<div
+				className={`relative ${expanded ? "mt-8" : "mt-2"} ${graphClass}`}
+				style={{ backgroundColor: graphBg }}
+			>
+				<svg
+					role="img"
+					aria-label="Worm Graph"
+					width="100%"
+					height={height}
+					viewBox={`0 0 ${width} ${height}`}
+					className="overflow-visible"
+				>
+					{/* Grid (Modularly rendered) */}
+					{ticks.map((tick) => {
+						const x = getX(tick);
+						return (
+							<g key={`x-${tick}`}>
+								<line
+									x1={x}
+									y1={padding}
+									x2={x}
+									y2={height - padding}
+									stroke="#333"
+									strokeWidth="0.5"
+									strokeDasharray="2"
+								/>
+								<text
+									x={x}
+									y={height - padding + (expanded ? 20 : 12)}
+									fill={hasDarkTeam ? "#f1f5f9" : "#666"}
+									style={{ fontSize: expanded ? "12px" : "8px" }}
+									textAnchor="middle"
+									fontWeight="bold"
+								>
+									{tick}
+								</text>
+							</g>
+						);
+					})}
+					{Array.from({ length: Math.ceil(maxScore / 50) + 1 }).map((_, i) => {
+						const tick = i * 50;
+						if (tick > maxScore) return null;
+						const y = getY(tick);
+						if (tick === 0) return null;
+						return (
+							<g key={`y-${tick}`}>
+								<line
+									x1={padding}
+									y1={y}
+									x2={width - padding}
+									y2={y}
+									stroke="#333"
+									strokeWidth="0.5"
+									strokeDasharray="2"
+								/>
+								<text
+									x={padding - (expanded ? 10 : 6)}
+									y={y + (expanded ? 4 : 3)}
+									fill={hasDarkTeam ? "#f1f5f9" : "#666"}
+									style={{
+										textAnchor: "end",
+										fontSize: expanded ? "12px" : "8px",
+									}}
+									fontWeight="bold"
+								>
+									{tick}
+								</text>
+							</g>
+						);
+					})}
+					<line
+						x1={padding}
+						y1={height - padding}
+						x2={width - padding}
+						y2={height - padding}
+						stroke={hasDarkTeam ? "#cbd5e1" : "#555"}
+						strokeWidth="1"
+					/>
+					<line
+						x1={padding}
+						y1={padding}
+						x2={padding}
+						y2={height - padding}
+						stroke={hasDarkTeam ? "#cbd5e1" : "#555"}
+						strokeWidth="1"
+					/>
+
+					<defs>
+						<filter id={shadowFilterId}>
+							<feDropShadow dx="0" dy="1" stdDeviation="1" floodOpacity="0.5" />
+						</filter>
+					</defs>
+
+					{targetLine && (
+						<path
+							d={targetLine}
+							fill="none"
+							stroke={effectiveTargetColor}
+							strokeWidth="1.5"
+							strokeDasharray="3"
+							filter={expanded ? `url(#${shadowFilterId})` : undefined}
+						/>
+					)}
+					<path
+						d={mainLine}
+						fill="none"
+						stroke={color}
+						strokeWidth={expanded ? 2.5 : 1.5}
+						filter={expanded ? `url(#${shadowFilterId})` : undefined}
+					/>
+
+					{/* Target Wickets */}
+					{targetWickets.map((p, i) => (
+						<g key={`t-${i}`}>
+							<circle
+								cx={p.cx}
+								cy={p.cy}
+								r={expanded ? 4 : 2}
+								fill="#ef4444"
+								stroke={effectiveTargetColor}
+								strokeWidth={expanded ? 2 : 1}
+							/>
+						</g>
+					))}
+
+					{/* Main Wickets */}
+					{mainWickets.map((p, i) => (
+						<g key={`m-${i}`}>
+							<circle
+								cx={p.cx}
+								cy={p.cy}
+								r={expanded ? 4 : 2}
+								fill="#ef4444"
+								stroke={legend?.mainColor || color}
+								strokeWidth={expanded ? 2 : 1}
+							/>
+						</g>
+					))}
+				</svg>
+			</div>
 
 			{/* Expanded FOW Section */}
 			{expanded && (
@@ -318,7 +342,7 @@ export function WormGraph({
 									className="bg-gray-800 px-2 py-1 rounded-sm border border-gray-700 text-xs"
 								>
 									<span className="text-white font-bold">
-										{p.score}-{p.wickets}
+										{p.score}-{p.wicketNo}
 									</span>
 									<span className="text-gray-500 ml-1 text-[10px]">
 										({formatOvers(Math.round(p.over * 6))} ov)
@@ -331,7 +355,7 @@ export function WormGraph({
 			)}
 
 			{/* Legend Footer */}
-			{legend && (!collapsed || expanded) && (
+			{legend && (
 				<div className="flex justify-between items-center px-4 mt-1 pb-2">
 					{expanded ? (
 						<button
@@ -445,34 +469,5 @@ export function WormGraph({
 				</div>
 			)}
 		</>
-	);
-
-	if (expanded) {
-		return (
-			<div
-				className="fixed inset-0 z-50 flex items-center justify-center p-2"
-				role="dialog"
-				aria-modal="true"
-				aria-label="Match Analysis"
-			>
-				<button
-					type="button"
-					aria-label="Close match analysis"
-					onClick={closeExpanded}
-					className="fixed inset-0 bg-black/90 backdrop-blur-xs cursor-default"
-				/>
-				<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative z-10 w-[95vw] max-w-[750px] p-4 sm:p-6 shadow-2xl flex flex-col gap-4">
-					{cardContent}
-				</div>
-			</div>
-		);
-	}
-
-	return (
-		<div className="relative mt-2">
-			<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative w-full hover:border-amber-500/50 shadow-xs">
-				{cardContent}
-			</div>
-		</div>
 	);
 }

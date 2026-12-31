@@ -13,19 +13,22 @@ import type { Player } from "../types";
 import { formatOvers, getTeamFlag } from "../utils";
 import { WormGraph } from "./WormGraph";
 
-export function Scoreboard() {
+export function Scoreboard({ hidden }: { hidden: boolean }) {
+	return (
+		<header className="bg-[#161B22] p-5 border-b border-amber-500/30 sticky top-0 z-20 shadow-lg">
+			{!hidden && <ScoreDetails />}
+			<LiveGraph hidden={hidden} />
+		</header>
+	);
+}
+
+function ScoreDetails() {
 	const isChase =
 		(GameState.format.value !== "TEST" && GameState.innings.value === 2) ||
 		(GameState.format.value === "TEST" && GameState.innings.value === 4);
-	const compareHistory =
-		GameState.format.value === "TEST" && GameState.innings.value === 4
-			? GameState.history.value[2]
-			: GameState.innings.value === 2
-				? GameState.history.value[0]
-				: undefined;
 
 	return (
-		<header className="bg-[#161B22] p-5 border-b border-amber-500/30 sticky top-0 z-20 shadow-lg">
+		<>
 			<p className="text-xs text-gray-400 mb-1">{matchConditions.value}</p>
 			<div className="flex justify-between items-end mb-2">
 				<div>
@@ -237,36 +240,49 @@ export function Scoreboard() {
 					);
 				})}
 			</div>
+		</>
+	);
+}
 
-			<WormGraph
-				data={[
-					{ over: 0, score: 0, wickets: 0 },
-					...GameState.inningsTimeline.value,
-				]}
-				targetData={
-					compareHistory
-						? [{ over: 0, score: 0, wickets: 0 }, ...compareHistory.timeline]
-						: null
-				}
-				totalOvers={GameState.formatConfigs[GameState.format.value].balls / 6}
-				color={
+// Subscribe to the over timeline separately from per-ball score changes.
+function LiveGraph({ hidden }: { hidden: boolean }) {
+	const compareHistory =
+		GameState.format.value === "TEST" && GameState.innings.value === 4
+			? GameState.history.value[2]
+			: GameState.innings.value === 2
+				? GameState.history.value[0]
+				: undefined;
+
+	return (
+		<WormGraph
+			suspended={hidden}
+			data={[
+				{ over: 0, score: 0, wickets: 0 },
+				...GameState.inningsTimeline.value,
+			]}
+			targetData={
+				compareHistory
+					? [{ over: 0, score: 0, wickets: 0 }, ...compareHistory.timeline]
+					: null
+			}
+			totalOvers={GameState.formatConfigs[GameState.format.value].balls / 6}
+			color={
+				GameState.battingTeamName.value === GameState.teams.team2Name.value
+					? GameState.teams.team2.value?.color || "#ecc94b"
+					: GameState.teams.team1.value?.color || "#60a5fa"
+			}
+			legend={{
+				main: GameState.battingTeamName.value,
+				target: GameState.bowlingTeamName.value,
+				mainColor:
 					GameState.battingTeamName.value === GameState.teams.team2Name.value
 						? GameState.teams.team2.value?.color || "#ecc94b"
-						: GameState.teams.team1.value?.color || "#60a5fa"
-				}
-				legend={{
-					main: GameState.battingTeamName.value,
-					target: GameState.bowlingTeamName.value,
-					mainColor:
-						GameState.battingTeamName.value === GameState.teams.team2Name.value
-							? GameState.teams.team2.value?.color || "#ecc94b"
-							: GameState.teams.team1.value?.color || "#60a5fa",
-					targetColor:
-						GameState.battingTeamName.value === GameState.teams.team1Name.value
-							? GameState.teams.team2.value?.color || "#ecc94b"
-							: GameState.teams.team1.value?.color || "#60a5fa",
-				}}
-			/>
-		</header>
+						: GameState.teams.team1.value?.color || "#60a5fa",
+				targetColor:
+					GameState.battingTeamName.value === GameState.teams.team1Name.value
+						? GameState.teams.team2.value?.color || "#ecc94b"
+						: GameState.teams.team1.value?.color || "#60a5fa",
+			}}
+		/>
 	);
 }
