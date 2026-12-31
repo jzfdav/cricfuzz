@@ -1,4 +1,5 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
+import { prefetchTeams } from "../data/loadTeams";
 import { TEAMS } from "../data/teams";
 import { type FormatType, GameState } from "../engine/GameState";
 import { venueFor, venueName } from "../engine/Venue";
@@ -10,15 +11,21 @@ const buildDate = document.querySelector<HTMLMetaElement>(
 
 interface ConfigScreenProps {
 	onStart: (t1: string, t2: string) => Promise<void>;
+	onPrepare?: () => void;
 }
 
-export function ConfigScreen({ onStart }: ConfigScreenProps) {
+export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 	const [t1, setT1] = useState("ind");
 	const [t2, setT2] = useState("aus");
 	const [format, setFormat] = useState<FormatType>("T20");
 	const [host, setHost] = useState("neutral");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+
+	useEffect(() => {
+		const frame = requestAnimationFrame(() => prefetchTeams(t1, t2));
+		return () => cancelAnimationFrame(frame);
+	}, [t1, t2]);
 
 	const handleStart = async () => {
 		setLoading(true);
@@ -64,7 +71,11 @@ export function ConfigScreen({ onStart }: ConfigScreenProps) {
 				<h1 className="text-5xl font-black italic text-white">CRICFUZZ</h1>
 			</div>
 
-			<div className="w-full max-w-md space-y-4">
+			<div
+				className="w-full max-w-md space-y-4"
+				onPointerDown={onPrepare}
+				onChange={onPrepare}
+			>
 				{/* Team Selection */}
 				<div className="bg-[#161B22] p-6 rounded-2xl border border-gray-800 space-y-4">
 					<div className="flex justify-between items-center text-[10px] text-gray-500 uppercase font-bold">
@@ -166,6 +177,7 @@ export function ConfigScreen({ onStart }: ConfigScreenProps) {
 							max="100"
 							value={GameState.speed.value}
 							onInput={(e) => {
+								onPrepare?.();
 								GameState.speed.value = e.currentTarget.valueAsNumber;
 							}}
 							className="w-full accent-amber-500"
@@ -185,6 +197,8 @@ export function ConfigScreen({ onStart }: ConfigScreenProps) {
 				<button
 					type="button"
 					onClick={handleStart}
+					onPointerEnter={onPrepare}
+					onFocus={onPrepare}
 					disabled={loading}
 					className="w-full bg-amber-500 text-black py-5 rounded-2xl font-black uppercase tracking-widest text-xl shadow-lg active:scale-95 transition-transform disabled:opacity-50"
 				>

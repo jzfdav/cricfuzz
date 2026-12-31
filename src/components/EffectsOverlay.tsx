@@ -1,7 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useEffect } from "preact/hooks";
 import { GameState } from "../engine/GameState";
-import "../styles/effects.css";
 
 export function EffectsOverlay() {
 	const event = GameState.lastEvent.value;

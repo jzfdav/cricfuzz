@@ -3,6 +3,16 @@ import { ConfigScreen } from "./components/ConfigScreen";
 import { loadTeams } from "./data/loadTeams";
 import { GameState } from "./engine/GameState";
 
+let matchScreenPromise: Promise<typeof import("./MatchScreen")> | null = null;
+
+function loadMatchScreen() {
+	matchScreenPromise ??= import("./MatchScreen").catch((err) => {
+		matchScreenPromise = null;
+		throw err;
+	});
+	return matchScreenPromise;
+}
+
 export function App() {
 	const [match, setMatch] = useState<typeof import("./MatchScreen") | null>(
 		null,
@@ -10,7 +20,7 @@ export function App() {
 
 	async function startMatch(t1: string, t2: string) {
 		const [session, teams] = await Promise.all([
-			import("./MatchScreen"),
+			loadMatchScreen(),
 			loadTeams(t1, t2),
 		]);
 		const { engine } = session;
@@ -21,7 +31,12 @@ export function App() {
 	}
 
 	if (!match || GameState.view.value === "config")
-		return <ConfigScreen onStart={startMatch} />;
+		return (
+			<ConfigScreen
+				onStart={startMatch}
+				onPrepare={() => void loadMatchScreen()}
+			/>
+		);
 
 	return <match.MatchScreen />;
 }
