@@ -1,13 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { BattingEngine } from "../../engine/BattingEngine";
 import { BowlingEngine } from "../../engine/BowlingEngine";
 import { CommentaryEngine } from "../../engine/CommentaryEngine";
 import { GameEngine } from "../../engine/GameEngine";
 import { GameplayService } from "../../engine/GameplayService";
 import {
+	ballsRemaining,
 	currentOver,
 	GameState,
 	requiredRunRate,
 	resetMatchState,
+	testPosition,
 } from "../../engine/GameState";
 import { MatchSetupService } from "../../engine/MatchSetupService";
 import {
@@ -68,7 +71,7 @@ function seedTeams(engine: GameEngine, format: "T20" | "ODI" | "TEST" = "T20") {
 	GameState.teams.team1Name.value = "Alpha";
 	GameState.teams.team2Name.value = "Beta";
 	engine.match.selectRoster(format);
-	engine.performToss();
+	engine.match.performToss(1);
 }
 
 describe("CommentaryEngine", () => {
@@ -623,16 +626,65 @@ describe("Scoring and innings transitions", () => {
 		expect(GameState.striker.value).toBe(partner);
 	});
 
+	it("reports the aggregate lead and shared time in the third innings", () => {
+		finish(350);
+		finish(251);
+		GameState.score.value = 37;
+		GameState.wickets.value = 1;
+		expect(testPosition.value.status).toContain("lead by 136 runs");
+		expect(testPosition.value.previous.map((x) => x.score)).toEqual([350, 251]);
+		expect(ballsRemaining.value).toBe(2100);
+	});
+	it("uses the reduced clock across innings and clears it on reset", () => {
+		engine.match.performToss(0);
+		expect(ballsRemaining.value).toBe(134 * 6);
+		finish(150, 300);
+		expect(ballsRemaining.value).toBe(504);
+		GameState.balls.value = 504;
+		engine.match.checkGameStatus(() => {});
+		expect(GameState.matchResult.value).toBe("MATCH DRAWN!");
+		resetMatchState();
+		expect(GameState.testOversLost.value).toBe(0);
+	});
+	it("allows a fourth innings win on the last ball of a reduced Test", () => {
+		engine.match.performToss(0);
+		finish(100, 200);
+		finish(100, 200);
+		finish(99, 200);
+		GameState.score.value = 100;
+		GameState.balls.value = 204;
+		expect(ballsRemaining.value).toBe(0);
+		engine.match.checkGameStatus(() => {});
+		expect(GameState.matchResult.value).toContain("WINS");
+	});
+	it("protects wickets in a distant chase but attacks a reachable finish", () => {
+		const batting = new BattingEngine();
+		const aggression = (target: number, overs: number) =>
+			batting.getAggressionFactor(GameState.striker.value, 3, overs, {
+				format: "TEST",
+				innings: 4,
+				target,
+				score: 0,
+			});
+		expect(aggression(150, 15)).toBeLessThan(aggression(60, 15));
+		expect(aggression(8, 1)).toBeGreaterThan(aggression(60, 15));
+	});
 	it("enforces the follow-on at 200 and sets the chase from combined totals", () => {
 		const first = GameState.battingTeamName.value;
 		finish(450);
 		const second = GameState.battingTeamName.value;
 		finish(250);
+		expect(testPosition.value.followingOn).toBe(true);
+		expect(testPosition.value.status).toContain("trail by 200 runs");
+		GameState.score.value = 200;
+		expect(testPosition.value.status).toBe("Scores level");
 		expect(GameState.battingTeamName.value).toBe(second);
 		finish(300);
 		expect(GameState.battingTeamName.value).toBe(first);
 		expect(GameState.target.value).toBe(101);
 		GameState.score.value = 60;
+		expect(testPosition.value.lead).toBe(-40);
+		expect(testPosition.value.followingOn).toBe(false);
 		GameState.balls.value = 1800;
 		engine.match.checkGameStatus(() => {});
 		expect(GameState.matchResult.value).toBe("MATCH DRAWN!");

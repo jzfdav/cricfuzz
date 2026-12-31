@@ -215,3 +215,17 @@ test("changing the host updates the venue and keeps it through a rematch", async
 	await expect(page.getByTitle("Pause", { exact: true })).toBeVisible();
 	await expect(host).toBeVisible();
 });
+
+test("shows the shared Test clock on narrow screens", async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 844 });
+	await page.goto("/");
+	await page.locator("#format-select").selectOption("TEST");
+	await page.getByRole("button", { name: "Start Match" }).click();
+	await page.getByTitle("Pause", { exact: true }).click();
+	const position = page.getByRole("region", { name: "Test match position" });
+	await expect(position).toContainText("overs left in match");
+	await expect(position).toContainText("batting");
+	expect(
+		await position.evaluate((el) => el.scrollWidth <= el.clientWidth),
+	).toBe(true);
+});

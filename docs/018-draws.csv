@@ -1,0 +1,129 @@
+group,tests,draws,drawPct
+All,364,48,13.19
+Playable pairs,241,37,15.35
+AFG,16,3,18.75
+AFG home,0,0,
+AFG away,8,1,12.5
+AFG neutral,8,2,25.0
+AUS,83,13,15.66
+AUS home,46,7,15.22
+AUS away,33,5,15.15
+AUS neutral,4,1,25.0
+BAN,62,6,9.68
+BAN home,32,3,9.38
+BAN away,29,2,6.9
+BAN neutral,1,1,100.0
+ENG,108,12,11.11
+ENG home,56,7,12.5
+ENG away,52,5,9.62
+ENG neutral,0,0,
+IND,85,11,12.94
+IND home,35,2,5.71
+IND away,48,9,18.75
+IND neutral,2,0,0.0
+IRE,13,0,0.0
+IRE home,3,0,0.0
+IRE away,8,0,0.0
+IRE neutral,2,0,0.0
+NZ,68,12,17.65
+NZ home,34,6,17.65
+NZ away,30,6,20.0
+NZ neutral,4,0,0.0
+SL,66,13,19.7
+SL home,30,3,10.0
+SL away,36,10,27.78
+SL neutral,0,0,
+WI,68,11,16.18
+WI home,34,8,23.53
+WI away,33,3,9.09
+WI neutral,1,0,0.0
+ZIM,27,4,14.81
+ZIM home,16,3,18.75
+ZIM away,7,0,0.0
+ZIM neutral,4,1,25.0
+country AUS,46,7,15.22
+country BAN,32,3,9.38
+country ENG,59,7,11.86
+country IND,37,2,5.41
+country IRE,3,0,0.0
+country NZ,34,6,17.65
+country PAK,24,6,25.0
+country SA,38,0,0.0
+country SL,30,3,10.0
+country UAE,11,3,27.27
+country WI,34,8,23.53
+country ZIM,16,3,18.75
+ground Adelaide Oval,9,0,0.0
+ground Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium,2,0,0.0
+ground Arun Jaitley Stadium,2,0,0.0
+ground Barsapara Cricket Stadium,1,0,0.0
+ground Basin Reserve,10,2,20.0
+ground Bay Oval,6,0,0.0
+ground Bellerive Oval,1,0,0.0
+ground Brian Lara Stadium,1,0,0.0
+ground Brisbane Cricket Ground,8,1,12.5
+ground Civil Service Cricket Club,2,0,0.0
+ground Darren Sammy National Cricket Stadium,5,1,20.0
+ground Dubai International Cricket Stadium,2,1,50.0
+ground Eden Gardens,2,0,0.0
+ground Eden Park,1,0,0.0
+ground Edgbaston,8,0,0.0
+ground Ekana Cricket Stadium,1,0,0.0
+ground Gaddafi Stadium,2,0,0.0
+ground Galle International Stadium,20,1,5.0
+ground Great Barrier Reef Arena,1,0,0.0
+ground Green Park,2,1,50.0
+ground Hagley Oval,12,3,25.0
+ground Harare Sports Club,7,1,14.29
+ground Headingley,7,0,0.0
+ground Himachal Pradesh Cricket Association Stadium,1,0,0.0
+ground Holkar Cricket Stadium,2,0,0.0
+ground JSCA International Stadium Complex,2,0,0.0
+ground Kensington Oval,4,1,25.0
+ground Kingsmead,5,0,0.0
+ground Lord's,16,2,12.5
+ground M Chinnaswamy Stadium,3,0,0.0
+ground MA Chidambaram Stadium,3,0,0.0
+ground Maharaja Yadavindra Singh International Cricket Stadium,1,0,0.0
+ground Maharashtra Cricket Association Stadium,2,0,0.0
+ground Malahide Cricket Ground,1,0,0.0
+ground Manuka Oval,1,0,0.0
+ground Marrara Cricket Ground,1,0,0.0
+ground Melbourne Cricket Ground,9,1,11.11
+ground Multan Cricket Stadium,5,0,0.0
+ground Narendra Modi Stadium,4,1,25.0
+ground National Cricket Stadium,2,0,0.0
+ground National Stadium,6,3,50.0
+ground Newlands,8,0,0.0
+ground Old Trafford,8,2,25.0
+ground P Saravanamuttu Stadium,1,0,0.0
+ground Pallekele International Cricket Stadium,3,1,33.33
+ground Perth Stadium,7,1,14.29
+ground Providence Stadium,1,0,0.0
+ground Punjab Cricket Association IS Bindra Stadium,1,0,0.0
+ground Queen's Park Oval,4,2,50.0
+ground Queens Sports Club,9,2,22.22
+ground Rajiv Gandhi International Stadium,2,0,0.0
+ground Rajiv Gandhi Stadium Dehradun,1,0,0.0
+ground Rawalpindi Cricket Stadium,11,3,27.27
+ground Sabina Park,6,0,0.0
+ground Saurashtra Cricket Association Stadium,2,0,0.0
+ground Seddon Park,5,1,20.0
+ground Sharjah Cricket Stadium,2,1,50.0
+ground Sheikh Zayed Stadium,6,1,16.67
+ground Shere Bangla National Stadium,15,0,0.0
+ground Sinhalese Sports Club Ground,6,1,16.67
+ground Sir Vivian Richards Stadium,10,4,40.0
+ground St George's Park,6,0,0.0
+ground SuperSport Park,10,0,0.0
+ground Sydney Cricket Ground,9,4,44.44
+ground Sylhet International Cricket Stadium,7,1,14.29
+ground The Oval,9,0,0.0
+ground The Rose Bowl,5,2,40.0
+ground Tolerance Oval,1,0,0.0
+ground Trent Bridge,6,1,16.67
+ground Vidarbha Cricket Association Stadium,1,0,0.0
+ground Wanderers Stadium,9,0,0.0
+ground Wankhede Stadium,2,0,0.0
+ground Windsor Park,1,0,0.0
+ground Zahur Ahmed Chowdhury Stadium,10,2,20.0

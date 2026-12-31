@@ -89,7 +89,7 @@ def build():
                 if other == own:
                     continue
                 a, b = points[own], points[other]
-                icc = clamp(0.4 * (a - b) / (a + b), 0.05) if fmt == "T20" and a and b else 0
+                icc = clamp(ratings[fmt]["strength"] * (a - b) / (a + b), 0.05) if a and b else 0
                 # Split the matchup correction equally across the two sides.
                 opponents[other] = {
                     "neutral": 1 + icc,

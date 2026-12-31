@@ -7,6 +7,7 @@ import {
 	matchConditions,
 	requiredRunRate,
 	runRate,
+	testPosition,
 } from "../engine/GameState";
 import type { Player } from "../types";
 import { formatOvers, getTeamFlag } from "../utils";
@@ -83,6 +84,35 @@ export function Scoreboard() {
 					)}
 				</div>
 			</div>
+			{GameState.format.value === "TEST" && !GameState.matchResult.value && (
+				<section
+					aria-label="Test match position"
+					className="mb-2 text-xs leading-5 text-gray-300"
+				>
+					{testPosition.value.previous.length > 0 && (
+						<p className="text-gray-400">
+							{testPosition.value.previous
+								.map(
+									(entry) =>
+										`${entry.team} ${entry.score}${entry.wickets < 10 ? `/${entry.wickets}` : ""}`,
+								)
+								.join(" · ")}
+						</p>
+					)}
+					<div className="flex flex-wrap justify-between gap-x-3">
+						<span className="font-bold text-amber-400">
+							{testPosition.value.followingOn && "Following on · "}
+							{GameState.innings.value === 1
+								? `${GameState.battingTeamName.value} batting`
+								: testPosition.value.status}
+						</span>
+						<span>{formatOvers(ballsRemaining.value)} overs left in match</span>
+					</div>
+					{GameState.testOversLost.value > 0 && (
+						<p>Reduced schedule · {GameState.testOversLost.value} overs lost</p>
+					)}
+				</section>
+			)}
 			{/* Chase Summary Bar */}
 			{GameState.matchResult.value ? (
 				<output className="block text-amber-500 font-bold text-sm mb-3">

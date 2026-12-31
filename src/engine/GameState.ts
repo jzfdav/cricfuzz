@@ -56,6 +56,7 @@ export function createEmptyPlayer(name: string): Player {
 export const GameState = {
 	// Configuration
 	format: signal<FormatType>("T20"),
+	testOversLost: signal(0),
 	venue: signal<Venue>("neutral"),
 	pitch: signal<PitchType>("Balanced"),
 	teams: {
@@ -237,7 +238,9 @@ export const runRate = computed(() => {
 
 export const ballsRemaining = computed(() => {
 	const format = GameState.format.value;
-	const totalBalls = GameState.formatConfigs[format].balls;
+	const totalBalls =
+		GameState.formatConfigs[format].balls -
+		(format === "TEST" ? GameState.testOversLost.value * 6 : 0);
 	const prior =
 		format === "TEST"
 			? GameState.history.value
@@ -245,6 +248,29 @@ export const ballsRemaining = computed(() => {
 					.reduce((sum, inn) => sum + inn.overs, 0)
 			: 0;
 	return Math.max(0, totalBalls - prior - GameState.balls.value);
+});
+
+// Use the actual batting sequence, including a team batting twice in a follow-on.
+// History can already contain the current innings during the result transition.
+export const testPosition = computed(() => {
+	const previous = GameState.history.value.slice(
+		0,
+		GameState.innings.value - 1,
+	);
+	const batting = GameState.battingTeamName.value;
+	const lead = previous.reduce(
+		(total, entry) =>
+			total + (entry.team === batting ? entry.score : -entry.score),
+		GameState.score.value,
+	);
+	const runs = Math.abs(lead);
+	const status =
+		lead === 0
+			? "Scores level"
+			: `${batting} ${lead > 0 ? "lead" : "trail"} by ${runs} ${runs === 1 ? "run" : "runs"}`;
+	const followingOn =
+		GameState.innings.value === 3 && previous[1]?.team === batting;
+	return { previous, lead, status, followingOn };
 });
 
 export const requiredRunRate = computed(() => {
@@ -268,6 +294,7 @@ export const currentPhase = computed(() => {
 });
 
 export function resetMatchState() {
+	GameState.testOversLost.value = 0;
 	GameState.venue.value = "neutral";
 	GameState.score.value = 0;
 	GameState.extras.value = emptyExtras();

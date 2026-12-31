@@ -20,12 +20,12 @@ export function ratingModifier(
 	return clamp((strength * (a - b)) / (a + b), -0.05, 0.05);
 }
 
-// Issue 035 found an improvement only for T20. Allow explicit overrides for replay.
+// Share the defaults with the venue generator. Explicit zero disables ICC for replays.
 export function teamModifier(
 	format: FormatType,
 	first: string,
 	second: string,
-	strength = format === "T20" ? 0.4 : 0,
+	strength = snapshots[format]?.strength,
 	asOf = new Date().toISOString().slice(0, 10),
 ) {
 	const snapshot = snapshots[format];

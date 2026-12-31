@@ -42,8 +42,8 @@ export class MatchController {
 		return this.setup.selectRoster(format, strength, asOf);
 	}
 
-	performToss() {
-		return this.setup.performToss(this.addCommentary.bind(this));
+	performToss(timeRoll?: number) {
+		return this.setup.performToss(this.addCommentary.bind(this), timeRoll);
 	}
 
 	/* --- MATCH CONTROL --- */

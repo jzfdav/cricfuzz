@@ -1,6 +1,6 @@
 # 035 · Evaluate ICC team ratings as a match modifier
 
-**P2 · Evaluated · T20 enabled · After [029](029-economy-weight.md)**
+**P2 · Evaluated · All formats enabled · After [029](029-economy-weight.md)**
 
 [Issue 028](028-player-ratings.md) gave England a 40.7% T20 win rate against Bangladesh, despite higher average batting and bowling skill. The [December ICC snapshot](research.md) provides an independent comparison. The gap motivates investigation and does not set a target win rate.
 
@@ -15,11 +15,11 @@ For each side, try `clamp(k × (own rating − opponent rating) / (own rating + 
 - Test equal ratings, missing data, format selection, sign reversal, the cap, and repeated matches without cumulative boosts.
 - Compare k = 0, 0.2 and 0.4 under identical seeds and conditions for all 45 pairings × three formats × 1,000 seeds (135,000 matches per setting).
 - Report scoring, dismissals, draws, ties and upset rates by format and rating gap. Check evenly matched teams and rotated XIs. Evaluate predictions against held-out results using only pre-match data.
-- Keep the modifier disabled unless it improves calibration across teams. Career ratings already reflect some of the same evidence. Check for double counting and excessive suppression of upsets.
+- Track calibration separately for each format. Career ratings already reflect some of the same evidence. Check for double counting and excessive suppression of upsets.
 
-## Decision on 30 December 2026
+## Updated decision on 31 December 2026
 
-Enable k = 0.4 in T20. Keep k = 0 for ODIs and Tests. Only T20 improved the historical prediction score consistently across teams. The [match setup](../src/engine/MatchSetupService.ts) scales batting and bowling on fresh copies. [TeamStrength](../src/engine/TeamStrength.ts) checks dates and missing inputs and caps the adjustment. The [offline snapshot](../src/data/icc-ratings.json) needs a manual refresh when new rankings are adopted. Retain the ranking dates and verify coverage on each update.
+On 30 December, only T20 was enabled. After issue 032, enable k = 0.2 for ODIs and Tests and retain k = 0.4 for T20. The lower tested weight limits the impact on upsets. Only T20 improved the historical prediction score consistently across teams. ODI and Test activation reflects a simulation preference with a calibration tradeoff. The original experiments below predate this change. Run `python3 scripts/venue-matchups.py` after changing weights to refresh all team files. The [match setup](../src/engine/MatchSetupService.ts) scales batting and bowling on fresh copies. [TeamStrength](../src/engine/TeamStrength.ts) checks dates and missing inputs and caps the adjustment. The [offline snapshot](../src/data/icc-ratings.json) needs a manual refresh when new rankings are adopted. Retain the ranking dates and verify coverage on each update.
 
 | Team | [T20I, 27 Dec](https://www.iccchampionstrophy.com/rankings/team-rankings/mens/t20i) | [ODI, 20 Dec](https://www.iccchampionstrophy.com/rankings/team-rankings/mens/odi) | [Test, 1 Dec](https://www.iccchampionstrophy.com/rankings/team-rankings/mens/test) |
 |---|---:|---:|---:|
@@ -68,3 +68,5 @@ We scored 98 subsequent matches through December 2022 among rated teams with ava
 | All | 98 | 0.4743 | 0.4661 | 0.4733 |
 
 T20 scores improved at k = 0.4 for fixtures involving each of the nine teams. The higher-rated side won 38 of 50 T20s, against a mean estimated win probability of 53.6% without adjustment and 59.6% at k = 0.4. The remaining gap, fixed lineups, estimated roles, venue differences and small samples limit generalization. This is a retrospective comparison used to select settings. The common economy model was calibrated on later seasons. Check future fixtures independently before extending the modifier. See [fixture probabilities and scores](../docs/035-icc-holdout.csv).
+
+[Issue 036](036-icc-calibration.md) extends this evaluation to five weights, host-specific comparisons and six dated squad snapshots.

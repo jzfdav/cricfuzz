@@ -63,6 +63,29 @@ it.each([
 			expect(a.neutral).toBe(
 				1 + teamModifier(format, host.id, visitor.id, undefined, "2026-12-30"),
 			);
+			for (const venue of [
+				venueFor(host.id),
+				venueFor(visitor.id),
+				"neutral",
+			] as const) {
+				const enabled = skillMultiplier(
+					format,
+					venue,
+					host,
+					visitor,
+					undefined,
+					"2026-12-30",
+				);
+				const disabled = skillMultiplier(
+					format,
+					venue,
+					host,
+					visitor,
+					0,
+					"2026-12-30",
+				);
+				expect(enabled - disabled).toBeCloseTo(a.neutral - 1, 10);
+			}
 			expect(a.home + b.away).toBeCloseTo(2 + prior, 10);
 			expect(Math.abs(b.away - b.neutral)).toBeLessThanOrEqual(
 				prior / 2 + 1e-10,

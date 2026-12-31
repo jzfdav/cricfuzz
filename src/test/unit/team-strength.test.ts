@@ -26,8 +26,14 @@ it("uses rating points for the requested format and date", () => {
 		(0.4 * 47) / 491,
 	);
 	expect(teamModifier("T20", "ENG", "BAN", 0, date)).toBe(0);
-	expect(teamModifier("ODI", "ENG", "BAN", undefined, date)).toBe(0);
-	expect(teamModifier("TEST", "ENG", "BAN", undefined, date)).toBe(0);
+	expect(teamModifier("ODI", "ENG", "BAN", undefined, date)).toBeCloseTo(
+		(0.2 * 16) / 174,
+		10,
+	);
+	expect(teamModifier("TEST", "ENG", "BAN", undefined, date)).toBeCloseTo(
+		(0.2 * 30) / 174,
+		10,
+	);
 });
 it("caps both directions and ignores equal or invalid ratings", () => {
 	expect(ratingModifier(122, 21, 0.4)).toBe(0.05);

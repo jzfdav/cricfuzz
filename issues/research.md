@@ -36,10 +36,14 @@ The [roster refresh](027-rosters.md) and [6,000-match comparison](033-seeded-val
 
 The [029 recalibration](029-economy-weight.md#recalibration-and-all-team-comparison) compares 270,000 matches across all ten teams. Use the [updated pairing results](../docs/029-economy-pairings.csv) as the baseline for subsequent experiments.
 
-[Issue 035](035-icc-team-strength.md) tests the ICC modifier after economy recalibration. The default applies k = 0.4 to T20 only. Use the [format and gap comparison](../docs/035-icc-summary.csv) for the three tested settings.
+[Issue 035](035-icc-team-strength.md) tests the ICC modifier after economy recalibration. The defaults are k = 0.4 for T20 and k = 0.2 for ODIs and Tests. Use the [format and gap comparison](../docs/035-icc-summary.csv) for the three tested settings.
 
 [Issue 030](030-venue.md) adds host selection, city conditions and precomputed opponent effects. Its [home and away comparison](../docs/030-home-away.csv) covers all 270 hosting directions across the three formats. Neutral results reproduce issue 035.
 
 [Issue 031](031-bowling-matchups.md) adds pace and spin profiles for 287 player-format entries and 701 named overrides. The [405,000-match comparison](../docs/031-pairings.csv) holds issue 030 conditions fixed. Monitor increased T20 ties and fewer Test draws in future calibration work.
 
 [Issue 032](032-recent-form.md) replaces random warm-ups with dated form for 312 of 330 player-format entries. The [neutral control](../docs/032-control.csv) isolates form from the removal of warm-ups. Monitor the increase in Test scoring and draws.
+
+[Issue 036](036-icc-calibration.md) retains 0.2 for ODIs and Tests after 472,500 simulations. Historical Test draws were substantially underpredicted.
+
+[Issue 018](018-test-context.md) compares 364 historical Tests with 45 simulated pairings. The updated model raised draws from 8.14% to 14.63% on an equal schedule and from 6.51% to 12.82% on the observed fixture mix.

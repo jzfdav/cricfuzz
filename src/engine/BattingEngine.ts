@@ -54,7 +54,11 @@ export class BattingEngine {
 		if ((innings === 2 || (format === "TEST" && innings === 4)) && target) {
 			const rrr = (target - score) / (oversLeft || 1);
 			if (format === "TEST") {
-				if (rrr > 5) baseAgg *= 1.2;
+				// Protect wickets when a large fourth-innings chase slips out of reach.
+				// Keep attacking when a few boundaries can still win the match.
+				if (innings === 4 && target - score > 36 && rrr > 5) {
+					baseAgg *= 1 - 0.35 * clamp((rrr - 5) / 2, 0, 1);
+				} else if (rrr > 5) baseAgg *= 1.2;
 				else if (rrr < 2.5) baseAgg *= 0.85;
 			} else {
 				if (rrr > 10)

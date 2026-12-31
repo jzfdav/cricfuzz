@@ -35,7 +35,12 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 				<h1 className="text-3xl font-black italic mb-2">{result}</h1>
 				<p className="text-xs text-gray-400 italic mb-4">
 					{GameState.tossResult.value} •{" "}
-					<span className="text-gray-500">{matchConditions.value}</span>
+					<span className="text-gray-500">
+						{matchConditions.value}
+						{GameState.format.value === "TEST" &&
+							GameState.testOversLost.value > 0 &&
+							` · ${GameState.testOversLost.value} overs lost`}
+					</span>
 				</p>
 				<div className="max-w-xl mx-auto p-4 bg-gray-800/30 rounded-xl border border-gray-800">
 					<p className="text-sm text-gray-300 font-medium italic leading-relaxed">

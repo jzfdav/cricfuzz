@@ -3,6 +3,7 @@ import type { CommentaryEngine } from "./CommentaryEngine";
 import { type FormatType, GameState } from "./GameState";
 import type { StatsEngine } from "./StatsEngine";
 
+import { testOvers } from "./TestTime";
 import { selectPitch, skillMultiplier } from "./Venue";
 
 export class MatchSetupService {
@@ -109,6 +110,7 @@ export class MatchSetupService {
 			text: string,
 			type: "info" | "wicket" | "four" | "six",
 		) => void,
+		timeRoll?: number,
 	) {
 		const host = [
 			GameState.teams.team1Data.value,
@@ -172,5 +174,10 @@ export class MatchSetupService {
 			this.commentary.getIntroCommentary(winnerName, decision, p),
 			"intro" as "info",
 		);
+		GameState.testOversLost.value =
+			GameState.format.value === "TEST"
+				? GameState.formatConfigs.TEST.balls / 6 -
+					testOvers(GameState.venue.value, timeRoll ?? Math.random())
+				: 0;
 	}
 }

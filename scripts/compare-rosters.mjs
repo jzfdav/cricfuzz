@@ -29,22 +29,31 @@ function varyEconomy(players, source, center, side) {
 
 // --league [firstSeed] [strength] plays every unordered pairing, with the same seed range.
 // --venue [firstSeed] neutral|first|second|first-pitch|second-pitch [--without-matchups|--without-form]
+// SIM_ICC sets the weight for a paired ODI/Test venue sweep.
+// --historical firstSeed strength fixtures.json replays dated squads from issue 036.
 const venueRun = revision === "--venue";
+const sweep = venueRun && process.env.SIM_ICC !== undefined;
 const venue = venueRun ? process.argv[5] : "neutral";
 if (
 	!["neutral", "first", "second", "first-pitch", "second-pitch"].includes(venue)
 )
 	throw new Error("Expected venue scenario");
-const league = revision === "--league" || venueRun;
-const strength = venueRun
-	? undefined
-	: league
-		? process.argv[5] === undefined
-			? undefined
-			: Number(process.argv[5])
-		: 0;
-if (strength !== undefined && ![0, 0.2, 0.4].includes(strength))
-	throw new Error("Expected strength 0, 0.2 or 0.4");
+const historical = revision === "--historical";
+const league = revision === "--league" || venueRun || historical;
+const weight = venueRun ? process.env.SIM_ICC : process.argv[5];
+const strength = !league
+	? 0
+	: weight === undefined
+		? undefined
+		: Number(weight);
+if (
+	(historical && (strength === undefined || !process.argv[6])) ||
+	(league && weight?.trim() === "") ||
+	(strength !== undefined && ![0, 0.1, 0.2, 0.3, 0.4].includes(strength))
+)
+	throw new Error(
+		"Expected strength from 0 to 0.4 in steps of 0.1 and a fixture file for historical runs",
+	);
 const firstSeed = league ? Number(process.argv[4] ?? 1) : 1;
 if (!Number.isSafeInteger(firstSeed) || firstSeed < 1)
 	throw new Error("Invalid first seed");
@@ -74,6 +83,15 @@ const server = await createServer({
 	server: { middlewareMode: true, ws: false, hmr: false, watch: null },
 	optimizeDeps: { noDiscovery: true },
 });
+// Keep the delivery RNG aligned with simulations from before issue 018.
+function timeRoll(seed, source) {
+	if (process.env.SIM_FULL_TIME === "1") return 1;
+	let offset = 0;
+	for (const char of source)
+		offset = (Math.imul(offset, 31) + char.charCodeAt(0)) >>> 0;
+	return (seed * 0.61803398875 + offset / 2 ** 32) % 1;
+}
+const testsOnly = process.env.SIM_TESTS_ONLY === "1";
 const originalRandom = Math.random;
 try {
 	const { GameEngine } = await server.ssrLoadModule(
@@ -102,24 +120,51 @@ try {
 			}),
 		);
 	const current = league ? [] : await teams(false);
-	const sets = league
-		? leagueSets()
-		: economy
-			? ["working", "half", "equal", "ban-lower", "eng-lower"].map((source) => [
-					source,
-					current,
-				])
-			: [
-					[directory ? "before" : revision, await teams(true)],
-					["working", current],
-				];
+	const fixtures = historical
+		? JSON.parse(readFileSync(process.argv[6], "utf8"))
+		: {};
+	// Historical profiles have no modern venue, form or ICC data. Scale each
+	// independent XI once, then disable the live ICC lookup at roster selection.
+	const { ratingModifier } = await server.ssrLoadModule(
+		"/src/engine/TeamStrength.ts",
+	);
+	const sets = historical
+		? Object.entries(fixtures).map(([id, [format, host, teams]]) => {
+				for (const [i, team] of teams.entries()) {
+					const scale =
+						1 +
+						ratingModifier(team.points, teams[1 - i].points, strength) +
+						(team.id === host ? (format === "ODI" ? 0.02 : 0.03) : 0);
+					for (const p of team.players) {
+						p.battingSkill *= scale;
+						p.bowlingSkill *= scale;
+					}
+				}
+				return [id, teams];
+			})
+		: league
+			? leagueSets()
+			: economy
+				? ["working", "half", "equal", "ban-lower", "eng-lower"].map(
+						(source) => [source, current],
+					)
+				: [
+						[directory ? "before" : revision, await teams(true)],
+						["working", current],
+					];
 	console.log(
 		"format,source,seed,pitch,toss,first,score1,score2,score3,score4,legalBalls,lastPairBalls,result" +
-			(economy || league ? ",runs,wickets" : ""),
+			(economy || league ? ",runs,wickets" : "") +
+			(testsOnly ? ",oversLost" : ""),
 	);
-	for (const format of ["T20", "ODI", "TEST"]) {
+	for (const format of testsOnly
+		? ["TEST"]
+		: !historical && !sweep
+			? ["T20", "ODI", "TEST"]
+			: ["ODI", "TEST"]) {
 		for (let seed = firstSeed; seed < firstSeed + count; seed++) {
 			for (const [source, [team1, team2]] of sets) {
+				if (historical && fixtures[source][0] !== format) continue;
 				// Reset for each pair. The two matches may consume different numbers
 				// of random draws once delivery outcomes begin to diverge.
 				let value = Math.imul(seed, 2654435761) >>> 0;
@@ -134,17 +179,22 @@ try {
 				state.teams.team2Data.value = team2;
 				state.teams.team1Name.value = team1.name;
 				state.teams.team2Name.value = team2.name;
-				const host =
-					venue === "neutral"
+				const host = historical
+					? fixtures[source][1]
+					: venue === "neutral"
 						? "neutral"
 						: venue.startsWith("first")
 							? team1.id
 							: team2.id;
 				// In a pitch-only control, pick the XI on neutral ground before setting the city.
 				if (!venue.endsWith("-pitch")) state.venue.value = host;
-				engine.match.selectRoster(format, strength, process.env.SIM_DATE);
+				engine.match.selectRoster(
+					format,
+					historical ? 0 : strength,
+					process.env.SIM_DATE,
+				);
 				state.venue.value = host;
-				engine.performToss();
+				engine.match.performToss(timeRoll(seed, source));
 				engine.match.startMatch(null, null, () => {});
 				if (economy) {
 					varyEconomy(
@@ -199,6 +249,7 @@ try {
 									history.reduce((n, h) => n + h.wickets, 0),
 								]
 							: []),
+						...(testsOnly ? [state.testOversLost.value] : []),
 					].join(","),
 				);
 			}
