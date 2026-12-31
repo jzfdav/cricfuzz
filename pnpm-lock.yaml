@@ -13,17 +13,17 @@ importers:
   .:
     dependencies:
       '@preact/signals':
-        specifier: ^2.5.1
-        version: 2.5.1(preact@10.29.8)
+        specifier: ^2.12.0
+        version: 2.12.0(preact@11.3.0)
       framer-motion:
-        specifier: ^12.23.26
-        version: 12.23.26
+        specifier: ^15.0.4
+        version: 15.0.4
       lucide-preact:
-        specifier: ^0.562.0
-        version: 0.562.0(preact@10.29.8)
+        specifier: ^1.97.0
+        version: 1.97.0(preact@11.3.0)
       preact:
-        specifier: ^10.29.8
-        version: 10.29.8
+        specifier: ^11.3.0
+        version: 11.3.0
       vite-plugin-pwa:
         specifier: ^2.0.0
         version: 2.0.0(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))(workbox-build@7.4.1)(workbox-window@7.4.1)
@@ -36,7 +36,7 @@ importers:
         version: 1.66.1
       '@preact/preset-vite':
         specifier: ^2.10.6
-        version: 2.10.6(@babel/core@7.29.21)(preact@10.29.8)(rollup@4.71.1)(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 2.10.6(@babel/core@7.29.21)(preact@11.3.0)(rollup@4.71.1)(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -731,11 +731,11 @@ packages:
       '@babel/core': 7.x
       vite: 2.x || 3.x || 4.x || 5.x || 6.x || 7.x || 8.x
 
-  '@preact/signals-core@1.12.1':
-    resolution: {integrity: sha512-BwbTXpj+9QutoZLQvbttRg5x3l5468qaV2kufh+51yha1c53ep5dY4kTuZR35+3pAZxpfQerGJiQqg34ZNZ6uA==}
+  '@preact/signals-core@1.15.0':
+    resolution: {integrity: sha512-iYhZ8rLdxFjzrBhQol4fKeSgYUJzjVEqeYeIJdT6EbcFSOpbMtA6org/SdJ2mBxVqvRJVdRD67SH+kKGpNTlMg==}
 
-  '@preact/signals@2.5.1':
-    resolution: {integrity: sha512-VPjk5YFt7i11Fi4UK0tzaEe5xLwfhUxXL3l89ocxQ5aPz7bRo8M5+N73LjBMPklyXKYKz6YsNo4Smp8n6nplng==}
+  '@preact/signals@2.12.0':
+    resolution: {integrity: sha512-7WhK67IFwHdzpKZftNpzRZWMXq27+sJoP7MtlepdZAMB6UW2U2hQc7mJ5RbtbJem5zzd5EM4+MA/S7Nmu8iQig==}
     peerDependencies:
       preact: '>= 10.25.0 || >=11.0.0-0'
 
@@ -1608,18 +1608,18 @@ packages:
   fraction.js@5.3.4:
     resolution: {integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==}
 
-  framer-motion@12.23.26:
-    resolution: {integrity: sha512-cPcIhgR42xBn1Uj+PzOyheMtZ73H927+uWPDVhUMqxy8UHt6Okavb6xIz9J/phFUHUj0OncR6UvMfJTXoc/LKA==}
+  framer-motion@15.0.4:
+    resolution: {integrity: sha512-jWAu43qqeiIbLh0YRaDYcxr7mLtMb5qRiSOO6ugS4glDviqewonuEekWcvcGNPgp4kJcO9we28LA2aTsrETSFA==}
     peerDependencies:
-      '@emotion/is-prop-valid': '*'
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
+      remix: ^3.1.0
     peerDependenciesMeta:
-      '@emotion/is-prop-valid':
-        optional: true
       react:
         optional: true
       react-dom:
+        optional: true
+      remix:
         optional: true
 
   fs-extra@11.4.1:
@@ -2028,10 +2028,10 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-preact@0.562.0:
-    resolution: {integrity: sha512-1LOH/QVkxZ0zMspMPcVAbEfmwKHM3llG8ikA8j2M7GaMKRHZLn32PohXnvmsqDMhrCBsBc9pt1ybPCUYteywtQ==}
+  lucide-preact@1.97.0:
+    resolution: {integrity: sha512-WO9dONrzWLAThqBf/EdytsFyZpHqWz/YqQKn6VVmUkVatCafQr/cwcc9fKYD2X8Ccn8pFtUCHhnL3J9W1RmyAw==}
     peerDependencies:
-      preact: ^10.27.2
+      preact: ^10.27.2 || ^11.0.0-0
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -2063,11 +2063,11 @@ packages:
     resolution: {integrity: sha512-7o1wEA2RyMP7Iu7GNba9vc0RWWGACJOCZBJX2GJWip0ikV+wcOsgVuY9uE8CPiyQhkGFSlhuSkZPavN7u1c2Fw==}
     engines: {node: '>=10'}
 
-  motion-dom@12.23.23:
-    resolution: {integrity: sha512-n5yolOs0TQQBRUFImrRfs/+6X4p3Q4n1dUEqt/H58Vx7OW6RF+foWEgmTVDhIWJIMXOuNNL0apKH2S16en9eiA==}
+  motion-dom@15.0.4:
+    resolution: {integrity: sha512-X4ujvtQveCD7lxEyiYFHubbv1WNZ+2Pwx6Hw9f5ldkd4rCE73Leute/BpryruTXjYJJRWlBYhDD9If+jziFlZg==}
 
-  motion-utils@12.23.6:
-    resolution: {integrity: sha512-eAWoPgr4eFEOFfg2WjIsMoqJTW6Z8MTUCgn/GZ3VRpClWBdnbjryiA3ZSNLyxCTmCQx4RmYX6jX1iWHbenUPNQ==}
+  motion-utils@15.0.4:
+    resolution: {integrity: sha512-7yOerg8Y64CwhdN1Fke7QwLL2FUPDVWrLZuUKzMIqXet/+5fkV7fBi4w7mwpV1F9AwsMgc3cOfjrGncTV9D6vA==}
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
@@ -2246,10 +2246,10 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
-  preact@10.29.8:
-    resolution: {integrity: sha512-ej2aVZ+vZ8WO7tvlQWRM9N63A0KzF9q4mWJfDUHgYaIofWY9hu74QdnQrjoPMmZi2/nZ5gN0bJCQF49xQqx09Q==}
+  preact@11.3.0:
+    resolution: {integrity: sha512-wVrk8JgYg6prRFvdGssPI+ZDFNKc5sAlihtovQ/9ZiLYgqctQMGCzlXuPUeYuAO7WwjTPLhvsrD+xMrHZqdKfg==}
     peerDependencies:
-      preact-render-to-string: '>=5'
+      preact-render-to-string: '>=6.7.0'
     peerDependenciesMeta:
       preact-render-to-string:
         optional: true
@@ -3582,12 +3582,12 @@ snapshots:
     dependencies:
       playwright: 1.66.1
 
-  '@preact/preset-vite@2.10.6(@babel/core@7.29.21)(preact@10.29.8)(rollup@4.71.1)(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))':
+  '@preact/preset-vite@2.10.6(@babel/core@7.29.21)(preact@11.3.0)(rollup@4.71.1)(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.21
       '@babel/plugin-transform-react-jsx': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-transform-react-jsx-development': 7.29.17(@babel/core@7.29.21)
-      '@prefresh/vite': 2.4.12(preact@10.29.8)(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+      '@prefresh/vite': 2.4.12(preact@11.3.0)(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
       '@rollup/pluginutils': 5.6.1(rollup@4.71.1)
       babel-plugin-transform-hook-names: 1.0.2(@babel/core@7.29.21)
       debug: 4.4.3
@@ -3601,31 +3601,31 @@ snapshots:
       - rollup
       - supports-color
 
-  '@preact/signals-core@1.12.1': {}
+  '@preact/signals-core@1.15.0': {}
 
-  '@preact/signals@2.5.1(preact@10.29.8)':
+  '@preact/signals@2.12.0(preact@11.3.0)':
     dependencies:
-      '@preact/signals-core': 1.12.1
-      preact: 10.29.8
+      '@preact/signals-core': 1.15.0
+      preact: 11.3.0
 
   '@prefresh/babel-plugin@0.5.4(@babel/core@7.29.21)':
     dependencies:
       '@babel/core': 7.29.21
 
-  '@prefresh/core@1.5.11(preact@10.29.8)':
+  '@prefresh/core@1.5.11(preact@11.3.0)':
     dependencies:
-      preact: 10.29.8
+      preact: 11.3.0
 
   '@prefresh/utils@1.2.1': {}
 
-  '@prefresh/vite@2.4.12(preact@10.29.8)(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))':
+  '@prefresh/vite@2.4.12(preact@11.3.0)(vite@8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.21
       '@prefresh/babel-plugin': 0.5.4(@babel/core@7.29.21)
-      '@prefresh/core': 1.5.11(preact@10.29.8)
+      '@prefresh/core': 1.5.11(preact@11.3.0)
       '@prefresh/utils': 1.2.1
       '@rollup/pluginutils': 4.2.1
-      preact: 10.29.8
+      preact: 11.3.0
       vite: 8.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
@@ -4337,11 +4337,10 @@ snapshots:
 
   fraction.js@5.3.4: {}
 
-  framer-motion@12.23.26:
+  framer-motion@15.0.4:
     dependencies:
-      motion-dom: 12.23.23
-      motion-utils: 12.23.6
-      tslib: 2.9.1
+      motion-dom: 15.0.4
+      motion-utils: 15.0.4
 
   fs-extra@11.4.1:
     dependencies:
@@ -4741,9 +4740,9 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-preact@0.562.0(preact@10.29.8):
+  lucide-preact@1.97.0(preact@11.3.0):
     dependencies:
-      preact: 10.29.8
+      preact: 11.3.0
 
   magic-string@0.30.21:
     dependencies:
@@ -4775,11 +4774,11 @@ snapshots:
     dependencies:
       brace-expansion: 2.1.8
 
-  motion-dom@12.23.23:
+  motion-dom@15.0.4:
     dependencies:
-      motion-utils: 12.23.6
+      motion-utils: 15.0.4
 
-  motion-utils@12.23.6: {}
+  motion-utils@15.0.4: {}
 
   ms@2.1.3: {}
 
@@ -4917,7 +4916,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  preact@10.29.8: {}
+  preact@11.3.0: {}
 
   pretty-bytes@5.6.0: {}
 
