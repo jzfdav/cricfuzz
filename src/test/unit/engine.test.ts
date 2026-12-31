@@ -122,33 +122,36 @@ describe("BowlingEngine & StatsEngine", () => {
 		["T20", 3, 1],
 		["ODI", 6, 2],
 		["TEST", 8, 2],
-	] as const)("%s applies minimum rest, fatigue and recovery", (format, maxOvers, restOvers) => {
-		GameState.format.value = format;
-		const bowling = new BowlingEngine();
-		const player = makePlayer("Quick", "Bowler", 20, 85);
-		for (let over = 1; over <= maxOvers; over++) {
-			bowling.updateSpells(player.name);
-			expect(bowling.getSelectionScore(player, player.name)).toBe(-1);
-			bowling.updateSpells("Other");
-			if (restOvers === 2) {
-				expect(bowling.getSelectionScore(player, "Other")).toBe(0);
-				bowling.updateSpells("Third");
+	] as const)(
+		"%s applies minimum rest, fatigue and recovery",
+		(format, maxOvers, restOvers) => {
+			GameState.format.value = format;
+			const bowling = new BowlingEngine();
+			const player = makePlayer("Quick", "Bowler", 20, 85);
+			for (let over = 1; over <= maxOvers; over++) {
+				bowling.updateSpells(player.name);
+				expect(bowling.getSelectionScore(player, player.name)).toBe(-1);
+				bowling.updateSpells("Other");
+				if (restOvers === 2) {
+					expect(bowling.getSelectionScore(player, "Other")).toBe(0);
+					bowling.updateSpells("Third");
+				}
+				const score = bowling.getSelectionScore(
+					player,
+					restOvers === 1 ? "Other" : "Third",
+				);
+				if (over < maxOvers) expect(score).toBeGreaterThan(1);
+				else expect(score).toBe(1);
 			}
-			const score = bowling.getSelectionScore(
-				player,
-				restOvers === 1 ? "Other" : "Third",
+			if (restOvers === 1) bowling.updateSpells("Third");
+			expect(bowling.getSpellStatus(player.name).currentSpellBalls).toBe(
+				maxOvers * 6,
 			);
-			if (over < maxOvers) expect(score).toBeGreaterThan(1);
-			else expect(score).toBe(1);
-		}
-		if (restOvers === 1) bowling.updateSpells("Third");
-		expect(bowling.getSpellStatus(player.name).currentSpellBalls).toBe(
-			maxOvers * 6,
-		);
-		bowling.updateSpells("Other");
-		expect(bowling.getSpellStatus(player.name).currentSpellBalls).toBe(0);
-		expect(bowling.getSelectionScore(player, "Other")).toBeGreaterThan(1);
-	});
+			bowling.updateSpells("Other");
+			expect(bowling.getSpellStatus(player.name).currentSpellBalls).toBe(0);
+			expect(bowling.getSelectionScore(player, "Other")).toBeGreaterThan(1);
+		},
+	);
 
 	it("includes T20 over 15 (16th over) in middle overs phase", () => {
 		const engine = new BowlingEngine();
@@ -549,17 +552,20 @@ describe("Scoring and innings transitions", () => {
 		["ODI", 2, 35, 3, 3],
 		["TEST", 4, 40, 1, 1],
 		["TEST", 3, 2699, null, 3],
-	] as const)("keeps the finishing striker in %s innings %i", (format, innings, balls, target, runs) => {
-		GameState.format.value = format;
-		GameState.innings.value = innings;
-		GameState.balls.value = balls;
-		GameState.target.value = target;
-		const striker = GameState.striker.value;
-		const select = vi.spyOn(engine.stats, "selectBestBowler");
-		engine.match.processOutcome({ ...ball, runs });
-		expect(GameState.striker.value).toBe(striker);
-		expect(select).not.toHaveBeenCalled();
-	});
+	] as const)(
+		"keeps the finishing striker in %s innings %i",
+		(format, innings, balls, target, runs) => {
+			GameState.format.value = format;
+			GameState.innings.value = innings;
+			GameState.balls.value = balls;
+			GameState.target.value = target;
+			const striker = GameState.striker.value;
+			const select = vi.spyOn(engine.stats, "selectBestBowler");
+			engine.match.processOutcome({ ...ball, runs });
+			expect(GameState.striker.value).toBe(striker);
+			expect(select).not.toHaveBeenCalled();
+		},
+	);
 	it("distinguishes a zero-ball non-striker from unused players on a winning wide", () => {
 		GameState.innings.value = 4;
 		GameState.target.value = 1;
@@ -573,15 +579,16 @@ describe("Scoring and innings transitions", () => {
 		expect(batting[1].batStats.balls).toBe(0);
 	});
 
-	it.each([
-		0, 4, 6,
-	])("varies consecutive %i-run calls even with a constant random source", (runs) => {
-		vi.spyOn(Math, "random").mockReturnValue(0);
-		const call = () =>
-			engine.commentary.getCommentary({ ...ball, runs }, "Bowler", "Striker");
-		const first = call();
-		expect(call()).not.toEqual(first);
-	});
+	it.each([0, 4, 6])(
+		"varies consecutive %i-run calls even with a constant random source",
+		(runs) => {
+			vi.spyOn(Math, "random").mockReturnValue(0);
+			const call = () =>
+				engine.commentary.getCommentary({ ...ball, runs }, "Bowler", "Striker");
+			const first = call();
+			expect(call()).not.toEqual(first);
+		},
+	);
 	it("plots a winning four at 17.3 halfway between 17 and 18", () => {
 		GameState.format.value = "T20";
 		GameState.innings.value = 2;
@@ -784,20 +791,23 @@ describe("Scoring and innings transitions", () => {
 		["ODI", "Nb", "No-ball", "free hit"],
 		["TEST", "Nb", "No-ball", "another delivery"],
 		["TEST", "Wd", "Wide", "another delivery"],
-	] as const)("announces a winning %s %s without promising another ball", (format, extra, label, next) => {
-		GameState.format.value = format;
-		GameState.innings.value = format === "TEST" ? 4 : 2;
-		GameState.target.value = 2;
-		const delivery = { ...ball, runs: 1, extra };
-		engine.match.processOutcome(delivery);
-		expect(GameState.commentary.value[0].text).toContain(next);
-		engine.match.processOutcome(delivery);
-		engine.match.checkGameStatus(() => {});
-		expect(GameState.matchResult.value).toContain("WINS");
-		expect(GameState.commentary.value[0].text).toBe(
-			`${label}! The extra wins the match.`,
-		);
-	});
+	] as const)(
+		"announces a winning %s %s without promising another ball",
+		(format, extra, label, next) => {
+			GameState.format.value = format;
+			GameState.innings.value = format === "TEST" ? 4 : 2;
+			GameState.target.value = 2;
+			const delivery = { ...ball, runs: 1, extra };
+			engine.match.processOutcome(delivery);
+			expect(GameState.commentary.value[0].text).toContain(next);
+			engine.match.processOutcome(delivery);
+			engine.match.checkGameStatus(() => {});
+			expect(GameState.matchResult.value).toContain("WINS");
+			expect(GameState.commentary.value[0].text).toBe(
+				`${label}! The extra wins the match.`,
+			);
+		},
+	);
 	it("counts extras without duplicating over changes or charging byes to the bowler", () => {
 		const striker = GameState.striker.value;
 		const bowler = GameState.bowlingSquad.value.find(
@@ -829,51 +839,50 @@ describe("Scoring and innings transitions", () => {
 });
 
 describe("precomputed batting matchups", () => {
-	it.each([
-		"T20",
-		"ODI",
-		"TEST",
-	] as const)("selects one profile on balanced, seaming and turning %s pitches", (format) => {
-		const sim = new SimulationEngine();
-		const batter = makePlayer("Opener", "Batter", 85, 10);
-		batter.batStats.balls = 25;
-		const bowler = makePlayer("Quick", "Bowler", 30, 90);
-		bowler.economy = { T20: 7.76, ODI: 5.21, TEST: 3.19 }[format];
-		const neutral = { boundary: 1, wicket: 1 };
-		const advantage = { boundary: 1.12, wicket: 0.85 };
-		const disadvantage = { boundary: 0.88, wicket: 1.15 };
-		for (const pitch of ["Balanced", "Green", "Dusty"] as const) {
-			const totals = () => {
-				let boundaries = 0,
-					wickets = 0;
-				for (let i = 0; i < 4000; i++) {
-					let step = 0;
-					const ball = sim.simulateBall(
-						batter,
-						bowler,
-						{ format, pitch },
-						() => (step++ === 0 ? (i + 0.5) / 4000 : 0.5),
-					);
-					if (ball.isWicket) wickets++;
-					if (ball.runs === 4 || ball.runs === 6) boundaries++;
-				}
-				return { boundaries, wickets };
-			};
-			bowler.bowlingStyle = "Pace";
-			batter.matchups = undefined;
-			const baseline = totals();
-			batter.matchups = { Pace: advantage, Spin: disadvantage };
-			const pace = totals();
-			expect(pace.boundaries).toBeGreaterThan(baseline.boundaries);
-			expect(pace.wickets).toBeLessThan(baseline.wickets);
-			bowler.bowlingStyle = "Spin";
-			const spin = totals();
-			expect(spin.boundaries).toBeLessThan(baseline.boundaries);
-			expect(spin.wickets).toBeGreaterThan(baseline.wickets);
-			batter.matchups.bowlers = { Quick: neutral };
-			expect(totals()).toEqual(baseline);
-			bowler.bowlingStyle = undefined;
-			expect(totals()).toEqual(baseline);
-		}
-	});
+	it.each(["T20", "ODI", "TEST"] as const)(
+		"selects one profile on balanced, seaming and turning %s pitches",
+		(format) => {
+			const sim = new SimulationEngine();
+			const batter = makePlayer("Opener", "Batter", 85, 10);
+			batter.batStats.balls = 25;
+			const bowler = makePlayer("Quick", "Bowler", 30, 90);
+			bowler.economy = { T20: 7.76, ODI: 5.21, TEST: 3.19 }[format];
+			const neutral = { boundary: 1, wicket: 1 };
+			const advantage = { boundary: 1.12, wicket: 0.85 };
+			const disadvantage = { boundary: 0.88, wicket: 1.15 };
+			for (const pitch of ["Balanced", "Green", "Dusty"] as const) {
+				const totals = () => {
+					let boundaries = 0,
+						wickets = 0;
+					for (let i = 0; i < 4000; i++) {
+						let step = 0;
+						const ball = sim.simulateBall(
+							batter,
+							bowler,
+							{ format, pitch },
+							() => (step++ === 0 ? (i + 0.5) / 4000 : 0.5),
+						);
+						if (ball.isWicket) wickets++;
+						if (ball.runs === 4 || ball.runs === 6) boundaries++;
+					}
+					return { boundaries, wickets };
+				};
+				bowler.bowlingStyle = "Pace";
+				batter.matchups = undefined;
+				const baseline = totals();
+				batter.matchups = { Pace: advantage, Spin: disadvantage };
+				const pace = totals();
+				expect(pace.boundaries).toBeGreaterThan(baseline.boundaries);
+				expect(pace.wickets).toBeLessThan(baseline.wickets);
+				bowler.bowlingStyle = "Spin";
+				const spin = totals();
+				expect(spin.boundaries).toBeLessThan(baseline.boundaries);
+				expect(spin.wickets).toBeGreaterThan(baseline.wickets);
+				batter.matchups.bowlers = { Quick: neutral };
+				expect(totals()).toEqual(baseline);
+				bowler.bowlingStyle = undefined;
+				expect(totals()).toEqual(baseline);
+			}
+		},
+	);
 });

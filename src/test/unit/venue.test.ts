@@ -43,56 +43,56 @@ it("preserves neutral pitch intervals and falls back for missing samples", () =>
 const teams: TeamData[] = TEAMS.map((t) =>
 	JSON.parse(readFileSync(`public/teams/${t.id}.json`, "utf8")),
 );
-it.each([
-	"T20",
-	"ODI",
-	"TEST",
-] as const)("checks all precomputed %s pairs and neutral ICC parity", (format) => {
-	const prior = { T20: 0.015, ODI: 0.02, TEST: 0.03 }[format];
-	for (const host of teams) {
-		const profile = host.conditions?.[format];
-		if (!profile) throw new Error("Missing conditions");
-		expect(Object.keys(profile.opponents)).toHaveLength(9);
-		expect(profile.flatThreshold).toBeGreaterThanOrEqual(0.1);
-		expect(profile.flatThreshold).toBeLessThanOrEqual(0.301);
-		for (const visitor of teams) {
-			if (host === visitor) continue;
-			const a = profile.opponents[visitor.id];
-			const b = visitor.conditions?.[format].opponents[host.id];
-			if (!b) throw new Error("Missing reverse pairing");
-			expect(a.neutral).toBe(
-				1 + teamModifier(format, host.id, visitor.id, undefined, "2026-12-30"),
-			);
-			for (const venue of [
-				venueFor(host.id),
-				venueFor(visitor.id),
-				"neutral",
-			] as const) {
-				const enabled = skillMultiplier(
-					format,
-					venue,
-					host,
-					visitor,
-					undefined,
-					"2026-12-30",
+it.each(["T20", "ODI", "TEST"] as const)(
+	"checks all precomputed %s pairs and neutral ICC parity",
+	(format) => {
+		const prior = { T20: 0.015, ODI: 0.02, TEST: 0.03 }[format];
+		for (const host of teams) {
+			const profile = host.conditions?.[format];
+			if (!profile) throw new Error("Missing conditions");
+			expect(Object.keys(profile.opponents)).toHaveLength(9);
+			expect(profile.flatThreshold).toBeGreaterThanOrEqual(0.1);
+			expect(profile.flatThreshold).toBeLessThanOrEqual(0.301);
+			for (const visitor of teams) {
+				if (host === visitor) continue;
+				const a = profile.opponents[visitor.id];
+				const b = visitor.conditions?.[format].opponents[host.id];
+				if (!b) throw new Error("Missing reverse pairing");
+				expect(a.neutral).toBe(
+					1 +
+						teamModifier(format, host.id, visitor.id, undefined, "2026-12-30"),
 				);
-				const disabled = skillMultiplier(
-					format,
-					venue,
-					host,
-					visitor,
-					0,
-					"2026-12-30",
+				for (const venue of [
+					venueFor(host.id),
+					venueFor(visitor.id),
+					"neutral",
+				] as const) {
+					const enabled = skillMultiplier(
+						format,
+						venue,
+						host,
+						visitor,
+						undefined,
+						"2026-12-30",
+					);
+					const disabled = skillMultiplier(
+						format,
+						venue,
+						host,
+						visitor,
+						0,
+						"2026-12-30",
+					);
+					expect(enabled - disabled).toBeCloseTo(a.neutral - 1, 10);
+				}
+				expect(a.home + b.away).toBeCloseTo(2 + prior, 10);
+				expect(Math.abs(b.away - b.neutral)).toBeLessThanOrEqual(
+					prior / 2 + 1e-10,
 				);
-				expect(enabled - disabled).toBeCloseTo(a.neutral - 1, 10);
 			}
-			expect(a.home + b.away).toBeCloseTo(2 + prior, 10);
-			expect(Math.abs(b.away - b.neutral)).toBeLessThanOrEqual(
-				prior / 2 + 1e-10,
-			);
 		}
-	}
-});
+	},
+);
 it("distinguishes visitors in Bangladesh and skips future data", () => {
 	const b = bangladesh.conditions.T20.opponents;
 	expect(b.ENG.home - b.ENG.neutral).toBeGreaterThan(

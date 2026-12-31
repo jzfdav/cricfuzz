@@ -1,7 +1,7 @@
 packages:
-  - '.'
+  - "."
 allowBuilds:
   esbuild: true
 overrides:
-  'workbox-build>glob': ^15.0.14
-  'vite-prerender-plugin>node-html-parser': ^9.1.0
+  "workbox-build>glob": ^15.0.14
+  "vite-prerender-plugin>node-html-parser": ^9.1.0
