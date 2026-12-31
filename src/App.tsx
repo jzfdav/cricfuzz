@@ -1,51 +1,27 @@
-import { lazy, Suspense } from "preact/compat";
-import { CommentaryFeed } from "./components/CommentaryFeed";
+import { useState } from "preact/hooks";
 import { ConfigScreen } from "./components/ConfigScreen";
-import { Controls } from "./components/Controls";
-import { EffectsOverlay, ShakeWrapper } from "./components/EffectsOverlay";
-import { Scoreboard } from "./components/Scoreboard";
-import { GameEngine } from "./engine/GameEngine";
+import { loadTeams } from "./data/loadTeams";
 import { GameState } from "./engine/GameState";
 
-const engine = new GameEngine();
-
-const ResultScreen = lazy(() => import("./components/ResultScreen"));
-
 export function App() {
-	const view = GameState.view.value;
+	const [match, setMatch] = useState<typeof import("./MatchScreen") | null>(
+		null,
+	);
 
-	if (view === "config") return <ConfigScreen engine={engine} />;
-
-	if (view === "result") {
-		return (
-			<Suspense
-				fallback={
-					<p role="status" className="p-10 text-center">
-						Loading results…
-					</p>
-				}
-			>
-				<ResultScreen engine={engine} />
-			</Suspense>
-		);
+	async function startMatch(t1: string, t2: string) {
+		const [session, teams] = await Promise.all([
+			import("./MatchScreen"),
+			loadTeams(t1, t2),
+		]);
+		const { engine } = session;
+		engine.match.setTeams(...teams);
+		engine.performToss();
+		setMatch(session);
+		engine.startMatch(t1, t2);
 	}
 
-	// Live View
-	if (!GameState.teams.team1.value)
-		return (
-			<div className="p-10 text-center text-amber-500">Initializing...</div>
-		);
+	if (!match || GameState.view.value === "config")
+		return <ConfigScreen onStart={startMatch} />;
 
-	return (
-		<ShakeWrapper>
-			<div className="flex flex-col h-screen bg-[#0B0E14] text-white">
-				<EffectsOverlay />
-				<Scoreboard />
-				<CommentaryFeed />
-				<div className="p-4 bg-[#0B0E14] border-t border-gray-800">
-					<Controls engine={engine} />
-				</div>
-			</div>
-		</ShakeWrapper>
-	);
+	return <match.MatchScreen />;
 }

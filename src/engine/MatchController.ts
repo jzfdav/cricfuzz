@@ -1,4 +1,9 @@
-import type { CommentaryEntry, MatchHistoryEntry, Player } from "../types";
+import type {
+	CommentaryEntry,
+	MatchHistoryEntry,
+	Player,
+	TeamData,
+} from "../types";
 import { emptyExtras } from "../types";
 import type { CommentaryEngine } from "./CommentaryEngine";
 import { GameplayService } from "./GameplayService";
@@ -35,8 +40,12 @@ export class MatchController {
 
 	/* --- SETUP & TOSS (Delegated) --- */
 
-	async loadTeams(t1Id: string, t2Id: string) {
-		return this.setup.loadTeams(t1Id, t2Id);
+	setTeams(first: TeamData, second: TeamData) {
+		GameState.teams.team1Data.value = first;
+		GameState.teams.team2Data.value = second;
+		GameState.teams.team1Name.value = first.name;
+		GameState.teams.team2Name.value = second.name;
+		this.selectRoster(GameState.format.value);
 	}
 
 	selectRoster(format: string, strength?: number, asOf?: string) {

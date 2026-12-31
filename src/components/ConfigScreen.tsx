@@ -1,6 +1,5 @@
 import { useState } from "preact/hooks";
 import { TEAMS } from "../data/teams";
-import type { GameEngine } from "../engine/GameEngine";
 import { type FormatType, GameState } from "../engine/GameState";
 import { venueFor, venueName } from "../engine/Venue";
 import { getTeamFlag } from "../utils";
@@ -10,10 +9,10 @@ const buildDate = document.querySelector<HTMLMetaElement>(
 )?.content;
 
 interface ConfigScreenProps {
-	engine: GameEngine;
+	onStart: (t1: string, t2: string) => Promise<void>;
 }
 
-export function ConfigScreen({ engine }: ConfigScreenProps) {
+export function ConfigScreen({ onStart }: ConfigScreenProps) {
 	const [t1, setT1] = useState("ind");
 	const [t2, setT2] = useState("aus");
 	const [format, setFormat] = useState<FormatType>("T20");
@@ -28,9 +27,7 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 			GameState.format.value = format;
 			GameState.venue.value =
 				host === "neutral" ? "neutral" : venueFor(host === "first" ? t1 : t2);
-			await engine.loadTeams(t1, t2);
-			engine.performToss();
-			engine.startMatch(t1, t2);
+			await onStart(t1, t2);
 		} catch (e: unknown) {
 			setError(
 				`Failed to load teams: ${(e as Error).message || "Please try again."}`,
@@ -168,11 +165,9 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 							min="1"
 							max="100"
 							value={GameState.speed.value}
-							onInput={(e) =>
-								engine.setSpeed(
-									Number.parseInt((e.target as HTMLInputElement).value, 10),
-								)
-							}
+							onInput={(e) => {
+								GameState.speed.value = e.currentTarget.valueAsNumber;
+							}}
 							className="w-full accent-amber-500"
 						/>
 					</div>

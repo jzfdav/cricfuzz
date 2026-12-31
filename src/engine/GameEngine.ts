@@ -33,10 +33,6 @@ export class GameEngine {
 	}
 
 	// Facade Methods (UI calls these)
-	loadTeams(t1Id: string, t2Id: string) {
-		return this.match.loadTeams(t1Id, t2Id);
-	}
-
 	performToss() {
 		this.match.performToss();
 	}

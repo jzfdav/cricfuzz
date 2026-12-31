@@ -28,8 +28,14 @@ test("failed team fetch keeps setup available for retry", async ({ page }) => {
 test("loads results on demand, shows both scorecards and starts a rematch", async ({
 	page,
 }) => {
+	let matchRequests = 0;
 	let resultRequests = 0;
 	page.on("request", (request) => {
+		if (
+			request.resourceType() === "script" &&
+			request.url().includes("/MatchScreen")
+		)
+			matchRequests++;
 		if (
 			request.resourceType() === "script" &&
 			request.url().includes("/ResultScreen")
@@ -39,8 +45,11 @@ test("loads results on demand, shows both scorecards and starts a rematch", asyn
 	});
 	await page.clock.install();
 	await page.goto("/");
+	await page.getByRole("button", { name: "Start Match" }).waitFor();
+	expect(matchRequests).toBe(0);
 	await page.getByRole("button", { name: "Start Match" }).click();
 	await page.getByTitle("Pause", { exact: true }).waitFor();
+	expect(matchRequests).toBe(1);
 	expect(resultRequests).toBe(0);
 	await page.getByRole("slider").press("End");
 	await page.clock.runFor(30000);

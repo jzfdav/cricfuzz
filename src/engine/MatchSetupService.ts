@@ -12,30 +12,6 @@ export class MatchSetupService {
 		private commentary: CommentaryEngine,
 	) {}
 
-	async loadTeams(t1Id: string, t2Id: string) {
-		const fetchTeam = async (id: string): Promise<TeamData> => {
-			const version = import.meta.env.PROD && __ROSTER_VERSIONS__[id];
-			const response = await fetch(
-				`${import.meta.env.BASE_URL}teams/${id}.json${version ? `?v=${version}` : ""}`,
-			);
-			if (!response.ok) throw new Error(`Failed to load team ${id}`);
-			return response.json();
-		};
-		try {
-			const [d1, d2] = await Promise.all([fetchTeam(t1Id), fetchTeam(t2Id)]);
-
-			GameState.teams.team1Data.value = d1;
-			GameState.teams.team2Data.value = d2;
-			GameState.teams.team1Name.value = d1.name;
-			GameState.teams.team2Name.value = d2.name;
-
-			this.selectRoster(GameState.format.value);
-		} catch (error) {
-			console.error("Error loading teams:", error);
-			throw error;
-		}
-	}
-
 	selectRoster(
 		format: string,
 		strength?: number,

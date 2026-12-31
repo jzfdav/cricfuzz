@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadTeams } from "../../data/loadTeams";
 import { BattingEngine } from "../../engine/BattingEngine";
 import { BowlingEngine } from "../../engine/BowlingEngine";
 import { CommentaryEngine } from "../../engine/CommentaryEngine";
@@ -12,7 +13,6 @@ import {
 	resetMatchState,
 	testPosition,
 } from "../../engine/GameState";
-import { MatchSetupService } from "../../engine/MatchSetupService";
 import {
 	type BallOutcome,
 	SimulationEngine,
@@ -498,25 +498,19 @@ describe("GameEngine & MatchController lifecycle", () => {
 	});
 });
 
-describe("MatchSetupService error propagation", () => {
+describe("Team loading error propagation", () => {
 	it("rethrows fetch errors instead of setting matchResult", async () => {
 		resetMatchState();
-		const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 		vi.stubGlobal(
 			"fetch",
 			vi.fn().mockResolvedValue(new Response("Not Found", { status: 404 })),
 		);
 
-		const service = new MatchSetupService(
-			new StatsEngine(),
-			new CommentaryEngine(),
-		);
-		await expect(service.loadTeams("missing", "aus")).rejects.toThrow(
+		await expect(loadTeams("missing", "aus")).rejects.toThrow(
 			/Failed to load team/,
 		);
 		expect(GameState.matchResult.value).toBeNull();
 
-		consoleSpy.mockRestore();
 		vi.unstubAllGlobals();
 	});
 });
