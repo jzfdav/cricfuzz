@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   build:
-    # Playwright 1.57 does not provide Chromium headless shell for Ubuntu 26.04.
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -46,10 +45,12 @@ jobs:
       - name: Unit Tests
         run: pnpm test:run
 
+      - name: Install Chromium
+        timeout-minutes: 4
+        run: pnpm exec playwright install --with-deps chromium --only-shell
+
       - name: Browser tests
-        run: |
-          pnpm exec playwright install --with-deps chromium --only-shell
-          pnpm test:e2e
+        run: pnpm test:e2e
 
       - name: Build
         run: pnpm build
