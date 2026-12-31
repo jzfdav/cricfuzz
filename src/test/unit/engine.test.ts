@@ -603,6 +603,14 @@ describe("Scoring and innings transitions", () => {
 			wickets: 5,
 		});
 	});
+	it("gives commentary entries unique IDs even with a frozen clock and constant randomness", () => {
+		vi.spyOn(Math, "random").mockReturnValue(0.999);
+		engine.match.processOutcome(ball);
+		engine.match.processOutcome(ball);
+		const ids = GameState.commentary.value.map((entry) => entry.id);
+		expect(ids.length).toBeGreaterThanOrEqual(2);
+		expect(new Set(ids).size).toBe(ids.length);
+	});
 	it("displays six completed overs while retaining the delivery label", () => {
 		GameState.balls.value = 35;
 		expect(currentOver.value).toBe("5.5");

@@ -15,6 +15,7 @@ import type { StatsEngine } from "./StatsEngine";
 export class MatchController {
 	private setup: MatchSetupService;
 	private gameplay: GameplayService;
+	private nextCommentaryId = 1;
 	private inningsTimer: ReturnType<typeof setTimeout> | null = null;
 	private resultTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -246,7 +247,7 @@ export class MatchController {
 		const overStr = `${Math.floor(ballIndex / 6)}.${(ballIndex % 6) + 1}`;
 
 		const entry = {
-			id: Date.now() + Math.random(),
+			id: this.nextCommentaryId++,
 			text,
 			type,
 			over: overStr,
