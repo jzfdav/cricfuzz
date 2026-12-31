@@ -12,7 +12,7 @@ This document covers the setup, build process, and architecture for developers c
 - **Biome**: Fast formatter and linter
 - **Vitest & Playwright**: Unit and E2E testing
 - **Lucide Icons**: Consistent, beautiful icons
-- **Framer Motion**: Smooth UI animations
+- **CSS animations**: Control transitions respect reduced motion preferences
 
 ## Prerequisites
 

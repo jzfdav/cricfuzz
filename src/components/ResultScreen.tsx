@@ -9,7 +9,7 @@ interface ResultScreenProps {
 	engine: GameEngine;
 }
 
-export function ResultScreen({ engine }: ResultScreenProps) {
+export default function ResultScreen({ engine }: ResultScreenProps) {
 	const result = GameState.matchResult.value || "Match Ended";
 	const history = GameState.history.value;
 	const [expanded, setExpanded] = useState<number | null>(null); // Index of expanded card

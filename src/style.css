@@ -41,3 +41,49 @@ body {
 .animate-ball {
 	animation: fadeIn 0.4s ease-out forwards;
 }
+
+.playback-icon {
+	display: grid;
+}
+
+.playback-icon svg {
+	grid-area: 1 / 1;
+}
+
+.playback-icon .inactive {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.controls-enter {
+		animation: controls-enter 300ms ease-out;
+	}
+
+	.speed-label {
+		animation: speed-label 180ms ease-out;
+	}
+
+	.playback-icon svg {
+		transition:
+			opacity 150ms,
+			transform 150ms;
+	}
+
+	.playback-icon .inactive {
+		transform: rotate(-90deg);
+	}
+}
+
+@keyframes controls-enter {
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
+}
+
+@keyframes speed-label {
+	from {
+		transform: scale(0.8);
+		opacity: 0;
+	}
+}

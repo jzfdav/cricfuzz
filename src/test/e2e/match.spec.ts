@@ -25,16 +25,27 @@ test("failed team fetch keeps setup available for retry", async ({ page }) => {
 	await expect(page.getByTitle("Pause", { exact: true })).toBeVisible();
 });
 
-test("finishes a T20, shows both scorecards and starts a rematch", async ({
+test("loads results on demand, shows both scorecards and starts a rematch", async ({
 	page,
 }) => {
+	let resultRequests = 0;
+	page.on("request", (request) => {
+		if (
+			request.resourceType() === "script" &&
+			request.url().includes("/ResultScreen")
+		) {
+			resultRequests++;
+		}
+	});
 	await page.clock.install();
 	await page.goto("/");
 	await page.getByRole("button", { name: "Start Match" }).click();
 	await page.getByTitle("Pause", { exact: true }).waitFor();
+	expect(resultRequests).toBe(0);
 	await page.getByRole("slider").press("End");
 	await page.clock.runFor(30000);
 	await expect(page.getByText("Match Finished")).toBeVisible();
+	expect(resultRequests).toBe(1);
 	await expect(page.getByText(/OVS · Extras/)).toHaveCount(2);
 	for (const width of [320, 390, 768]) {
 		await page.setViewportSize({ width, height: 844 });

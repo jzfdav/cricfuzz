@@ -50,7 +50,7 @@ This document outlines planned and in-progress features for the CricFuzz simulat
 - **Status**: ✅ COMPLETED
 - **Features**: 
     - **Lucide Icons**: Replaced custom SVGs with professional icon set.
-    - **Framer Motion**: Smooth micro-animations and transitions.
+    - **CSS**: Control animations and transitions with reduced motion support.
     - **Scoreboard Refactor**: Redesigned batsman display to prevent layout wrapping.
  
  ---

@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from "framer-motion";
 import { Pause, Play, Zap } from "lucide-preact";
 import type { GameEngine } from "../engine/GameEngine";
 import { GameState } from "../engine/GameState";
@@ -18,25 +17,19 @@ export function Controls({ engine }: ControlsProps) {
 
 	return (
 		<div className="relative">
-			<motion.div
-				initial={{ y: 20, opacity: 0 }}
-				animate={{ y: 0, opacity: 1 }}
-				className="flex items-center gap-4 bg-[#161B22]/90 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-2xl"
-			>
+			<div className="controls-enter flex items-center gap-4 bg-[#161B22]/90 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-2xl">
 				{/* Speed Control Section - Redesigned */}
 				<div className="min-w-0 grow flex flex-col gap-1 px-2">
 					<div className="flex justify-between items-center">
 						<span className="text-[9px] uppercase text-gray-400 font-black tracking-widest">
 							<span className="hidden sm:inline">Simulation </span>Speed
 						</span>
-						<motion.span
+						<span
 							key={speedLabel}
-							initial={{ opacity: 0, scale: 0.8 }}
-							animate={{ opacity: 1, scale: 1 }}
-							className="text-[10px] text-amber-500 font-black uppercase tracking-tighter"
+							className="speed-label text-[10px] text-amber-500 font-black uppercase tracking-tighter"
 						>
 							{speedLabel}
-						</motion.span>
+						</span>
 					</div>
 					<input
 						type="range"
@@ -56,16 +49,14 @@ export function Controls({ engine }: ControlsProps) {
 				<div className="flex items-center gap-2">
 					<VoiceCommentary />
 					{/* Effects Toggle - Icon based */}
-					<motion.button
+					<button
 						type="button"
-						whileHover={{ scale: 1.05 }}
-						whileTap={{ scale: 0.9 }}
 						onClick={() => {
 							GameState.immersiveEffects.value =
 								!GameState.immersiveEffects.value;
 							GameState.lastEvent.value = null;
 						}}
-						className={`p-2.5 rounded-xl border transition-all ${
+						className={`p-2.5 rounded-xl border transition-all motion-safe:hover:scale-105 motion-safe:active:scale-90 ${
 							effects
 								? "bg-amber-500/20 border-amber-500/50 text-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.2)]"
 								: "bg-gray-800/50 border-gray-700 text-gray-500"
@@ -73,41 +64,36 @@ export function Controls({ engine }: ControlsProps) {
 						title={effects ? "Effects On" : "Effects Off"}
 					>
 						<Zap size={20} fill={effects ? "currentColor" : "none"} />
-					</motion.button>
+					</button>
 
 					{/* Play/Pause Button - Icon based */}
-					<motion.button
+					<button
 						type="button"
-						whileHover={{ scale: 1.05 }}
-						whileTap={{ scale: 0.9 }}
 						onClick={() =>
 							isRunning ? engine.stopMatch() : engine.resumeMatch()
 						}
-						className={`p-3 rounded-xl font-black transition-all shadow-lg ${
+						className={`p-3 rounded-xl font-black transition-all motion-safe:hover:scale-105 motion-safe:active:scale-90 shadow-lg ${
 							isRunning
 								? "bg-red-500/10 text-red-500 border border-red-500/30 hover:bg-red-500/20"
 								: "bg-emerald-500 text-black hover:bg-emerald-400 border border-emerald-400/50"
 						} `}
 						title={isRunning ? "Pause" : "Play"}
 					>
-						<AnimatePresence mode="wait">
-							<motion.div
-								key={isRunning ? "pause" : "play"}
-								initial={{ rotate: -90, opacity: 0 }}
-								animate={{ rotate: 0, opacity: 1 }}
-								exit={{ rotate: 90, opacity: 0 }}
-								transition={{ duration: 0.15 }}
-							>
-								{isRunning ? (
-									<Pause size={24} fill="currentColor" />
-								) : (
-									<Play size={24} fill="currentColor" />
-								)}
-							</motion.div>
-						</AnimatePresence>
-					</motion.button>
+						<span aria-hidden="true" className="playback-icon">
+							<Pause
+								size={24}
+								fill="currentColor"
+								className={isRunning ? "" : "inactive"}
+							/>
+							<Play
+								size={24}
+								fill="currentColor"
+								className={isRunning ? "inactive" : ""}
+							/>
+						</span>
+					</button>
 				</div>
-			</motion.div>
+			</div>
 		</div>
 	);
 }
