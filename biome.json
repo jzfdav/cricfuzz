@@ -12,6 +12,7 @@
 		"enabled": true,
 		"indentStyle": "tab"
 	},
+	"css": { "parser": { "tailwindDirectives": true } },
 	"markdown": { "formatter": { "enabled": false } },
 	"linter": {
 		"enabled": true,

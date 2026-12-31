@@ -108,14 +108,14 @@ export function WormGraph({
 							<button
 								type="button"
 								onClick={() => setExpanded(true)}
-								className="text-[9px] text-gray-300 hover:text-white uppercase font-black px-2 py-1 rounded bg-gray-800 hover:bg-gray-700 transition-colors border border-gray-700"
+								className="text-[9px] text-gray-300 hover:text-white uppercase font-black px-2 py-1 rounded-sm bg-gray-800 hover:bg-gray-700 transition-colors border border-gray-700"
 							>
 								Expand
 							</button>
 							<button
 								type="button"
 								onClick={() => setCollapsed(!collapsed)}
-								className="text-[9px] text-amber-500 hover:text-white uppercase font-black px-2 py-1 rounded bg-gray-800 hover:bg-gray-700 transition-colors border border-amber-500/20"
+								className="text-[9px] text-amber-500 hover:text-white uppercase font-black px-2 py-1 rounded-sm bg-gray-800 hover:bg-gray-700 transition-colors border border-amber-500/20"
 							>
 								{collapsed ? "Show Graph" : "Hide Graph"}
 							</button>
@@ -315,7 +315,7 @@ export function WormGraph({
 							activeFOW.map((p, i) => (
 								<div
 									key={i}
-									className="bg-gray-800 px-2 py-1 rounded border border-gray-700 text-xs"
+									className="bg-gray-800 px-2 py-1 rounded-sm border border-gray-700 text-xs"
 								>
 									<span className="text-white font-bold">
 										{p.score}-{p.wickets}
@@ -336,7 +336,7 @@ export function WormGraph({
 					{expanded ? (
 						<button
 							type="button"
-							className={`flex items-center gap-2 cursor-pointer hover:bg-gray-800 p-2 rounded ${selectedLegend === "main" || !selectedLegend ? "ring-1 ring-gray-600" : ""}`}
+							className={`flex items-center gap-2 cursor-pointer hover:bg-gray-800 p-2 rounded-sm ${selectedLegend === "main" || !selectedLegend ? "ring-1 ring-gray-600" : ""}`}
 							onClick={(e) => {
 								e.stopPropagation();
 								setSelectedLegend("main");
@@ -393,7 +393,7 @@ export function WormGraph({
 						(expanded ? (
 							<button
 								type="button"
-								className={`flex items-center gap-2 cursor-pointer hover:bg-gray-800 p-2 rounded ${selectedLegend === "target" ? "ring-1 ring-gray-600" : ""}`}
+								className={`flex items-center gap-2 cursor-pointer hover:bg-gray-800 p-2 rounded-sm ${selectedLegend === "target" ? "ring-1 ring-gray-600" : ""}`}
 								onClick={(e) => {
 									e.stopPropagation();
 									setSelectedLegend("target");
@@ -459,7 +459,7 @@ export function WormGraph({
 					type="button"
 					aria-label="Close match analysis"
 					onClick={closeExpanded}
-					className="fixed inset-0 bg-black/90 backdrop-blur-sm cursor-default"
+					className="fixed inset-0 bg-black/90 backdrop-blur-xs cursor-default"
 				/>
 				<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative z-10 w-[95vw] max-w-[750px] p-4 sm:p-6 shadow-2xl flex flex-col gap-4">
 					{cardContent}
@@ -470,7 +470,7 @@ export function WormGraph({
 
 	return (
 		<div className="relative mt-2">
-			<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative w-full hover:border-amber-500/50 shadow-sm">
+			<div className="bg-[#161B22] border border-gray-700 rounded-xl overflow-hidden transition-all duration-300 relative w-full hover:border-amber-500/50 shadow-xs">
 				{cardContent}
 			</div>
 		</div>

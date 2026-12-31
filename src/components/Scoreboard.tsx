@@ -50,7 +50,7 @@ export function Scoreboard() {
 							<span className="text-xs text-amber-400 font-bold">Free hit</span>
 						)}
 						{currentPhase.value && (
-							<span className="text-[10px] font-black uppercase bg-amber-500/20 text-amber-500 px-2 py-0.5 rounded border border-amber-500/30">
+							<span className="text-[10px] font-black uppercase bg-amber-500/20 text-amber-500 px-2 py-0.5 rounded-sm border border-amber-500/30">
 								{currentPhase.value}
 							</span>
 						)}
@@ -219,7 +219,7 @@ export function Scoreboard() {
 					return (
 						<div
 							key={entry.id}
-							className={`flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-xs font-black ball-pill animate-ball
+							className={`shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-xs font-black ball-pill animate-ball
                         ${
 													res === "W"
 														? "bg-red-600 text-white"

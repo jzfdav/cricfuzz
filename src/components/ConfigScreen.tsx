@@ -77,7 +77,7 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 						<button
 							type="button"
 							onClick={randomizeTeams}
-							className="bg-gray-800 hover:bg-gray-700 text-amber-500 p-1 rounded transition-colors"
+							className="bg-gray-800 hover:bg-gray-700 text-amber-500 p-1 rounded-sm transition-colors"
 							title="Randomize Teams"
 						>
 							🎲 Randomize
@@ -143,7 +143,7 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 							onChange={(e) =>
 								setFormat((e.target as HTMLSelectElement).value as FormatType)
 							}
-							className="w-full bg-transparent text-amber-500 font-bold outline-none text-xl"
+							className="w-full bg-transparent text-amber-500 font-bold outline-hidden text-xl"
 						>
 							<option value="T20">T20</option>
 							<option value="ODI">ODI</option>
@@ -224,7 +224,7 @@ function TeamSelect({ value, onChange, teams, alignRight }: TeamSelectProps) {
 			value={value}
 			aria-label={alignRight ? "Team 2" : "Team 1"}
 			onChange={(e) => onChange((e.target as HTMLSelectElement).value)}
-			className={`w-full bg-transparent text-lg sm:text-2xl font-black text-amber-500 outline-none truncate ${alignRight ? "text-right" : "text-left"}`}
+			className={`w-full bg-transparent text-lg sm:text-2xl font-black text-amber-500 outline-hidden truncate ${alignRight ? "text-right" : "text-left"}`}
 		>
 			{teams.map((t) => (
 				<option key={t.id} value={t.id}>

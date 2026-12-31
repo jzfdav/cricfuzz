@@ -24,7 +24,7 @@ export function Controls({ engine }: ControlsProps) {
 				className="flex items-center gap-4 bg-[#161B22]/90 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-2xl"
 			>
 				{/* Speed Control Section - Redesigned */}
-				<div className="min-w-0 flex-grow flex flex-col gap-1 px-2">
+				<div className="min-w-0 grow flex flex-col gap-1 px-2">
 					<div className="flex justify-between items-center">
 						<span className="text-[9px] uppercase text-gray-400 font-black tracking-widest">
 							<span className="hidden sm:inline">Simulation </span>Speed

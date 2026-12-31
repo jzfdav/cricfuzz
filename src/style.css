@@ -1,9 +1,11 @@
-/* biome-ignore lint/suspicious/noUnknownAtRules: Tailwind CSS */
-@tailwind base;
-/* biome-ignore lint/suspicious/noUnknownAtRules: Tailwind CSS */
-@tailwind components;
-/* biome-ignore lint/suspicious/noUnknownAtRules: Tailwind CSS */
-@tailwind utilities;
+@import "tailwindcss" source(".");
+@source "../index.html";
+
+@layer base {
+	button:enabled {
+		cursor: pointer;
+	}
+}
 
 body {
 	font-family: "Montserrat", sans-serif;

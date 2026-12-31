@@ -5,7 +5,7 @@ export function CommentaryFeed() {
 	const items = GameState.commentary.value;
 
 	return (
-		<main className="flex-grow p-4 space-y-3 overflow-y-auto no-scrollbar mask-gradient">
+		<main className="grow p-4 space-y-3 overflow-y-auto no-scrollbar mask-gradient">
 			{items.map((item) => (
 				<CommentaryItem key={item.id} item={item} />
 			))}

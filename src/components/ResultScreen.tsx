@@ -186,7 +186,7 @@ export function ResultScreen({ engine }: ResultScreenProps) {
 					);
 				})()}
 
-			<div className="w-full max-w-2xl space-y-6 flex-grow overflow-y-auto pb-10">
+			<div className="w-full max-w-2xl space-y-6 grow overflow-y-auto pb-10">
 				{history.map((inn, i) => {
 					const isExpanded = expanded === i;
 					// Determine team name and flag for this innings
