@@ -13,18 +13,16 @@ export class MatchSetupService {
 	) {}
 
 	async loadTeams(t1Id: string, t2Id: string) {
-		const baseUrl = import.meta.env.BASE_URL;
+		const fetchTeam = async (id: string): Promise<TeamData> => {
+			const version = import.meta.env.PROD && __ROSTER_VERSIONS__[id];
+			const response = await fetch(
+				`${import.meta.env.BASE_URL}teams/${id}.json${version ? `?v=${version}` : ""}`,
+			);
+			if (!response.ok) throw new Error(`Failed to load team ${id}`);
+			return response.json();
+		};
 		try {
-			const [d1, d2] = await Promise.all([
-				fetch(`${baseUrl}teams/${t1Id}.json`).then((r) => {
-					if (!r.ok) throw new Error(`Failed to load team ${t1Id}`);
-					return r.json();
-				}),
-				fetch(`${baseUrl}teams/${t2Id}.json`).then((r) => {
-					if (!r.ok) throw new Error(`Failed to load team ${t2Id}`);
-					return r.json();
-				}),
-			]);
+			const [d1, d2] = await Promise.all([fetchTeam(t1Id), fetchTeam(t2Id)]);
 
 			GameState.teams.team1Data.value = d1;
 			GameState.teams.team2Data.value = d2;

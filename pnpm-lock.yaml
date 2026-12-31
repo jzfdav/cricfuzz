@@ -12,6 +12,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/jetbrains-mono':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource-variable/montserrat':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@preact/signals':
         specifier: ^2.12.0
         version: 2.12.0(preact@11.3.0)
@@ -672,6 +678,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/jetbrains-mono@6.0.2':
+    resolution: {integrity: sha512-ZtMKYw/1Ls+hGmccjoLraPvM+sYCSMZx5A57ULC6aQJ+ppp1QWZGbas/7rz6a9FOJb6f/FvQBf3rKf/N90eWxw==}
+
+  '@fontsource-variable/montserrat@6.0.2':
+    resolution: {integrity: sha512-wZyTUO/f89LlCxYGyTeRG51fHI1m8wc6rQHMnxHRZbpndT+3F7jp2gNCYxQXYUixxomFjV4oon7G9ZPRiM1doA==}
 
   '@isaacs/nonrecursive-glob-match@1.1.14':
     resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
@@ -3456,6 +3468,10 @@ snapshots:
     optional: true
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource-variable/jetbrains-mono@6.0.2': {}
+
+  '@fontsource-variable/montserrat@6.0.2': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.14': {}
 

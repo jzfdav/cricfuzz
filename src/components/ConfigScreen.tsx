@@ -5,6 +5,10 @@ import { type FormatType, GameState } from "../engine/GameState";
 import { venueFor, venueName } from "../engine/Venue";
 import { getTeamFlag } from "../utils";
 
+const buildDate = document.querySelector<HTMLMetaElement>(
+	'meta[name="build-date"]',
+)?.content;
+
 interface ConfigScreenProps {
 	engine: GameEngine;
 }
@@ -204,7 +208,7 @@ export function ConfigScreen({ engine }: ConfigScreenProps) {
 					<span>made by jzfdav</span>
 				</a>
 				<div className="text-[8px] text-gray-600 font-mono">
-					Build: {new Date(__APP_VERSION__).toLocaleString()}
+					{buildDate && `Build: ${new Date(buildDate).toLocaleString()}`}
 				</div>
 			</div>
 		</div>

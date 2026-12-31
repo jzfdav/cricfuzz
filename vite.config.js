@@ -1,7 +1,24 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 import preact from "@preact/preset-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+
+// Keep changing timestamps out of the hashed JavaScript bundles.
+process.env.VITE_BUILD_DATE = new Date().toISOString();
+
+const rosterVersions = Object.fromEntries(
+	readdirSync("public/teams")
+		.filter((file) => file.endsWith(".json"))
+		.map((file) => [
+			file.slice(0, -5),
+			createHash("sha256")
+				.update(readFileSync(`public/teams/${file}`))
+				.digest("hex")
+				.slice(0, 12),
+		]),
+);
 
 export default defineConfig({
 	plugins: [
@@ -10,6 +27,20 @@ export default defineConfig({
 		VitePWA({
 			registerType: "autoUpdate",
 			includeAssets: ["favicon.ico", "favicon.svg", "apple-touch-icon.png"],
+			workbox: {
+				globPatterns: ["**/*.{html,js,css,woff2}"],
+				runtimeCaching: [
+					{
+						urlPattern: /\/teams\/[a-z]+\.json\?v=[a-f0-9]+$/,
+						handler: "CacheFirst",
+						options: {
+							cacheName: "cricfuzz-rosters",
+							cacheableResponse: { statuses: [200] },
+							expiration: { maxEntries: 24 },
+						},
+					},
+				],
+			},
 			manifest: {
 				name: "CricFuzz",
 				short_name: "CricFuzz",
@@ -40,7 +71,7 @@ export default defineConfig({
 	],
 	base: "./",
 	define: {
-		__APP_VERSION__: JSON.stringify(new Date().toISOString()),
+		__ROSTER_VERSIONS__: JSON.stringify(rosterVersions),
 	},
 	test: {
 		environment: "jsdom",
