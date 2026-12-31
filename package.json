@@ -53,11 +53,5 @@
 		"lucide-preact": "^0.562.0",
 		"preact": "^10.29.8",
 		"vite-plugin-pwa": "^1.3.0"
-	},
-	"pnpm": {
-		"overrides": {
-			"workbox-build>glob": "^15.0.14",
-			"vite-prerender-plugin>node-html-parser": "^9.1.0"
-		}
 	}
 }

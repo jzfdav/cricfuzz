@@ -16,8 +16,8 @@ This document covers the setup, build process, and architecture for developers c
 
 ## Prerequisites
 
-- Node.js 20.19+ or 22.12+ (Vite requirement)
-- pnpm 9+
+- Node.js 26 (matches CI)
+- pnpm 12
 
 ## Setup
 

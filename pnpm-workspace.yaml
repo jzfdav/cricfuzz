@@ -2,7 +2,6 @@ packages:
   - '.'
 allowBuilds:
   esbuild: true
-# Keep these security fixes in sync with package.json for pnpm 9 in CI.
 overrides:
   'workbox-build>glob': ^15.0.14
   'vite-prerender-plugin>node-html-parser': ^9.1.0
