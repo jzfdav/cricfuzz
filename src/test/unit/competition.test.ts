@@ -13,6 +13,7 @@ import {
 } from "../../engine/Competition";
 import { GameEngine } from "../../engine/GameEngine";
 import { GameState } from "../../engine/GameState";
+import { liveSnapshot, restoreLive } from "../../engine/LiveMatch";
 import type { TeamData } from "../../types";
 
 const teams = [india, australia, england] as unknown as TeamData[];
@@ -87,6 +88,29 @@ describe("fixture runner", () => {
 	afterEach(() => {
 		engine.resetToConfig();
 		vi.useRealTimers();
+	});
+	it("restores a Test after an innings change with its clock, active batters and bowling spells", () => {
+		vi.useFakeTimers();
+		const fixture = bilateral(pair, "TEST", "IND", 2).fixtures[0];
+		engine.prepareFixture(fixture, teams);
+		engine.startMatch(null, null);
+		engine.stopMatch();
+		engine.match.switchInnings(() => {});
+		engine.stopMatch();
+		for (let i = 0; i < 16; i++) engine.playBall();
+		const snapshot = structuredClone(liveSnapshot(engine));
+		const expected = structuredClone(snapshot);
+		engine.resetToConfig();
+		restoreLive(engine, snapshot, teams);
+		expect(GameState.isRunning.value).toBe(false);
+		expect(GameState.innings.value).toBe(2);
+		expect(GameState.battingSquad.value).toContain(GameState.striker.value);
+		expect(liveSnapshot(engine)).toEqual(expected);
+		const result = engine.finishMatch();
+		expect(result.history[0]).toEqual(expected.values.history[0]);
+		expect(result.history[1].score).toBeGreaterThanOrEqual(
+			expected.values.score,
+		);
 	});
 	it.each(["T20", "ODI", "TEST"] as const)(
 		"runs consecutive %s fixtures with different opponents and no pending timers",

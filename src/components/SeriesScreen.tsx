@@ -1,4 +1,6 @@
-import { useState } from "preact/hooks";
+import { batch, effect } from "@preact/signals";
+import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import { type Session, saveSeries } from "../data/saves";
 import {
 	bilateral,
 	leaders,
@@ -6,6 +8,7 @@ import {
 	seriesSummary,
 } from "../engine/Competition";
 import { GameState } from "../engine/GameState";
+import { liveSnapshot } from "../engine/LiveMatch";
 import {
 	recordSeriesResult,
 	type Series,
@@ -18,38 +21,38 @@ import { venueName } from "../engine/Venue";
 import { engine, MatchScreen } from "../MatchScreen";
 import type { TeamData } from "../types";
 import { getTeamFlag } from "../utils";
-import type { Setup } from "./ConfigScreen";
 
 export default function SeriesScreen({
-	teams,
-	setup,
+	session,
 	onExit,
 }: {
-	teams: TeamData[];
-	setup: Exclude<Setup, { mode: "quick" }>;
+	session: Session;
 	onExit: () => void;
 }) {
+	const { teams, setup } = session;
 	const cup = setup.mode === "cup";
-	const [series, setSeries] = useState<Series>(() =>
-		setup.mode === "cup"
-			? worldCup(
-					teams.map((t) => t.name),
-					GameState.format.value,
-					GameState.venue.value,
-				)
-			: setup.mode === "tri"
-				? triSeries(
+	const [series, setSeries] = useState<Series>(
+		() =>
+			session.initial ??
+			(setup.mode === "cup"
+				? worldCup(
 						teams.map((t) => t.name),
 						GameState.format.value,
 						GameState.venue.value,
-						setup.rounds,
 					)
-				: bilateral(
-						[teams[0].name, teams[1].name],
-						GameState.format.value,
-						GameState.venue.value,
-						setup.length,
-					),
+				: setup.mode === "tri"
+					? triSeries(
+							teams.map((t) => t.name),
+							GameState.format.value,
+							GameState.venue.value,
+							setup.rounds,
+						)
+					: bilateral(
+							[teams[0].name, teams[1].name],
+							GameState.format.value,
+							GameState.venue.value,
+							setup.length,
+						)),
 	);
 	const league = series.fixtures.filter((f) => f.stage === "league");
 	const length =
@@ -59,13 +62,77 @@ export default function SeriesScreen({
 	const [selectedRound, setSelectedRound] = useState(0);
 	const semis = series.fixtures.filter((f) => f.stage === "semifinal");
 	const remaining = length - series.fixtures.filter((f) => f.result).length;
-	const [live, setLive] = useState(false);
+	const [live, setLive] = useState(!!session.liveMatch);
+	const [saveState, setSaveState] = useState<"saving" | "saved" | "failed">(
+		"saving",
+	);
+	const exiting = useRef(false);
+	const latest = useRef(0);
+	const savedSeries = useRef(session.initial);
+	const [leaving, setLeaving] = useState(false);
 	const [archive, setArchive] = useState<MatchResult>();
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState(false);
 	const next = series.fixtures.find((f) => !f.result);
 	const { format, venue } = series.fixtures[0];
 
+	useLayoutEffect(() => {
+		function persist(active: boolean) {
+			const revision = ++latest.current;
+			if (!active) setSaveState("saving");
+			void saveSeries(
+				session,
+				series,
+				length,
+				active ? liveSnapshot(engine) : undefined,
+				active && savedSeries.current === series,
+			).then(
+				() => {
+					savedSeries.current = series;
+					if (revision === latest.current) setSaveState("saved");
+				},
+				() => {
+					if (revision === latest.current) setSaveState("failed");
+				},
+			);
+		}
+		if (!live || engine.match.result) {
+			persist(false);
+			return;
+		}
+		if (!next) return;
+		// The delivery batch updates the timeline once, including on illegal balls.
+		return effect(() => {
+			void GameState.timeline.value;
+			if (exiting.current) return;
+			const result = engine.match.result;
+			if (result) setSeries(recordSeriesResult(series, next, result));
+			else persist(true);
+		});
+	}, [session, series, length, live, next]);
+
+	async function leave() {
+		if (leaving) return;
+		setLeaving(true);
+		if (live) engine.stopMatch();
+		try {
+			await saveSeries(
+				session,
+				series,
+				length,
+				live ? liveSnapshot(engine) : undefined,
+			);
+		} catch {
+			setSaveState("failed");
+			if (!confirm("Saving failed. Leave and lose unsaved progress?")) {
+				setLeaving(false);
+				return;
+			}
+		}
+		exiting.current = true;
+		batch(() => engine.resetToConfig());
+		onExit();
+	}
 	const semiNumber =
 		next && next.stage === "semifinal" ? semis.indexOf(next) + 1 : 0;
 	const round = selectedRound || next?.round || league.at(-1)?.round;
@@ -99,21 +166,21 @@ export default function SeriesScreen({
 		return (
 			<MatchScreen archive={archive} onBack={() => setArchive(undefined)} />
 		);
-	if (live && next)
+	if (live)
 		return (
 			<MatchScreen
+				onSaveExit={leave}
+				saveFailed={saveState === "failed"}
 				label={
-					semiNumber
-						? `${format} · Semifinal ${semiNumber}`
-						: next.stage === "final"
-							? `${format} · Final`
-							: `${format} · Match ${next.number} of ${length}`
+					!next || engine.match.result
+						? "Match finished"
+						: semiNumber
+							? `${format} · Semifinal ${semiNumber}`
+							: next.stage === "final"
+								? `${format} · Final`
+								: `${format} · Match ${next.number} of ${length}`
 				}
-				onBack={() => {
-					if (!engine.match.result) return;
-					setSeries(recordSeriesResult(series, next, engine.match.result));
-					setLive(false);
-				}}
+				onBack={() => setLive(false)}
 			/>
 		);
 
@@ -140,26 +207,22 @@ export default function SeriesScreen({
 				<span className="italic font-black text-xl">CRICFUZZ</span>
 				<button
 					type="button"
-					disabled={busy}
+					disabled={busy || leaving}
 					className="text-sm text-gray-400 hover:text-white"
-					onClick={() => {
-						if (
-							remaining &&
-							remaining < length &&
-							!confirm("Leave this competition? Your results will be lost.")
-						)
-							return;
-						engine.resetToConfig();
-						onExit();
-					}}
+					onClick={leave}
 				>
-					{remaining
-						? cup
-							? "Exit World Cup"
-							: "Exit series"
-						: "New simulation"}
+					{leaving ? "Saving…" : remaining ? "Save & exit" : "New simulation"}
 				</button>
 			</header>
+			{saveState === "failed" ? (
+				<p role="alert" className="text-xs text-red-400">
+					Autosave failed. Check browser storage before leaving.
+				</p>
+			) : (
+				<p className="text-xs text-gray-400 text-right">
+					{saveState === "saved" ? "Saved on this browser" : "Saving…"}
+				</p>
+			)}
 			<section className="text-center rounded-2xl bg-[#161B22] border border-gray-800 p-5">
 				<p className="text-xs uppercase tracking-widest text-amber-500 font-bold">
 					{format} ·{" "}
@@ -194,7 +257,7 @@ export default function SeriesScreen({
 			{error && <p role="alert">Simulation stopped. Retry the next match.</p>}
 			{next && (
 				<fieldset
-					disabled={busy}
+					disabled={busy || leaving}
 					className="grid grid-cols-2 gap-3 font-bold text-sm"
 				>
 					<button
@@ -269,7 +332,7 @@ export default function SeriesScreen({
 									{f?.result && (
 										<button
 											type="button"
-											disabled={busy}
+											disabled={busy || leaving}
 											className="text-left text-xs text-amber-500 mt-1"
 											onClick={() => setArchive(f.result)}
 										>
@@ -312,7 +375,7 @@ export default function SeriesScreen({
 							{result ? (
 								<button
 									type="button"
-									disabled={busy}
+									disabled={busy || leaving}
 									className="text-left flex-1"
 									onClick={() => setArchive(result)}
 								>

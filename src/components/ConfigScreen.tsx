@@ -1,5 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { prefetchTeams } from "../data/loadTeams";
+import type { Setup } from "../data/saves";
+import { deleteSave, listSaves, type SaveInfo } from "../data/saves";
 import { TEAMS } from "../data/teams";
 import { seriesLengths } from "../engine/Competition";
 import { type FormatType, GameState } from "../engine/GameState";
@@ -10,19 +12,19 @@ const buildDate = document.querySelector<HTMLMetaElement>(
 	'meta[name="build-date"]',
 )?.content;
 
-export type Setup =
-	| { mode: "quick" }
-	| { mode: "cup" }
-	| { mode: "bilateral"; length: number }
-	| { mode: "tri"; rounds: 1 | 2 };
 const cupIds = TEAMS.map((t) => t.id);
 const slots = ["first", "second", "third"];
 interface ConfigScreenProps {
+	onResume: (id: string) => Promise<void>;
 	onStart: (ids: string[], setup: Setup) => Promise<void>;
 	onPrepare?: () => void;
 }
 
-export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
+export function ConfigScreen({
+	onStart,
+	onPrepare,
+	onResume,
+}: ConfigScreenProps) {
 	const [ids, setIds] = useState(["ind", "aus", "eng"]);
 	const [mode, setMode] = useState<Setup["mode"]>("quick");
 	const cup = mode === "cup";
@@ -32,6 +34,37 @@ export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 	const [format, setFormat] = useState<FormatType>("T20");
 	const [host, setHost] = useState("neutral");
 	const [length, setLength] = useState(3);
+	const [saves, setSaves] = useState<SaveInfo[]>([]);
+	useEffect(() => {
+		listSaves()
+			.then(setSaves)
+			.catch(() =>
+				setError("Browser storage unavailable. Progress may not be saved."),
+			);
+	}, []);
+	async function openSave(id: string) {
+		setLoading(true);
+		setError(null);
+		try {
+			await onResume(id);
+		} catch {
+			setError(
+				"Could not open this save. Your saved competitions have not been changed.",
+			);
+		} finally {
+			setLoading(false);
+		}
+	}
+	async function removeSave(save: SaveInfo) {
+		if (!confirm(`Delete ${save.title} and its scorecards from this browser?`))
+			return;
+		try {
+			await deleteSave(save.id);
+			setSaves((items) => items.filter((s) => s.id !== save.id));
+		} catch {
+			setError("Could not delete this save.");
+		}
+	}
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -95,6 +128,43 @@ export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 				onPointerDown={onPrepare}
 				onChange={onPrepare}
 			>
+				{saves.length > 0 && (
+					<section className="rounded-2xl bg-[#161B22] p-4 border border-gray-800">
+						<h2 className="font-bold">Saved competitions</h2>
+						<p className="text-xs text-gray-400 mt-1">
+							On this browser · Live matches resume paused
+						</p>
+						<ul className="max-h-60 overflow-y-auto divide-y divide-gray-800 mt-2">
+							{saves.map((save) => (
+								<li key={save.id} className="flex items-center gap-3 py-3">
+									<button
+										disabled={loading}
+										type="button"
+										className="flex-1 text-left text-sm"
+										onClick={() => openSave(save.id)}
+									>
+										<strong className="text-amber-500">
+											{save.complete ? "Review" : "Resume"} · {save.title}
+										</strong>
+										<span className="block text-xs mt-1">{save.detail}</span>
+										<span className="block text-xs text-gray-400 mt-1">
+											{new Date(save.updated).toLocaleString()}
+										</span>
+									</button>
+									<button
+										type="button"
+										disabled={loading}
+										className="text-xs text-gray-400 hover:text-red-400 py-3"
+										aria-label={`Delete ${save.title}`}
+										onClick={() => removeSave(save)}
+									>
+										Delete
+									</button>
+								</li>
+							))}
+						</ul>
+					</section>
+				)}
 				<div className="grid grid-cols-2 gap-1 rounded-xl bg-[#161B22] p-1 border border-gray-800">
 					{(["quick", "bilateral", "tri", "cup"] as const).map((option, i) => (
 						<button

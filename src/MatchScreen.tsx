@@ -16,10 +16,14 @@ export function MatchScreen({
 	archive,
 	onBack,
 	label,
+	onSaveExit,
+	saveFailed,
 }: {
 	archive?: MatchResult;
 	onBack?: () => void;
 	label?: string;
+	onSaveExit?: () => void;
+	saveFailed?: boolean;
 }) {
 	const view = GameState.view.value;
 	const [hidden, setHidden] = useState(document.hidden);
@@ -63,6 +67,14 @@ export function MatchScreen({
 							<span>{label}</span>
 							<button
 								type="button"
+								className="text-gray-200 px-1"
+								disabled={!!GameState.matchResult.value}
+								onClick={onSaveExit}
+							>
+								Save &amp; exit
+							</button>
+							<button
+								type="button"
 								className="text-amber-500 p-2"
 								disabled={!!GameState.matchResult.value}
 								onClick={() => engine.finishMatch()}
@@ -70,6 +82,11 @@ export function MatchScreen({
 								Simulate to end →
 							</button>
 						</div>
+					)}
+					{saveFailed && (
+						<p role="alert" className="text-xs text-red-400">
+							Autosave failed. Check browser storage.
+						</p>
 					)}
 					<Controls engine={engine} />
 				</div>

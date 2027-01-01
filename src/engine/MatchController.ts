@@ -281,6 +281,10 @@ export class MatchController {
 		return this.gameplay.processOutcome(res);
 	}
 
+	resumeCommentary() {
+		this.nextCommentaryId = (GameState.commentary.value[0]?.id ?? 0) + 1;
+	}
+
 	private addCommentary(
 		text: string | null | undefined,
 		type: CommentaryEntry["type"],

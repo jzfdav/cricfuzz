@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "preact/compat";
 import { useState } from "preact/hooks";
-import { ConfigScreen, type Setup } from "./components/ConfigScreen";
+import { ConfigScreen } from "./components/ConfigScreen";
 import { loadTeams } from "./data/loadTeams";
+import { readSave, type Session, type Setup } from "./data/saves";
 import { GameState } from "./engine/GameState";
 
 let matchScreenPromise: Promise<typeof import("./MatchScreen")> | null = null;
@@ -20,10 +21,18 @@ export function App() {
 		null,
 	);
 
-	const [series, setSeries] = useState<{
-		teams: Awaited<ReturnType<typeof loadTeams>>;
-		setup: Exclude<Setup, { mode: "quick" }>;
-	} | null>(null);
+	const [series, setSeries] = useState<Session | null>(null);
+	async function resume(id: string) {
+		const [session, saved, { restoreLive }] = await Promise.all([
+			loadMatchScreen(),
+			readSave(id),
+			import("./engine/LiveMatch"),
+		]);
+		if (saved.liveMatch)
+			restoreLive(session.engine, saved.liveMatch, saved.teams);
+		setMatch(session);
+		setSeries(saved);
+	}
 	async function startMatch(ids: string[], setup: Setup) {
 		const [session, teams] = await Promise.all([
 			loadMatchScreen(),
@@ -31,7 +40,11 @@ export function App() {
 		]);
 		setMatch(session);
 		if (setup.mode !== "quick") {
-			setSeries({ teams, setup });
+			setSeries({
+				id: crypto.getRandomValues(new Uint32Array(4)).join("-"),
+				teams,
+				setup,
+			});
 			return;
 		}
 		const { engine } = session;
@@ -43,12 +56,13 @@ export function App() {
 	if (match && series)
 		return (
 			<Suspense fallback={<p>Loading series…</p>}>
-				<SeriesScreen {...series} onExit={() => setSeries(null)} />
+				<SeriesScreen session={series} onExit={() => setSeries(null)} />
 			</Suspense>
 		);
 	if (!match || GameState.view.value === "config")
 		return (
 			<ConfigScreen
+				onResume={resume}
 				onStart={startMatch}
 				onPrepare={() => void loadMatchScreen()}
 			/>

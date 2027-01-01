@@ -12,6 +12,13 @@ export class BowlingEngine {
 		this.reset();
 	}
 
+	snapshot() {
+		return this.spellData;
+	}
+	restore(spells: typeof this.spellData) {
+		this.spellData = spells;
+	}
+
 	reset() {
 		this.spellData.clear();
 	}

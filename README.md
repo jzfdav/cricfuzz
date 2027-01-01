@@ -20,7 +20,7 @@ The latest version is automatically deployed to GitHub Pages.
 ## Features
 
 - **Multiple Match Formats**: T20 (20 overs), ODI (50 overs), and Test (4 innings)
-- **Bilateral Series**: Select 2, 3, 5 or 7 matches at one venue. Watch live, fast-forward a match or simulate the remaining fixtures. The series dashboard keeps scorecards, leading run scorers and wicket takers until you exit or reload.
+- **Bilateral Series**: Select 2, 3, 5 or 7 matches at one venue. Watch live, fast-forward a match or simulate the remaining fixtures. The series dashboard keeps scorecards, leading run scorers and wicket takers for each saved series.
 - **Tri-series**: Pick three teams and a T20 or ODI format. Each pair plays once or twice before the top two meet in a final. League wins earn two points and ties earn one each. Equal points are separated by net run rate, wins, then selection order. A tied final shares the title. The final counts toward player totals only, leaving the league table unchanged.
 - **World Cup**: All ten teams play nine rounds of T20 or ODI cricket. Simulate the 45-match league or play through the entire tournament. The same points and net run rate rules apply as in the tri-series. First plays fourth and second plays third. The higher league seed advances from a tied semifinal, and a tied final shares the title. Use the round selector to revisit league scorecards.
 - **Realistic Simulation**: Probability-based engine with dynamic modifiers based on player attributes and match format.
@@ -28,6 +28,12 @@ The latest version is automatically deployed to GitHub Pages.
 - **Match Summary**: Dynamic "Man of the Match" announcer and impact summary.
 - **Detailed Scorecards**: Visual worm graphs and detailed batting/bowling stats.
 - **10 International Teams**: India, Australia, England and more.
+
+## Saving and resuming
+
+Bilateral series, tri-series and World Cups save automatically after each live delivery and each completed fixture. Use **Save & exit** to wait for a confirmed save before leaving. Open **Saved competitions** on the home screen and select **Resume** to continue. Live matches reopen paused. Use **Review** to revisit a completed competition or **Delete** to remove one.
+
+Saves include the original squads, scorecards, standings and knockout progress. They stay in IndexedDB in this browser profile on this site. Clearing site data or closing a private browsing session can erase them. Quick matches are temporary.
 
 ## Disclaimer
 
