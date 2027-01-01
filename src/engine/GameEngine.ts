@@ -1,7 +1,7 @@
-/// <reference types="vite/client" />
-
 import { batch } from "@preact/signals";
+import type { TeamData } from "../types";
 import { CommentaryEngine } from "./CommentaryEngine";
+import type { Fixture } from "./Competition";
 import { GameState } from "./GameState";
 import { MatchController } from "./MatchController";
 import { SimulationEngine } from "./SimulationEngine";
@@ -31,6 +31,18 @@ export class GameEngine {
 			clearTimeout(this.timer);
 			this.timer = null;
 		}
+	}
+
+	prepareFixture(fixture: Fixture, participants: readonly TeamData[]) {
+		const [first, second] = fixture.teams.map((name) =>
+			participants.find((t) => t.name === name),
+		);
+		if (!first || !second || fixture.result) throw new Error("Invalid fixture");
+		this.resetToConfig();
+		GameState.format.value = fixture.format;
+		GameState.venue.value = fixture.venue;
+		this.match.setTeams(first, second);
+		this.performToss();
 	}
 
 	// Facade Methods (UI calls these)
@@ -85,6 +97,29 @@ export class GameEngine {
 		const delay = this.getDelay() * (this.pauseMultiplier || 1);
 		this.pauseMultiplier = 1; // Reset for next ball
 		this.timer = setTimeout(() => this.loop(), delay);
+	}
+
+	// Continue from the toss, a pause or an innings break using the live delivery path.
+	finishMatch() {
+		this.stopMatch();
+		this.match.instant = true;
+		try {
+			return batch(() => {
+				GameState.isRunning.value = true;
+				for (
+					let i = 0;
+					i < 5000 && !this.match.result && GameState.isRunning.value;
+					i++
+				)
+					this.playBall();
+				if (!this.match.result) throw new Error("Match could not finish");
+				return this.match.result;
+			});
+		} finally {
+			this.stopMatch();
+			this.match.instant = false;
+			this.pauseMultiplier = 1;
+		}
 	}
 
 	playBall() {

@@ -4,6 +4,7 @@ import { CommentaryFeed } from "./components/CommentaryFeed";
 import { Controls } from "./components/Controls";
 import { EffectsOverlay, ShakeWrapper } from "./components/EffectsOverlay";
 import { Scoreboard } from "./components/Scoreboard";
+import type { MatchResult } from "./engine/Competition";
 import { GameEngine } from "./engine/GameEngine";
 import { GameState } from "./engine/GameState";
 
@@ -11,7 +12,15 @@ export const engine = new GameEngine();
 
 const ResultScreen = lazy(() => import("./components/ResultScreen"));
 
-export function MatchScreen() {
+export function MatchScreen({
+	archive,
+	onBack,
+	label,
+}: {
+	archive?: MatchResult;
+	onBack?: () => void;
+	label?: string;
+}) {
 	const view = GameState.view.value;
 	const [hidden, setHidden] = useState(document.hidden);
 	useEffect(() => {
@@ -21,7 +30,8 @@ export function MatchScreen() {
 		return () => document.removeEventListener("visibilitychange", sync);
 	}, []);
 
-	if (view === "result") {
+	const completed = archive ?? (view === "result" ? engine.match.result : null);
+	if (completed) {
 		return (
 			<Suspense
 				fallback={
@@ -30,7 +40,7 @@ export function MatchScreen() {
 					</p>
 				}
 			>
-				<ResultScreen engine={engine} />
+				<ResultScreen engine={engine} match={completed} onBack={onBack} />
 			</Suspense>
 		);
 	}
@@ -48,6 +58,19 @@ export function MatchScreen() {
 				<Scoreboard hidden={hidden} />
 				{!hidden && <CommentaryFeed />}
 				<div className="p-4 bg-[#0B0E14] border-t border-gray-800">
+					{label && (
+						<div className="flex justify-between items-center text-xs font-bold mb-2 text-gray-400">
+							<span>{label}</span>
+							<button
+								type="button"
+								className="text-amber-500 p-2"
+								disabled={!!GameState.matchResult.value}
+								onClick={() => engine.finishMatch()}
+							>
+								Simulate to end →
+							</button>
+						</div>
+					)}
 					<Controls engine={engine} />
 				</div>
 			</div>

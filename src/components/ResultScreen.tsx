@@ -1,17 +1,29 @@
 import { useMemo, useState } from "preact/hooks";
+import type { MatchResult } from "../engine/Competition";
 import type { GameEngine } from "../engine/GameEngine";
-import { GameState, matchConditions } from "../engine/GameState";
+import { GameState } from "../engine/GameState";
 import type { MatchHistoryEntry, Player } from "../types";
 import { formatOvers, getTeamFlag } from "../utils";
 import { WormGraph } from "./WormGraph";
 
 interface ResultScreenProps {
+	match: MatchResult;
+	onBack?: () => void;
 	engine: GameEngine;
 }
 
-export default function ResultScreen({ engine }: ResultScreenProps) {
-	const result = GameState.matchResult.value || "Match Ended";
-	const history = GameState.history.value;
+export default function ResultScreen({
+	engine,
+	match,
+	onBack,
+}: ResultScreenProps) {
+	const {
+		message: result,
+		history,
+		oversLost,
+		format,
+		teams: [first, second],
+	} = match;
 	const [expanded, setExpanded] = useState<number | null>(null); // Index of expanded card
 	const [graphPair, setGraphPair] = useState<0 | 2>(0);
 	const performers = useMemo(() => aggregatePerformers(history), [history]);
@@ -20,36 +32,32 @@ export default function ResultScreen({ engine }: ResultScreenProps) {
 		[performers],
 	);
 
-	// Helper safely access team data even if history is partial
-	const t1Name = GameState.teams.team1Name.value;
-	const t2Name = GameState.teams.team2Name.value;
-	const t1Id = GameState.teams.team1.value?.id || "";
-	const t2Id = GameState.teams.team2.value?.id || "";
+	const { name: t1Name, id: t1Id } = first;
+	const { name: t2Name, id: t2Id } = second;
 
 	return (
 		<div className="min-h-screen p-6 flex flex-col items-center animate-fade-in bg-[#0B0E14] text-white">
 			<div className="text-center mt-10 mb-8">
 				<h2 className="text-xs uppercase tracking-[0.3em] text-amber-500 font-bold mb-2">
-					Match Finished
+					{onBack ? (
+						<button type="button" onClick={onBack}>
+							← Back to series
+						</button>
+					) : (
+						"Match Finished"
+					)}
 				</h2>
 				<h1 className="text-3xl font-black italic mb-2">{result}</h1>
 				<p className="text-xs text-gray-400 italic mb-4">
-					{GameState.tossResult.value} •{" "}
+					{match.toss} •{" "}
 					<span className="text-gray-500">
-						{matchConditions.value}
-						{GameState.format.value === "TEST" &&
-							GameState.testOversLost.value > 0 &&
-							` · ${GameState.testOversLost.value} overs lost`}
+						{match.conditions}
+						{format === "TEST" && oversLost > 0 && ` · ${oversLost} overs lost`}
 					</span>
 				</p>
 				<div className="max-w-xl mx-auto p-4 bg-gray-800/30 rounded-xl border border-gray-800">
 					<p className="text-sm text-gray-300 font-medium italic leading-relaxed">
-						{getMatchDescription(
-							performers,
-							t1Name,
-							t2Name,
-							GameState.format.value,
-						)}
+						{getMatchDescription(performers, t1Name, t2Name, format)}
 					</p>
 				</div>
 			</div>
@@ -120,14 +128,14 @@ export default function ResultScreen({ engine }: ResultScreenProps) {
 					// Determine colors based on which team played which innings
 					const isT1Inn1 = inn1.team === t1Name;
 					const inn1Color = isT1Inn1
-						? GameState.teams.team1.value?.color || "#60a5fa"
-						: GameState.teams.team2.value?.color || "#ecc94b";
+						? first.color || "#60a5fa"
+						: second.color || "#ecc94b";
 
 					const isT1Inn2 = inn2 ? inn2.team === t1Name : false;
 					const inn2Color = inn2
 						? isT1Inn2
-							? GameState.teams.team1.value?.color || "#60a5fa"
-							: GameState.teams.team2.value?.color || "#ecc94b"
+							? first.color || "#60a5fa"
+							: second.color || "#ecc94b"
 						: undefined;
 
 					return (
@@ -171,9 +179,7 @@ export default function ResultScreen({ engine }: ResultScreenProps) {
 											]
 										: null
 								}
-								totalOvers={
-									GameState.formatConfigs[GameState.format.value].balls / 6
-								}
+								totalOvers={GameState.formatConfigs[format].balls / 6}
 								color={inn1Color}
 								legend={{
 									main: inn1.team,
@@ -306,22 +312,32 @@ export default function ResultScreen({ engine }: ResultScreenProps) {
 				})}
 			</div>
 
-			<div className="w-full max-w-md flex flex-col gap-3 mb-10">
+			{onBack ? (
 				<button
 					type="button"
-					onClick={() => engine.rematch()}
-					className="w-full bg-emerald-500 text-black py-4 rounded-xl font-black uppercase tracking-widest text-sm active:scale-95 transition-transform shadow-lg hover:shadow-emerald-500/20"
+					className="bg-amber-500 text-black font-bold px-6 py-4 rounded-xl mb-10"
+					onClick={onBack}
 				>
-					Rematch (Same Teams)
+					Series overview
 				</button>
-				<button
-					type="button"
-					onClick={() => engine.resetToConfig()}
-					className="w-full bg-gray-800 text-gray-400 py-3 rounded-xl font-bold uppercase tracking-widest text-xs active:scale-95 transition-transform hover:bg-gray-700 hover:text-white"
-				>
-					New Simulation
-				</button>
-			</div>
+			) : (
+				<div className="w-full max-w-md flex flex-col gap-3 mb-10">
+					<button
+						type="button"
+						onClick={() => engine.rematch()}
+						className="w-full bg-emerald-500 text-black py-4 rounded-xl font-black uppercase tracking-widest text-sm active:scale-95 transition-transform shadow-lg hover:shadow-emerald-500/20"
+					>
+						Rematch (Same Teams)
+					</button>
+					<button
+						type="button"
+						onClick={() => engine.resetToConfig()}
+						className="w-full bg-gray-800 text-gray-400 py-3 rounded-xl font-bold uppercase tracking-widest text-xs active:scale-95 transition-transform hover:bg-gray-700 hover:text-white"
+					>
+						New Simulation
+					</button>
+				</div>
+			)}
 		</div>
 	);
 }

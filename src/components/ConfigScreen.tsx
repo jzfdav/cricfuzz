@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { prefetchTeams } from "../data/loadTeams";
 import { TEAMS } from "../data/teams";
+import { seriesLengths } from "../engine/Competition";
 import { type FormatType, GameState } from "../engine/GameState";
 import { venueFor, venueName } from "../engine/Venue";
 import { getTeamFlag } from "../utils";
@@ -9,23 +10,37 @@ const buildDate = document.querySelector<HTMLMetaElement>(
 	'meta[name="build-date"]',
 )?.content;
 
+export type Setup =
+	| { mode: "quick" }
+	| { mode: "cup" }
+	| { mode: "bilateral"; length: number }
+	| { mode: "tri"; rounds: 1 | 2 };
+const cupIds = TEAMS.map((t) => t.id);
+const slots = ["first", "second", "third"];
 interface ConfigScreenProps {
-	onStart: (t1: string, t2: string) => Promise<void>;
+	onStart: (ids: string[], setup: Setup) => Promise<void>;
 	onPrepare?: () => void;
 }
 
 export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
-	const [t1, setT1] = useState("ind");
-	const [t2, setT2] = useState("aus");
+	const [ids, setIds] = useState(["ind", "aus", "eng"]);
+	const [mode, setMode] = useState<Setup["mode"]>("quick");
+	const cup = mode === "cup";
+	const tri = mode === "tri";
+	const [rounds, setRounds] = useState<1 | 2>(1);
+	const participants = cup ? cupIds : ids.slice(0, tri ? 3 : 2);
 	const [format, setFormat] = useState<FormatType>("T20");
 	const [host, setHost] = useState("neutral");
+	const [length, setLength] = useState(3);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
 	useEffect(() => {
-		const frame = requestAnimationFrame(() => prefetchTeams(t1, t2));
+		const frame = requestAnimationFrame(() =>
+			prefetchTeams(...(cup ? cupIds : ids.slice(0, tri ? 3 : 2))),
+		);
 		return () => cancelAnimationFrame(frame);
-	}, [t1, t2]);
+	}, [ids, tri, cup]);
 
 	const handleStart = async () => {
 		setLoading(true);
@@ -33,8 +48,17 @@ export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 		try {
 			GameState.format.value = format;
 			GameState.venue.value =
-				host === "neutral" ? "neutral" : venueFor(host === "first" ? t1 : t2);
-			await onStart(t1, t2);
+				host === "neutral"
+					? "neutral"
+					: venueFor(cup ? host : ids[slots.indexOf(host)]);
+			await onStart(
+				participants,
+				mode === "quick" || mode === "cup"
+					? { mode }
+					: mode === "bilateral"
+						? { mode, length }
+						: { mode, rounds },
+			);
 		} catch (e: unknown) {
 			setError(
 				`Failed to load teams: ${(e as Error).message || "Please try again."}`,
@@ -44,24 +68,19 @@ export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 		}
 	};
 
-	const preventSame = (val: string, isT1: boolean) => {
-		if (isT1) {
-			setT1(val);
-			if (val === t2) setT2(val === "ind" ? "aus" : "ind");
-		} else {
-			setT2(val);
-			if (val === t1) setT1(val === "ind" ? "aus" : "ind");
-		}
-	};
-
-	const randomizeTeams = () => {
-		const idx1 = Math.floor(Math.random() * TEAMS.length);
-		let idx2 = Math.floor(Math.random() * TEAMS.length);
-		while (idx2 === idx1) idx2 = Math.floor(Math.random() * TEAMS.length);
-		setT1(TEAMS[idx1].id);
-		setT2(TEAMS[idx2].id);
-	};
-
+	function selectTeam(index: number, id: string) {
+		const next = [...ids];
+		const existing = ids.indexOf(id);
+		if (existing !== -1) next[existing] = ids[index];
+		next[index] = id;
+		setIds(next);
+	}
+	function randomizeTeams() {
+		const pool = TEAMS.map((t) => t.id);
+		setIds(
+			ids.map(() => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]),
+		);
+	}
 	return (
 		<div className="min-h-screen flex flex-col items-center justify-center p-6 space-y-8 animate-fade-in">
 			<div className="text-center">
@@ -76,46 +95,145 @@ export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 				onPointerDown={onPrepare}
 				onChange={onPrepare}
 			>
-				{/* Team Selection */}
-				<div className="bg-[#161B22] p-6 rounded-2xl border border-gray-800 space-y-4">
-					<div className="flex justify-between items-center text-[10px] text-gray-500 uppercase font-bold">
-						<span>
-							{host === "neutral"
-								? "Team 1"
-								: host === "first"
-									? "Home team"
-									: "Away team"}
-						</span>
+				<div className="grid grid-cols-2 gap-1 rounded-xl bg-[#161B22] p-1 border border-gray-800">
+					{(["quick", "bilateral", "tri", "cup"] as const).map((option, i) => (
 						<button
 							type="button"
-							onClick={randomizeTeams}
-							className="bg-gray-800 hover:bg-gray-700 text-amber-500 p-1 rounded-sm transition-colors"
-							title="Randomize Teams"
+							key={option}
+							aria-pressed={option === mode}
+							className="flex-1 py-3 text-sm rounded-lg font-bold text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-amber-500"
+							onClick={() => {
+								setMode(option);
+								if ((option === "tri" || option === "cup") && format === "TEST")
+									setFormat("T20");
+								if (
+									(option === "cup") !== cup ||
+									(option !== "tri" && host === "third")
+								)
+									setHost("neutral");
+							}}
 						>
-							🎲 Randomize
+							{
+								["Quick match", "Bilateral series", "Tri-series", "World Cup"][
+									i
+								]
+							}
 						</button>
-						<span>
-							{host === "neutral"
-								? "Team 2"
-								: host === "second"
-									? "Home team"
-									: "Away team"}
-						</span>
+					))}
+				</div>
+				{mode === "bilateral" && (
+					<div className="flex items-center gap-2 text-sm font-bold">
+						<span className="flex-1 text-gray-400">Matches</span>
+						{seriesLengths.map((n) => (
+							<button
+								type="button"
+								aria-pressed={length === n}
+								key={n}
+								onClick={() => setLength(n)}
+								className="w-10 h-10 rounded-lg bg-gray-800 aria-pressed:bg-amber-500 aria-pressed:text-black"
+							>
+								{n}
+							</button>
+						))}
 					</div>
-					<div className="flex items-center gap-2">
-						<TeamSelect
-							value={t1}
-							onChange={(v) => preventSame(v, true)}
-							teams={TEAMS}
-						/>
-						<span className="font-black text-gray-600 text-sm">VS</span>
-						<TeamSelect
-							value={t2}
-							onChange={(v) => preventSame(v, false)}
-							teams={TEAMS}
-							alignRight
-						/>
+				)}
+				{tri && (
+					<div className="space-y-2">
+						<div className="flex gap-2">
+							{([1, 2] as const).map((n) => (
+								<button
+									type="button"
+									key={n}
+									aria-pressed={rounds === n}
+									className="flex-1 py-3 rounded-xl bg-gray-800 text-xs font-bold aria-pressed:text-amber-500 aria-pressed:ring-1 ring-amber-500"
+									onClick={() => setRounds(n)}
+								>
+									{n === 1 ? "Single" : "Double"} round-robin
+								</button>
+							))}
+						</div>
+						<p className="text-center text-xs text-gray-400">
+							{rounds * 3} league matches · Top two play the final
+						</p>
 					</div>
+				)}
+				{/* Team Selection */}
+				<div className="bg-[#161B22] p-6 rounded-2xl border border-gray-800 space-y-4">
+					{cup ? (
+						<section>
+							<h2 className="font-bold text-sm">
+								{TEAMS.length} teams · {(TEAMS.length * (TEAMS.length - 1)) / 2}{" "}
+								league matches
+							</h2>
+							<p className="text-xs text-gray-400 mt-1">
+								Each team plays every other team once. The top four advance to
+								the semifinals.
+							</p>
+							<ul className="grid grid-cols-2 gap-2 mt-4 text-xs">
+								{TEAMS.map((team) => (
+									<li key={team.id}>
+										{team.flag} {team.name}
+									</li>
+								))}
+							</ul>
+						</section>
+					) : (
+						<>
+							<div className="flex justify-between items-center text-[10px] text-gray-500 uppercase font-bold">
+								<span>
+									{tri
+										? "Teams"
+										: host === "neutral"
+											? "Team 1"
+											: host === "first"
+												? "Home team"
+												: "Away team"}
+								</span>
+								<button
+									type="button"
+									onClick={randomizeTeams}
+									className="bg-gray-800 hover:bg-gray-700 text-amber-500 p-1 rounded-sm transition-colors"
+									title="Randomize Teams"
+								>
+									🎲 Randomize
+								</button>
+								{!tri && (
+									<span>
+										{host === "neutral"
+											? "Team 2"
+											: host === "second"
+												? "Home team"
+												: "Away team"}
+									</span>
+								)}
+							</div>
+							<div className={tri ? "space-y-3" : "flex items-center gap-2"}>
+								{participants.map((id, i) => (
+									<div
+										key={slots[i]}
+										className="flex items-center gap-2 min-w-0 flex-1"
+									>
+										{tri ? (
+											<span className="font-bold text-gray-500">{i + 1}</span>
+										) : (
+											i === 1 && (
+												<span className="font-black text-gray-600 text-sm">
+													VS
+												</span>
+											)
+										)}
+										<TeamSelect
+											label={`Team ${i + 1}`}
+											value={id}
+											onChange={(v) => selectTeam(i, v)}
+											teams={TEAMS}
+											alignRight={!tri && i === 1}
+										/>
+									</div>
+								))}
+							</div>
+						</>
+					)}
 					<div className="border-t border-gray-800 pt-3 flex items-center gap-3">
 						<label
 							className="text-[10px] uppercase text-gray-400 font-bold"
@@ -130,8 +248,8 @@ export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 							onChange={(e) => setHost(e.currentTarget.value)}
 						>
 							<option value="neutral">Neutral venue</option>
-							{[t1, t2].map((id, i) => (
-								<option key={id} value={i === 0 ? "first" : "second"}>
+							{participants.map((id, i) => (
+								<option key={id} value={cup ? id : slots[i]}>
 									{venueName(venueFor(id))} ·{" "}
 									{TEAMS.find((t) => t.id === id)?.name} home
 								</option>
@@ -159,7 +277,7 @@ export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 						>
 							<option value="T20">T20</option>
 							<option value="ODI">ODI</option>
-							<option value="TEST">Test Match</option>
+							{!tri && !cup && <option value="TEST">Test Match</option>}
 						</select>
 					</div>
 					<div className="p-4 bg-[#161B22] rounded-2xl border border-gray-800">
@@ -202,7 +320,15 @@ export function ConfigScreen({ onStart, onPrepare }: ConfigScreenProps) {
 					disabled={loading}
 					className="w-full bg-amber-500 text-black py-5 rounded-2xl font-black uppercase tracking-widest text-xl shadow-lg active:scale-95 transition-transform disabled:opacity-50"
 				>
-					{loading ? "Loading..." : "Start Match"}
+					{loading
+						? "Loading..."
+						: cup
+							? "Start World Cup"
+							: tri
+								? "Start Tri-series"
+								: mode === "bilateral"
+									? "Start Series"
+									: "Start Match"}
 				</button>
 			</div>
 
@@ -228,14 +354,21 @@ interface TeamSelectProps {
 	value: string;
 	onChange: (val: string) => void;
 	teams: readonly { id: string; name: string }[];
+	label: string;
 	alignRight?: boolean;
 }
 
-function TeamSelect({ value, onChange, teams, alignRight }: TeamSelectProps) {
+function TeamSelect({
+	value,
+	onChange,
+	teams,
+	alignRight,
+	label,
+}: TeamSelectProps) {
 	return (
 		<select
 			value={value}
-			aria-label={alignRight ? "Team 2" : "Team 1"}
+			aria-label={label}
 			onChange={(e) => onChange((e.target as HTMLSelectElement).value)}
 			className={`w-full bg-transparent text-lg sm:text-2xl font-black text-amber-500 outline-hidden truncate ${alignRight ? "text-right" : "text-left"}`}
 		>

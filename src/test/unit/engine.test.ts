@@ -301,21 +301,23 @@ describe("GameplayService end-of-over & Test endings", () => {
 		GameState.wickets.value = 10;
 		GameState.allOut.value = true;
 		service.checkGameStatus(() => {});
-		expect(endMatch).toHaveBeenLastCalledWith("MATCH TIED!");
+		expect(endMatch).toHaveBeenLastCalledWith("MATCH TIED!", "tie");
 
 		// Draw (balls exhausted at target - 1 with wickets in hand)
 		GameState.wickets.value = 7;
 		GameState.allOut.value = false;
 		GameState.balls.value = GameState.formatConfigs.TEST.balls;
 		service.checkGameStatus(() => {});
-		expect(endMatch).toHaveBeenLastCalledWith("MATCH DRAWN!");
+		expect(endMatch).toHaveBeenLastCalledWith("MATCH DRAWN!", "draw");
 
 		// Chase victory
 		GameState.score.value = 200;
 		GameState.wickets.value = 4;
 		GameState.balls.value = 300;
 		service.checkGameStatus(() => {});
-		expect(endMatch).toHaveBeenLastCalledWith("Alpha WINS by 6 wickets!");
+		expect(endMatch).toHaveBeenLastCalledWith("Alpha WINS by 6 wickets!", {
+			winner: "Alpha",
+		});
 	});
 });
 
@@ -416,7 +418,7 @@ describe("GameEngine & MatchController lifecycle", () => {
 		expect(vi.getTimerCount()).toBe(1);
 
 		engine.stopMatch();
-		engine.match.endMatch("Alpha WINS!");
+		engine.match.endMatch("Alpha WINS!", { winner: "Alpha" });
 		expect(vi.getTimerCount()).toBe(1);
 
 		engine.resetToConfig();

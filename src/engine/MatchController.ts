@@ -6,18 +6,23 @@ import type {
 } from "../types";
 import { emptyExtras } from "../types";
 import type { CommentaryEngine } from "./CommentaryEngine";
+import type { MatchResult, Outcome } from "./Competition";
 import { GameplayService } from "./GameplayService";
 import {
 	ballsRemaining,
 	GameState,
+	matchConditions,
 	resetMatchState,
 	resetPlayerStats,
 } from "./GameState";
 import { MatchSetupService } from "./MatchSetupService";
 import type { BallOutcome } from "./SimulationEngine";
 import type { StatsEngine } from "./StatsEngine";
-
 export class MatchController {
+	result: MatchResult | null = null;
+	set instant(value: boolean) {
+		this.gameplay.instant = value;
+	}
 	private setup: MatchSetupService;
 	private gameplay: GameplayService;
 	private nextCommentaryId = 1;
@@ -91,6 +96,7 @@ export class MatchController {
 	resetToConfig() {
 		this.stopMatch();
 		resetMatchState();
+		this.result = null;
 		GameState.view.value = "config";
 	}
 
@@ -140,12 +146,13 @@ export class MatchController {
 			if (lead < 0) {
 				this.endMatch(
 					`${GameState.bowlingTeamName.value} WINS by an innings and ${-lead} runs!`,
+					{ winner: GameState.bowlingTeamName.value },
 					false,
 				);
 				return;
 			}
 			if (ballsRemaining.value === 0) {
-				this.endMatch("MATCH DRAWN!", false);
+				this.endMatch("MATCH DRAWN!", "draw", false);
 				return;
 			}
 			GameState.target.value = lead + 1;
@@ -199,6 +206,10 @@ export class MatchController {
 		GameState.bowler.value = "";
 		this.stats.selectBestBowler();
 
+		if (this.gameplay.instant) {
+			GameState.isRunning.value = true;
+			return;
+		}
 		this.inningsTimer = setTimeout(() => {
 			this.inningsTimer = null;
 			if (GameState.view.value !== "live" || GameState.matchResult.value)
@@ -208,7 +219,7 @@ export class MatchController {
 		}, 2000);
 	}
 
-	endMatch(msg: string, recordHistory = true) {
+	endMatch(msg: string, outcome: Outcome, recordHistory = true) {
 		this.stopMatch();
 		if (recordHistory) {
 			const entry: MatchHistoryEntry = {
@@ -223,7 +234,33 @@ export class MatchController {
 			};
 			GameState.history.value = [...GameState.history.value, entry];
 		}
+		const { team1, team2, team1Name, team2Name } = GameState.teams;
+		this.result = {
+			format: GameState.format.value,
+			teams: [
+				{
+					name: team1Name.value,
+					id: team1.value?.id ?? "",
+					color: team1.value?.color ?? "",
+				},
+				{
+					name: team2Name.value,
+					id: team2.value?.id ?? "",
+					color: team2.value?.color ?? "",
+				},
+			],
+			message: msg,
+			outcome,
+			history: GameState.history.value,
+			toss: GameState.tossResult.value,
+			conditions: matchConditions.value,
+			oversLost: GameState.testOversLost.value,
+		};
 		GameState.matchResult.value = msg;
+		if (this.gameplay.instant) {
+			GameState.view.value = "result";
+			return;
+		}
 		this.resultTimer = setTimeout(() => {
 			this.resultTimer = null;
 			if (GameState.matchResult.value === msg) {
@@ -248,7 +285,7 @@ export class MatchController {
 		text: string | null | undefined,
 		type: CommentaryEntry["type"],
 	) {
-		if (!text) return;
+		if (!text || this.gameplay.instant) return;
 		const b = GameState.balls.value;
 		const latest = GameState.timeline.value[0]?.value;
 		const illegal = latest === "Wd" || latest === "Nb";

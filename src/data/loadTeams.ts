@@ -30,11 +30,9 @@ function fetchTeam(id: string): Promise<TeamData> {
 	return promise;
 }
 
-export function loadTeams(t1Id: string, t2Id: string) {
-	return Promise.all([fetchTeam(t1Id), fetchTeam(t2Id)]);
+export function loadTeams(...ids: string[]) {
+	return Promise.all(ids.map(fetchTeam));
 }
-
-export function prefetchTeams(t1Id: string, t2Id: string) {
-	void fetchTeam(t1Id).catch(() => {});
-	void fetchTeam(t2Id).catch(() => {});
+export function prefetchTeams(...ids: string[]) {
+	for (const id of ids) void fetchTeam(id).catch(() => {});
 }

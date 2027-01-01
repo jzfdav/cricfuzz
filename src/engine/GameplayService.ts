@@ -1,10 +1,11 @@
 import type { CommentaryEntry, Player } from "../types";
 import type { CommentaryEngine } from "./CommentaryEngine";
+import type { Outcome } from "./Competition";
 import { ballsRemaining, GameState } from "./GameState";
 import { type BallOutcome, isLegal } from "./SimulationEngine";
 import type { StatsEngine } from "./StatsEngine";
-
 export class GameplayService {
+	instant = false;
 	constructor(
 		private stats: StatsEngine,
 		private commentary: CommentaryEngine,
@@ -12,7 +13,7 @@ export class GameplayService {
 			text: string | null | undefined,
 			type: CommentaryEntry["type"],
 		) => void,
-		private endMatch: (msg: string) => void,
+		private endMatch: (msg: string, outcome: Outcome) => void,
 		private switchInnings: (callback: () => void) => void,
 	) {}
 
@@ -35,7 +36,7 @@ export class GameplayService {
 
 		if (res.isWicket) {
 			GameState.lastEvent.value = { type: "wicket", timestamp: Date.now() };
-			if (typeof window !== "undefined")
+			if (!this.instant && typeof window !== "undefined")
 				window.navigator.vibrate?.([40, 30, 40]);
 			this.addCommentary(
 				this.commentary.getCommentary(
@@ -80,7 +81,8 @@ export class GameplayService {
 
 			if (res.runs === 4) {
 				GameState.lastEvent.value = { type: "four", timestamp: Date.now() };
-				if (typeof window !== "undefined") window.navigator.vibrate?.([40]);
+				if (!this.instant && typeof window !== "undefined")
+					window.navigator.vibrate?.([40]);
 				this.addCommentary(
 					this.commentary.getCommentary(
 						res,
@@ -91,7 +93,7 @@ export class GameplayService {
 				);
 			} else if (res.runs === 6) {
 				GameState.lastEvent.value = { type: "six", timestamp: Date.now() };
-				if (typeof window !== "undefined")
+				if (!this.instant && typeof window !== "undefined")
 					window.navigator.vibrate?.([40, 30, 40]);
 				this.addCommentary(
 					this.commentary.getCommentary(
@@ -173,16 +175,18 @@ export class GameplayService {
 				if (target && score >= target) {
 					this.endMatch(
 						`${GameState.battingTeamName.value} WINS by ${10 - wickets} wickets!`,
+						{ winner: GameState.battingTeamName.value },
 					);
 					return;
 				}
 				if (inningsEnded && target !== null) {
 					if (!GameState.allOut.value && wickets < 10)
-						this.endMatch("MATCH DRAWN!");
-					else if (score === target - 1) this.endMatch("MATCH TIED!");
+						this.endMatch("MATCH DRAWN!", "draw");
+					else if (score === target - 1) this.endMatch("MATCH TIED!", "tie");
 					else
 						this.endMatch(
 							`${GameState.bowlingTeamName.value} WINS by ${target - 1 - score} runs!`,
+							{ winner: GameState.bowlingTeamName.value },
 						);
 				}
 			} else if (inningsEnded) {
@@ -190,7 +194,7 @@ export class GameplayService {
 					ballsRemaining.value === 0 &&
 					(inn !== 3 || (!GameState.allOut.value && wickets < 10))
 				) {
-					this.endMatch("MATCH DRAWN!");
+					this.endMatch("MATCH DRAWN!", "draw");
 					return;
 				}
 				this.addCommentary(`End of Innings ${inn}.`, "intro");
@@ -207,12 +211,14 @@ export class GameplayService {
 			if (target && score >= target) {
 				this.endMatch(
 					`${GameState.battingTeamName.value} WINS by ${10 - wickets} wickets!`,
+					{ winner: GameState.battingTeamName.value },
 				);
 			} else if (inningsEnded) {
-				if (target && score === target - 1) this.endMatch("MATCH TIED!");
+				if (target && score === target - 1) this.endMatch("MATCH TIED!", "tie");
 				else if (target)
 					this.endMatch(
 						`${GameState.bowlingTeamName.value} WINS by ${target - 1 - score} runs!`,
+						{ winner: GameState.bowlingTeamName.value },
 					);
 			}
 		}
